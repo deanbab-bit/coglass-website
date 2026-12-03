@@ -62,6 +62,11 @@ WHATSAPP_LIVE = False  # 21 Oct: Meta approved messaging, but a new instance can
 # The footnote under the plans. "WhatsApp everywhere" only once WhatsApp is live (WHATSAPP_LIVE).
 SMS_NOTE = (f'*SMS included in {SMS_COUNTRIES}; email and WhatsApp everywhere.' if WHATSAPP_LIVE else
             f'*SMS included in {SMS_COUNTRIES}; email everywhere, and WhatsApp everywhere once it switches on.')
+TEXT_FAQ = ('Can I text my customers?',
+            f'In {SMS_COUNTRIES}, yes: SMS is included in your plan and goes out under your company name. Everywhere else, '
+            + ('quotes, invoices and updates go by email and WhatsApp.' if WHATSAPP_LIVE else
+               'quotes, invoices and updates go by email, and by WhatsApp once it switches on.')
+            + " Need SMS in your country? Ask us and we'll check the cost.")
 
 # JSON/legal: `{{trial::live::soon}}` — the trial wording while SELLING is on.
 TRIAL_LIVE = SELLING

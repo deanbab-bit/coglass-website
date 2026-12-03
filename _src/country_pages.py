@@ -464,9 +464,7 @@ GLOBAL_FAQ = [
     CS.XERO_FAQ,
     CS.SETUP_FAQ,
     CS.EMAIL_FAQ,
-    ('Can I text my customers?', f'In {CS.SMS_COUNTRIES}, yes: SMS is included in your plan and goes out under your company '
-     'name. Everywhere else, quotes, invoices and updates go by email and WhatsApp. Need SMS in your country? Ask us and '
-     "we'll check the cost."),
+    CS.TEXT_FAQ,
     ('Who makes Coglass?', 'Halliday Morrow Ltd, a company registered in England & Wales. Our team is in the UK and supports '
      'customers wherever they are, in UK office hours.'),
 ]
