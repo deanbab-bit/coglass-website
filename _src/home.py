@@ -193,8 +193,7 @@ def page(ctx):
         dict(CP.software(site, f'{site}/', pricing.offers(site)), applicationSubCategory='Glass software',
              description='Software for glass and glazing companies — glaziers, glass shops, merchants, processors and sealed '
                          'unit makers: quoting, production, supplier orders, fitting and invoicing in one system.'),
-        CP.faq_ld(faq_items),
-    ]}
+    ]}  # FAQPage markup lives on /faq/ only.
     return ctx['layout'](path='/', title='Coglass — Software for Glass & Glazing Companies | Quotes, Production, Fitting, Invoicing',
                          description='Glazing software for glaziers, glass shops, merchants and sealed unit makers: quotes with the glass '
                                      'drawn, production, fitting and invoicing in one system. Free 14-day trial, no card needed.',

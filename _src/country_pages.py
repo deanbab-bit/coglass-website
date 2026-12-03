@@ -318,7 +318,7 @@ def features_page(ctx):
   <div class="wrap">
     <div class="sect-head"><span class="kicker">What your customers receive</span><h2>Quotes and invoices that look the part</h2><p>Your logo and details, the drawing on every line, and a link to accept the quote online.</p></div>
     <div class="docs">
-      <figure style="margin:0"><div class="doc"><img src="{ctx['IMG']['quote'][0]}" alt="{e(ctx['IMG']['quote'][1])}" width="{ctx['IMG']['quote'][2]}" height="{ctx['IMG']['quote'][3]}" decoding="async"></div><figcaption class="cap">Quotation 0101 from the demo company Example Glazing Ltd (made-up details): an arched top-light with Georgian bars, two side panels and a splashback with two holes, £550.37 inc VAT.</figcaption></figure>
+      <figure style="margin:0"><div class="doc"><img src="{ctx['IMG']['quote'][0]}" alt="{e(ctx['IMG']['quote'][1])}" width="{ctx['IMG']['quote'][2]}" height="{ctx['IMG']['quote'][3]}" decoding="async"></div><figcaption class="cap">Quotation 0101 from a sample company (Example Glazing Ltd, made-up details): an arched top-light with Georgian bars, two side panels and a splashback with two holes, £550.37 inc VAT.</figcaption></figure>
       <figure style="margin:0"><div class="doc"><img src="{ctx['IMG']['invoice'][0]}" alt="{e(ctx['IMG']['invoice'][1])}" width="{ctx['IMG']['invoice'][2]}" height="{ctx['IMG']['invoice'][3]}" decoding="async"></div><figcaption class="cap">The matching invoice, INV-0042, for the same job: £550.37.</figcaption></figure>
     </div>
   </div>

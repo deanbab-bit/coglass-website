@@ -65,6 +65,9 @@ def legal(ctx, name, path, title, description):
     h1 = re.search(r'<!-- h1: (.*?) -->', raw).group(1)
     intro = re.search(r'<!-- intro: (.*?) -->', raw).group(1)
     body_src = _CS.launch_text(re.sub(r'<!-- (h1|intro): .*? -->\n', '', raw))
+    # Internal notes ([[DECISION …]], TODOs) stay in the source only, never in the published page.
+    body_src = re.sub(r'^[ \t]*<!--.*?-->[ \t]*\n', '', body_src, flags=re.S | re.M)  # comment on its own line
+    body_src = re.sub(r'[ \t]*<!--.*?-->', '', body_src, flags=re.S)  # inline: keep the space after it
     body = f'''<section class="page-head"><div class="wrap"><h1>{h1}</h1><p>{intro}</p></div></section>
 <article class="prose">
 {body_src}</article>'''
@@ -152,7 +155,7 @@ def ipad(ctx):
     e, I = ctx['e'], ctx['ICON']
     src, alt, w, h = ctx['IMG']['ipad-planner']
     hero = (f'<div class="ipad-frame"><img src="{src}" alt="{e(alt)}" width="{w}" height="{h}" fetchpriority="high"></div>'
-            '<p class="cap">The real planner in a browser at iPad width: a Tuesday with 16 visits across five teams, on the demo company Example Glazing Ltd with made-up details.</p>')
+            '<p class="cap">The real planner in a browser at iPad width: a Tuesday with 16 visits across five teams, on a sample company (Example Glazing Ltd, made-up details).</p>')
     checks = lambda xs: '<ul class="checks">' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>'
 
     def block(kicker, h2, p, items, visual, link=None, rev=False, alt_bg=False):
