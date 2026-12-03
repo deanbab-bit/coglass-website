@@ -302,7 +302,7 @@ def extras_html(ctx, c):
       <tr><td>Additional office login (comes with its own inbox)</td><td>Ask us</td></tr>
       <tr><td>Additional fitter on the phone app</td><td>Ask us</td></tr>
       <tr><td>More SMS credit</td><td>Ask us — bought in advance, never billed in arrears</td></tr>
-      <tr><td>Coglass WhatsApp number (a UK mobile number for your business WhatsApp)</td><td>Coming soon</td></tr>
+      <tr><td>Coglass WhatsApp number — a mobile number for your business WhatsApp</td><td>Coming soon</td></tr>
       <tr><td>The app in your own branding (iPhone/Android)</td><td>Ask us</td></tr>
     </table></div>'''
         return extras, "The next person can't sign in until a place is free, or until we add another login to your plan."
@@ -325,7 +325,7 @@ def extras_html(ctx, c):
       <tr><td>Extra fitter login on the phone app</td><td>{fitter} a month{tax} — add it yourself</td></tr>
       <tr><td>Additional shared email inbox</td><td>{c['inbox']} a month{tax}</td></tr>
       <tr><td>More SMS credit</td><td>Ask us — bought in advance, never billed in arrears</td></tr>
-      <tr><td>Coglass WhatsApp number (a UK mobile number for your business WhatsApp)</td><td>Coming soon</td></tr>
+      <tr><td>Coglass WhatsApp number — a mobile number for your business WhatsApp</td><td>Coming soon</td></tr>
       <tr><td>The app in your own branding (iPhone/Android)</td><td>Ask us</td></tr>
     </table></div>
     <h3>Logins on each plan</h3>
