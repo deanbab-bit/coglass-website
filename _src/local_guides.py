@@ -17,7 +17,6 @@ Rules for the copy (same as countries.py, stricter because these pages talk abou
 Copy lives in GUIDES below; rendering is `guide_page`. Built from country_pages.build().
 """
 import html
-from countries import SUBSCRIBE as _SUB
 
 from countries import C
 import countries as CS
@@ -48,7 +47,7 @@ def guide_page(ctx, c, g, org, cta_band):
     others = [o for o in guides_for(c) if o['slug'] != g['slug']]
     more = ''.join(f'<li><a href="{gpath(c, o)}">{e(o["nav"])}</a></li>' for o in others)
     more += (f'<li><a href="{home}">Coglass in {e(c["in_name"])}</a></li>'
-             f'<li><a href="/{c["slug"]}/pricing/">Pricing in {e(c["currency"])}</a></li>'
+             f'<li><a href="/{c["slug"]}/pricing/">Pricing in {e(c["in_name"])}</a></li>'
              f'<li><a href="/{c["slug"]}/faq/">{e(c["short"])} FAQ</a></li>')
     body = f'''<section class="page-head"><div class="wrap">
   <nav aria-label="Breadcrumb" class="fine" style="margin:0 0 12px"><a href="{home}">Coglass in {e(c['in_name'])}</a> <span aria-hidden="true">›</span> Guides for glaziers</nav>
@@ -61,7 +60,7 @@ def guide_page(ctx, c, g, org, cta_band):
 <h2>Where Coglass fits</h2>
 {fits_note}
 <ul class="checks">{fits}</ul>
-<p>Want to see it working? <a href="{ctx['TRY_DEMO']}" target="_blank" rel="noopener">Try the live demo</a>{f' or <a href="/{c["slug"]}/pricing/#plans">start a 14-day trial</a>' if c['subscribe'] else f' or <a href="/{c["slug"]}/pricing/">see pricing in {e(c["currency"])}</a>'}.</p>
+<p>Want to see it working? <a href="{ctx['TRY_DEMO']}" target="_blank" rel="noopener">Try the live demo</a> or <a href="{ctx['trial_href'](c)}">start a 14-day free trial</a>.</p>
 <h2>Sources</h2>
 <ul>{sources}</ul>
 <p class="fine">This page explains the rules in general terms. Standards and tax rules change, and how they apply depends on the job — check the source, your building control body or your accountant before relying on it.</p>
@@ -633,7 +632,7 @@ GUIDES['uk'] = [
             ('GOV.UK — Find software for Making Tax Digital for Income Tax', 'https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax'),
             ('Xero — Making Tax Digital', 'https://www.xero.com/uk/programme/making-tax-digital/income-tax/'),
         ],
-        cta=('From invoice to Xero without re-typing', ('Start a 14-day trial and connect your Xero organisation — or try the live demo first.' if _SUB['uk'] else 'Try the live demo to see how invoices go to Xero.')),
+        cta=('From invoice to Xero without re-typing', 'Start a 14-day trial and connect your Xero organisation — or try the live demo first.'),
     ),
     dict(
         slug='van-mot-reminders', nav='Van MOTs and reminders',
@@ -667,7 +666,7 @@ GUIDES['uk'] = [
             ('GOV.UK — Get an MOT reminder', 'https://www.gov.uk/mot-reminder'),
             ('nidirect — How the MOT scheme works', 'https://www.nidirect.gov.uk/articles/how-mot-scheme-works'),
         ],
-        cta=('Keep every van on the road', ('Start a 14-day trial and add your fleet — or try the live demo first.' if _SUB['uk'] else 'Try the live demo to see how Coglass keeps track of your vans.')),
+        cta=('Keep every van on the road', 'Start a 14-day trial and add your fleet — or try the live demo first.'),
     ),
 ]
 

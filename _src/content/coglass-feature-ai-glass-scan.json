@@ -57,7 +57,7 @@
   ],
   [
    "Email inbox",
-   "Works on emails in your connected Gmail, Outlook or other mailbox."
+   "Works on the emails in your Coglass inbox."
   ],
   [
    "Messages on the job",
@@ -65,7 +65,7 @@
   ],
   [
    "{{whatsapp::WhatsApp too, Messenger coming soon::WhatsApp and Messenger — coming soon}}",
-   "{{whatsapp::Works on WhatsApp enquiries in your Coglass inbox. Messenger enquiries follow when Messenger switches on.::Scanning WhatsApp enquiries switches on with WhatsApp, which is approved by Meta and switching on shortly. Messenger follows when Messenger switches on.}}"
+   "{{whatsapp::Works on WhatsApp enquiries in your Coglass inbox. Messenger enquiries follow when Messenger switches on.::Scanning WhatsApp enquiries switches on with WhatsApp, which is approved by Meta and coming soon. Messenger follows when Messenger switches on.}}"
   ],
   [
    "On every plan",

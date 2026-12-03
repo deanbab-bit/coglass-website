@@ -5,7 +5,7 @@
  "eyebrow": "Feature — Invoicing",
  "h1": "Get paid faster,",
  "h1_accent": "see what's owed",
- "lead": "Deposits, VAT or GST, proformas and payments — with overdue invoices flagged automatically, so you can see who to chase. Push to Xero, and let customers pay online from their invoice link.",
+ "lead": "Deposits, VAT or GST, proformas and payments — with overdue invoices flagged automatically, so you can see who to chase. Push to Xero, and — once you connect Stripe — let customers pay online from their invoice link.",
  "steps_label": "How it works",
  "steps_h2": "From job completion to payment recorded — fully tracked",
  "steps_sub": "Coglass invoicing follows the natural flow of a glazing job. Here's how it works in practice.",
@@ -69,7 +69,7 @@
   ],
   [
    "Pay online",
-   "Customers can pay an invoice online from its link{{webshop::, and webshop orders can be paid by card (Stripe) or PayPal.::. Card and PayPal checkout on your own webshop is coming soon.}}"
+   "Once you connect Stripe, customers can pay an invoice online from its link{{webshop::, and webshop orders can be paid by card (Stripe) or PayPal.::. Card and PayPal checkout on your own webshop is coming soon.}}"
   ],
   [
    "Deposit invoices",

@@ -26,13 +26,13 @@ import countries as CS  # noqa: E402
 SITE = 'https://coglass.net'
 CONTACT = 'contact@coglass.co.uk'
 PHONE = '0121 517 0383'
-# The only way to sign up is the 14-day trial (no card needed to start since Dec 2026) on accounts.coglass.co.uk, started from a country's
-# pricing plans. (/signup.html used to be a "book a demo" lead form; it is now just a redirect — Dean, Nov 2026:
-# no demo booking, people can try the live demo themselves.)
-TRIAL = '/pricing/#plans'
-TRIAL_TEXT = 'Start 14-day free trial'
+# The only way to sign up is the 14-day trial (no card needed) on accounts.coglass.co.uk. Since Dec 2026 every
+# "Start free trial" button goes straight to the sign-up form, from anywhere in the world (no country chooser first).
+# (/signup.html used to be a "book a demo" lead form; it is now just a redirect.)
+TRIAL = 'https://accounts.coglass.co.uk/subscribe'
+TRIAL_TEXT = 'Start your free trial'
 SIGN_IN = 'https://accounts.coglass.co.uk'
-ASSET_V = '7'
+ASSET_V = '8'
 # App Store links must carry a storefront code: without one Apple sends visitors to the US store, where
 # the app isn't listed (404). Live in these storefronts; the Isle of Man, Jersey, Guernsey and Gibraltar
 # have no store of their own and use gb, as do the global pages.
@@ -67,28 +67,20 @@ def nav_for(country):
             ('Pricing', f'/{s}/pricing/'), ('FAQ', f'/{s}/faq/'), ('Help', '/support/')]
 
 
-def trial_href(country=None):
-    """Where "Start 14-day free trial" goes: that country's plans, or the country chooser on global pages."""
-    return f'/{country["slug"]}/pricing/#plans' if country else TRIAL
-
-
-def notify_href(country):
-    """Register interest in a country that isn't on sale yet: a plain email to us (no form, no demo request)."""
-    from urllib.parse import quote
-    return f'mailto:{CONTACT}?subject=' + quote(f'Tell me when Coglass opens in {country["in_name"]}')
-
-
-def notify_label(country, short=False):
-    return 'Get notified' if short else f'Get notified when Coglass opens in {e(country["in_name"])}'
+def trial_href(country=None, plan=None):
+    """The sign-up form on accounts.coglass.co.uk. A local page passes its country so the form starts on it;
+    the form itself lets anyone pick any country."""
+    q = []
+    if plan:
+        q.append(f'plan={plan}')
+    if country and country['key'] != 'uk':
+        q.append(f'country={country["slug"]}')
+    return TRIAL + ('?' + '&amp;'.join(q) if q else '')
 
 
 def trial_btn(country=None, cls='btn acc lg', short=False):
-    """The main call to action. A country not yet on sale (countries.SUBSCRIBE False — the accounts site bills GBP
-    only) is NOT sent to the Stripe trial: it gets "Get notified when Coglass opens in <country>" (an email to us).
-    Flip that country's SUBSCRIBE to True and every button becomes the trial."""
-    if country and not country['subscribe']:
-        return f'<a class="{cls}" href="{notify_href(country)}">{notify_label(country, short)}</a>'
-    if not country and not CS.TRIAL_LIVE:
+    """The main call to action: straight to the trial sign-up form (no country chooser, no "Get notified")."""
+    if not CS.SELLING:
         return f'<a class="{cls}" href="/pricing/">See pricing</a>'
     return f'<a class="{cls}" href="{trial_href(country)}">{"Start free trial" if short else TRIAL_TEXT}</a>'
 
@@ -97,9 +89,6 @@ def header(current, country=None):
     links = ''.join(
         f'<a href="{href}"{" aria-current=page" if href == current else ""}>{e(t)}</a>' for t, href in nav_for(country))
     home = f'/{country["slug"]}/' if country else '/'
-    cty = (f'<a class="cty" href="/#countries"><span class="sr-only">Country: </span>{e(country["short"])}'
-           f'<span class="sr-only"> (change country)</span></a>') if country else \
-          '<a class="cty" href="/#countries">Country</a>'
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
@@ -110,7 +99,6 @@ def header(current, country=None):
     </button>
     <nav class="nav" id="site-nav" aria-label="Main">{links}</nav>
     <div class="head-ctas">
-      {cty}
       <a class="btn" href="{SIGN_IN}">Sign in</a>
       {trial_btn(country, 'btn pri', short=True)}
     </div>
@@ -124,14 +112,14 @@ def footer(country=None):
     uk = (not country) or country['key'] == 'uk'
     phone_txt, phone_tel = (PHONE, '01215170383') if uk else (PHONE_INTL, '+441215170383')
     clinks = ' · '.join(f'<a href="/{k}/"{" aria-current=page" if country and country["key"] == k else ""}>{_cs.C[k]["name"]}</a>'
-                        for k in _cs.ORDER)
+                        for k in _cs.LOCAL_PAGES)
     pricing = f'/{country["slug"]}/pricing/' if country else '/pricing/'
     return f'''<footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
       <div>
         <a class="logo" href="/" aria-label="Coglass home">{LOGO_SVG}<span>COGLASS</span></a>
-        <p style="margin:12px 0 0;max-width:340px">Software for glass and glazing companies — quotes, surveys, production, fitting and invoicing in one system. Made in the UK.</p>
+        <p style="margin:12px 0 0;max-width:340px">Software for glass and glazing companies — quotes, surveys, production, fitting and invoicing in one system. Built in the UK, available worldwide.</p>
       </div>
       <div>
         <h2>Product</h2>
@@ -141,9 +129,9 @@ def footer(country=None):
           <li><a href="{pricing}">Pricing</a></li>
           <li><a href="/coglass-ipad.html">Coglass on the iPad</a></li>
           <li><a href="/coglass-feature-mobile.html">Mobile app</a></li>
-          <li><a href="/coglass-feature-customer-portal.html">Customer portal</a>{soon_badge('portal')}</li>
+          <li><a href="/coglass-feature-customer-portal.html">Customer portal</a></li>
           <li><a href="/coglass-feature-xero.html">Xero</a></li>
-          <li><a href="/coglass-feature-webshop.html">Webshop</a>{soon_badge('webshop')}</li>
+          <li><a href="/coglass-feature-webshop.html">Webshop</a></li>
           <li><a href="/coglass-for-merchants.html">For glass merchants</a></li>
           <li><a href="/coglass-for-sealed-units.html">For sealed unit makers</a></li>
         </ul>
@@ -167,7 +155,7 @@ def footer(country=None):
         </ul>
       </div>
     </div>
-    <p class="countries"><span>Coglass in:</span> {clinks}. The UK site also covers the Isle of Man, Jersey, Guernsey and Gibraltar.</p>{_lg.footer_links(country)}
+    <p class="countries"><span>Local pages:</span> {clinks}.</p>{_lg.footer_links(country)}
     <div class="legal">Coglass is a product of Halliday Morrow Ltd, registered in England &amp; Wales, company no. 17358542 · VAT no. 526 4805 84 · Registered office: 39a The Riddings, Sutton Coldfield, England, B76 1RW. © 2026 Halliday Morrow Ltd.</div>
   </div>
 </footer>'''
@@ -215,7 +203,6 @@ def layout(*, path, title, description, body, current=None, og_title=None, jsonl
 {ld}{head}</head>
 <body>
 {header(current, country)}
-<div class="suggest" id="cty-suggest" data-current="{country['key'] if country else ''}" hidden></div>
 <main id="main">
 {body}
 </main>
@@ -244,7 +231,7 @@ TRY_DEMO = 'https://demo.coglass.app/login?try=1'
 # Set back to True to bring every demo button and mention back.
 SHOW_DEMO = False
 TRY_NOTE = 'no sign-up, nothing you do reaches anyone.'
-TRIAL_NOTE = 'no card needed — confirm your email and you\'re in. Add a card before day 14 to keep going.'
+TRIAL_NOTE = '14 days free · No card needed · Cancel any time.'
 
 
 def try_demo(cls='btn lg'):
@@ -258,9 +245,10 @@ def try_note(dark=False, trial=None):
     """The small print under the two buttons, one labelled line per button so the demo's "no sign-up" isn't read as
     the trial's. trial=None → global pages (a trial button whenever any country is on sale); country pages pass
     c['subscribe']."""
-    trial = CS.TRIAL_LIVE if trial is None else trial
+    trial = CS.SELLING if trial is None else trial
     attrs = ' style="margin:14px auto 0;font-size:14px"' if dark else ' class="fine"'
-    lines = ([f'<strong>Free trial:</strong> {e(TRIAL_NOTE)}'] if trial else []) + ([f'<strong>Live demo:</strong> {e(TRY_NOTE)}'] if SHOW_DEMO else [])
+    label = '<strong>Free trial:</strong> ' if SHOW_DEMO else ''
+    lines = ([f'{label}{e(TRIAL_NOTE)}'] if trial else []) + ([f'<strong>Live demo:</strong> {e(TRY_NOTE)}'] if SHOW_DEMO else [])
     if not lines:
         return ''
     return f'<p{attrs}>{"<br>".join(lines)}</p>'
@@ -425,7 +413,8 @@ def soon_badge(key):
 
 
 def related_html(exclude=None):
-    return ''.join(f'<li><a href="/{s}.html">{e(n)}</a>{soon_badge(s)}</li>' for s, n in RELATED if s != exclude)
+    # No "Coming soon" pills here: the portal and webshop pages say so themselves (one place, not every page).
+    return ''.join(f'<li><a href="/{s}.html">{e(n)}</a></li>' for s, n in RELATED if s != exclude)
 
 
 RELATED = [
@@ -540,7 +529,7 @@ def feature_page(slug, d):
       <p class="lead">{e(d['lead'])}</p>
       <div class="ctas">{ctas}</div>
       {note}
-      {trust(['14-day trial' if CS.TRIAL_LIVE else 'No setup fee', 'iPhone, Android & web', 'Every feature on every plan'])}
+      {trust(['14-day free trial' if CS.SELLING else 'No setup fee', 'iPhone, Android & web', 'Every feature on every plan'])}
     </div>
     <div class="visual">{visual_html(slug)}</div>
   </div>
@@ -623,7 +612,7 @@ def write(rel, content):
 def main():
     ctx = dict(related_html=related_html, soon_badge=soon_badge, big_phone=big_phone, phone_img=phone_img, visual_html=visual_html, RELATED=RELATED, layout=layout, e=e, trust=trust, shot=shot, cta_band=cta_band, phone=phone, panel=panel, IMG=IMG,
                ICON=ICON, TRIAL=TRIAL, TRIAL_TEXT=TRIAL_TEXT, SIGN_IN=SIGN_IN, CONTACT=CONTACT, PHONE=PHONE, PHONE_INTL=PHONE_INTL, SITE=SITE,
-               trial_href=trial_href, trial_btn=trial_btn, notify_href=notify_href, app_store=app_store, try_demo=try_demo, try_note=try_note, TRY_DEMO=TRY_DEMO)
+               trial_href=trial_href, trial_btn=trial_btn, app_store=app_store, try_demo=try_demo, try_note=try_note, TRY_DEMO=TRY_DEMO)
     cdir = os.path.join(SRC, 'content')
     for f in sorted(os.listdir(cdir)):
         slug = f[:-5]
