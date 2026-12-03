@@ -73,7 +73,7 @@ def legal(ctx, name, path, title, description):
 
 def signup_redirect(ctx):
     """/signup.html used to be the "book a demo" lead form (posted to hq.coglass.app/api/leads). Dean, Nov 2026:
-    the only way to start is the 14-day card trial from a country's pricing plans, and anyone who wants to look
+    the only way to start is the 14-day trial from a country's pricing plans, and anyone who wants to look
     first can try the live demo — so this page just forwards old links and search results.
     ?country=<slug> goes to that country's pricing (assets/signup-redirect.js; the CSP allows no inline script);
     without JS, the meta refresh goes to the country chooser and the links below are there to click."""
@@ -83,7 +83,7 @@ def signup_redirect(ctx):
     body = f'''<section class="page-head"><div class="wrap"><h1>Start your 14-day trial</h1><p>Taking you to the plans for your country…</p></div></section>
 <section class="sect" style="padding-top:44px">
   <div class="wrap" style="max-width:760px">
-    <p>To start with Coglass, pick a plan for your country — your first 14 days are free, and you can cancel before the trial ends and pay nothing.</p>
+    <p>To start with Coglass, pick a plan for your country — your first 14 days are free and no card is needed to start. Add a card before day 14 to keep going; if you don't, the trial just stops and nothing is charged.</p>
     <div class="ctas"><a class="btn acc lg" href="{ctx['TRIAL']}" id="signup-go">{ctx['TRIAL_TEXT']}</a>{ctx['try_demo']()}</div>
     {ctx['try_note']()}
     <p>Pricing by country: {links}. The UK prices also cover <a href="/uk/pricing/#crown">the Isle of Man, Jersey, Guernsey and Gibraltar</a>.</p>

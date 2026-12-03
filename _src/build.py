@@ -26,7 +26,7 @@ import countries as CS  # noqa: E402
 SITE = 'https://coglass.net'
 CONTACT = 'contact@coglass.co.uk'
 PHONE = '0121 517 0383'
-# The only way to sign up is the 14-day card trial on accounts.coglass.co.uk, started from a country's
+# The only way to sign up is the 14-day trial (no card needed to start since Dec 2026) on accounts.coglass.co.uk, started from a country's
 # pricing plans. (/signup.html used to be a "book a demo" lead form; it is now just a redirect — Dean, Nov 2026:
 # no demo booking, people can try the live demo themselves.)
 TRIAL = '/pricing/#plans'
@@ -244,7 +244,7 @@ TRY_DEMO = 'https://demo.coglass.app/login?try=1'
 # Set back to True to bring every demo button and mention back.
 SHOW_DEMO = False
 TRY_NOTE = 'no sign-up, nothing you do reaches anyone.'
-TRIAL_NOTE = 'card taken today, nothing charged for 14 days. Cancel any time.'
+TRIAL_NOTE = 'no card needed — confirm your email and you\'re in. Add a card before day 14 to keep going.'
 
 
 def try_demo(cls='btn lg'):

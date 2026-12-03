@@ -50,7 +50,7 @@ def software(site, url, offer_list):
 
 
 def plan_cta(ctx, c, k, n):
-    """(href, label, new_tab). On sale: the card trial on accounts.coglass.co.uk. Not on sale yet (SUBSCRIBE False —
+    """(href, label, new_tab). On sale: the trial on accounts.coglass.co.uk. Not on sale yet (SUBSCRIBE False —
     the accounts site bills GBP only): never the Stripe trial; "Get notified when Coglass opens in <country>" (an email to us)."""
     if c['subscribe']:
         q = f'?plan={k}' + ('' if c['key'] == 'uk' else f'&country={c["slug"]}')
@@ -308,7 +308,7 @@ def extras_html(ctx, c):
     office, fitter = seats['office'], seats['fitter']
     rows = ''.join(f'<tr><th scope="row">{n}</th><td>{o}</td><td>{f}</td><td>{xo}</td><td>{xf}</td></tr>'
                    for n, o, f, xo, xf in [
-                       ('Starter', '1', '3', f'{office} a month', f'{fitter} a month'),
+                       ('Starter', '1', '2', f'{office} a month', f'{fitter} a month'),
                        ('Professional', '3', '8', f'{office} a month', f'{fitter} a month'),
                        ('Business', '7', '12', f'{office} a month', f'{fitter} a month'),
                        ('Enterprise', 'Unlimited', 'Unlimited', '—', '—'),
@@ -349,8 +349,9 @@ def country_pricing(ctx, c):
     e, site = ctx['e'], ctx['SITE']
     CONTACT = ctx['CONTACT']
     if c['subscribe']:
-        start = ('<div class="note"><strong>How the trial works.</strong> Your first 14 days are free. We take your card when you start and '
-                 'charge nothing until the trial ends — cancel before then and you pay nothing. We email you before the first payment. '
+        start = ('<div class="note"><strong>How the trial works.</strong> Your first 14 days are free and no card is needed to start — '
+                 'confirm your email and you\'re in. To keep going, add a card before day 14; if you don\'t, the trial just stops and '
+                 'nothing is charged. We email you before the trial ends. '
                  "During the trial every feature is switched on with no limits; your plan's limits apply from the first payment.</div>")
         ph, tel = (ctx['PHONE'], '01215170383') if c['key'] == 'uk' else (ctx['PHONE_INTL'], '+441215170383')
         start += (f'<p>Questions first? Email <a href="mailto:{CONTACT}">{CONTACT}</a> or call <a href="tel:{tel}">{ph}</a>, '
