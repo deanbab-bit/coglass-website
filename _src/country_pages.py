@@ -50,7 +50,7 @@ def software(site, url, offer_list):
 
 
 def plan_cta(ctx, c, k, n):
-    """(href, label, new_tab). On sale: the card trial on accounts.coglass.co.uk. Not on sale yet (SUBSCRIBE False —
+    """(href, label, new_tab). On sale: the trial on accounts.coglass.co.uk. Not on sale yet (SUBSCRIBE False —
     the accounts site bills GBP only): never the Stripe trial; "Get notified when Coglass opens in <country>" (an email to us)."""
     if c['subscribe']:
         q = f'?plan={k}' + ('' if c['key'] == 'uk' else f'&country={c["slug"]}')
@@ -302,13 +302,14 @@ def extras_html(ctx, c):
       <tr><td>Additional office login (comes with its own inbox)</td><td>Ask us</td></tr>
       <tr><td>Additional fitter on the phone app</td><td>Ask us</td></tr>
       <tr><td>More SMS credit</td><td>Ask us — bought in advance, never billed in arrears</td></tr>
+      <tr><td>Coglass WhatsApp number — a mobile number for your business WhatsApp</td><td>Coming soon</td></tr>
       <tr><td>The app in your own branding (iPhone/Android)</td><td>Ask us</td></tr>
     </table></div>'''
         return extras, "The next person can't sign in until a place is free, or until we add another login to your plan."
     office, fitter = seats['office'], seats['fitter']
     rows = ''.join(f'<tr><th scope="row">{n}</th><td>{o}</td><td>{f}</td><td>{xo}</td><td>{xf}</td></tr>'
                    for n, o, f, xo, xf in [
-                       ('Starter', '1', '3', f'{office} a month', f'{fitter} a month'),
+                       ('Starter', '1', '2', f'{office} a month', f'{fitter} a month'),
                        ('Professional', '3', '8', f'{office} a month', f'{fitter} a month'),
                        ('Business', '7', '12', f'{office} a month', f'{fitter} a month'),
                        ('Enterprise', 'Unlimited', 'Unlimited', '—', '—'),
@@ -324,6 +325,7 @@ def extras_html(ctx, c):
       <tr><td>Extra fitter login on the phone app</td><td>{fitter} a month{tax} — add it yourself</td></tr>
       <tr><td>Additional shared email inbox</td><td>{c['inbox']} a month{tax}</td></tr>
       <tr><td>More SMS credit</td><td>Ask us — bought in advance, never billed in arrears</td></tr>
+      <tr><td>Coglass WhatsApp number — a mobile number for your business WhatsApp</td><td>Coming soon</td></tr>
       <tr><td>The app in your own branding (iPhone/Android)</td><td>Ask us</td></tr>
     </table></div>
     <h3>Logins on each plan</h3>
@@ -349,9 +351,11 @@ def country_pricing(ctx, c):
     e, site = ctx['e'], ctx['SITE']
     CONTACT = ctx['CONTACT']
     if c['subscribe']:
-        start = ('<div class="note"><strong>How the trial works.</strong> Your first 14 days are free. We take your card when you start and '
-                 'charge nothing until the trial ends — cancel before then and you pay nothing. We email you before the first payment. '
-                 "During the trial every feature is switched on with no limits; your plan's limits apply from the first payment.</div>")
+        start = ('<div class="note"><strong>How the trial works.</strong> Your first 14 days are free and no card is needed to start — '
+                 'confirm your email and you\'re in. To keep going, add a card before day 14; if you don\'t, the trial just stops and '
+                 'nothing is charged. We email you before the trial ends. '
+                 "During the trial every feature is switched on. Texts are capped at 50 for the trial; your plan's limits apply from the "
+                 'first payment.</div>')
         ph, tel = (ctx['PHONE'], '01215170383') if c['key'] == 'uk' else (ctx['PHONE_INTL'], '+441215170383')
         start += (f'<p>Questions first? Email <a href="mailto:{CONTACT}">{CONTACT}</a> or call <a href="tel:{tel}">{ph}</a>, '
                   f'or <a href="{ctx["TRY_DEMO"]}" target="_blank" rel="noopener">try the live demo</a>.</p>')
@@ -379,10 +383,10 @@ def country_pricing(ctx, c):
     <p class="fine">This is how we bill you, not tax advice for your own business.</p>'''
     sms = f'<p class="fine">{e(c["sms_note"])}</p>' if c.get('sms_note') else ''
     extras, seat_limit = extras_html(ctx, c)
-    wa_limit = ('\n      <tr><td>Your WhatsApp allowance</td><td>WhatsApp messages to customers pause until next month\'s allowance; '
-                'send by email or SMS in the meantime. Replies from customers are free and never count.</td></tr>') if CS.WHATSAPP_LIVE else ''
+    # No WhatsApp allowance row: Meta bills message charges to the glazier directly (Dean, 3 Dec 2026).
+    wa_limit = ''
     tz = f'<p>{e(c["support"])}</p>'
-    body = f'''<section class="page-head"><div class="wrap"><h1>Coglass pricing in {e(c['in_name'])}</h1><p>Everything in Coglass on every plan, priced in {e(c['currency'])} by the size of your team. {e(c['price_basis'])} Last updated: October 2026.</p></div></section>
+    body = f'''<section class="page-head"><div class="wrap"><h1>Coglass pricing in {e(c['in_name'])}</h1><p>Everything in Coglass on every plan, priced in {e(c['currency'])} by the size of your team. {e(c['price_basis'])} Last updated: December 2026.</p></div></section>
 <section class="sect" style="padding-top:44px">
   <div class="wrap">
     <p style="max-width:780px;color:var(--ink2)">All plans include the full system — {e(pricing_includes())} Plans differ by how many people use Coglass and how much you put through it, not by which features you get.{e((' ' + CS.portal_shop_soon_sentence()) if CS.portal_shop_soon_sentence() else '')}</p>
@@ -583,7 +587,7 @@ def pricing_chooser(ctx):
         f'<tr><th scope="row"><a href="{cpath(C[k], "pricing")}" data-country="{k}">{e(C[k]["name"])}</a></th>'
         + ''.join(f'<td>{C[k]["prices"][p]}</td>' for _, p, _ in PLAN_NAMES) + f'<td>{e(C[k]["tax_short"])}</td></tr>'
         for k in ORDER)
-    body = f'''<section class="page-head"><div class="wrap"><h1>Pricing</h1><p>Everything in Coglass on every plan, priced in your currency by the size of your team. Choose your country for its plans, tax and billing details. Last updated: October 2026.</p></div></section>
+    body = f'''<section class="page-head"><div class="wrap"><h1>Pricing</h1><p>Everything in Coglass on every plan, priced in your currency by the size of your team. Choose your country for its plans, tax and billing details. Last updated: December 2026.</p></div></section>
 <section class="sect" style="padding-top:44px" id="plans">
   <div class="wrap">
     <h2>Choose your country</h2>

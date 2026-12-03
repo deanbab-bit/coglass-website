@@ -2,7 +2,7 @@
 
 LAUNCH-DAY SWITCH
 -----------------
-`SUBSCRIBE` below decides, per country, whether the plan buttons go to card checkout on
+`SUBSCRIBE` below decides, per country, whether the plan buttons go to the trial sign-up on
 accounts.coglass.co.uk ("Start 14-day trial") or, while a country isn't on sale, to the live demo (there is
 no demo-booking form any more — Dean, Nov 2026).
 The accounts site only bills in GBP today, so every country except the UK is False.
@@ -65,17 +65,18 @@ ORDER = ['uk', 'ie', 'au', 'nz', 'za', 'na', 'bw', 'mt']
 
 # Plan allowances are the same in every country; only the price changes.
 PLAN_LINES = {
-    'starter': ['1 office login', '3 fitters on the phone app', '150 orders a month', '1 email inbox', '1 shop-floor device', '100 SMS a month', 'Unlimited AI glass scans'],
+    'starter': ['1 office login', '2 fitters on the phone app', '150 orders a month', '1 email inbox', '1 shop-floor device', '50 SMS a month', 'Unlimited AI glass scans'],
     'professional': ['3 office logins', '8 fitters on the phone app', '500 orders a month', '3 email inboxes', '2 shop-floor devices', '300 SMS a month', 'Unlimited AI glass scans'],
     'business': ['7 office logins', '12 fitters on the phone app', '1,500 orders a month', '7 email inboxes', '4 shop-floor devices', '750 SMS a month', 'Unlimited AI glass scans'],
 }
 PLAN_NAMES = [('Starter', 'starter', False), ('Professional', 'professional', True), ('Business', 'business', False)]
 
-# Outbound WhatsApp messages a month (replies from customers are free) — the app's PLAN_TIERS
-# maxWhatsappPerMonth (src/lib/plan-tiers.ts). Enterprise is unlimited. Inserted straight after the SMS
-# line on the plan cards, labelled "when WhatsApp switches on" while WHATSAPP_LIVE is False.
-WHATSAPP_LINES = {'starter': '500 WhatsApp messages a month', 'professional': '1,500 WhatsApp messages a month',
-                  'business': '3,000 WhatsApp messages a month'}
+# The WhatsApp line on each plan card. Dean, 3 Dec 2026: no message allowance is quoted any more — Meta bills
+# each glazier directly for WhatsApp message charges (Coglass is a Meta Tech Provider; the glazier adds their own
+# card in WhatsApp Manager). Inserted straight after the SMS line on the plan cards, labelled "when WhatsApp
+# switches on" while WHATSAPP_LIVE is False.
+_WA_LINE = 'WhatsApp inbox included — Meta bills message charges to you directly (replies within 24 hours are free)'
+WHATSAPP_LINES = {'starter': _WA_LINE, 'professional': _WA_LINE, 'business': _WA_LINE}
 
 
 def wa(live, soon):
@@ -83,7 +84,7 @@ def wa(live, soon):
 
 
 def plan_lines(k):
-    """The bullet list for one plan card: PLAN_LINES, plus the WhatsApp allowance after SMS
+    """The bullet list for one plan card: PLAN_LINES, plus the WhatsApp line after SMS
     (labelled "when WhatsApp switches on" until it's live)."""
     lines = list(PLAN_LINES[k])
     i = next(n for n, x in enumerate(lines) if 'SMS' in x)
@@ -161,10 +162,11 @@ def _wa_point(where):
 def _wa_faq(where):
     return ('Can I message customers on WhatsApp?',
             wa('Yes. Connect your own WhatsApp Business number in Coglass Settings, then send quotes and invoices on '
-               'WhatsApp and answer customers from the Coglass inbox, with their messages and photos kept on the job. Every '
-               'plan includes a monthly allowance of WhatsApp messages; replies from customers are free.',
-               'Soon. WhatsApp in Coglass is approved by Meta, and one-click connect is switching on shortly — included in '
-               'your plan, with a monthly allowance of WhatsApp messages. Until then you can reach customers by '
+               'WhatsApp and answer customers from the Coglass inbox, with their messages and photos kept on the job. The WhatsApp '
+               'inbox is included in every plan; Meta bills any message charges to you directly, and replies within 24 hours '
+               'are free.',
+               'Soon. WhatsApp in Coglass is approved by Meta, and one-click connect is switching on shortly — the inbox is '
+               'included in your plan, and Meta bills any message charges to you directly. Until then you can reach customers by '
                'email, SMS and the chat on your quote and tracking pages.'))
 
 
@@ -183,8 +185,8 @@ C = {}
 C['uk'] = dict(
     code='GB', slug='uk', name='United Kingdom', short='UK', in_name='the UK', lang='en-GB', og_locale='en_GB',
     hreflang=['en-GB', 'en-IM', 'en-JE', 'en-GG', 'en-GI'],
-    currency='GBP', sym='£', prices={'starter': '£89', 'professional': '£199', 'business': '£399'},
-    num={'starter': 89, 'professional': 199, 'business': 399}, inbox='£7.50', tax='VAT', per='per month + VAT',
+    currency='GBP', sym='£', prices={'starter': '£49', 'professional': '£149', 'business': '£299'},
+    num={'starter': 49, 'professional': 149, 'business': 299}, inbox='£7.50', tax='VAT', per='per month + VAT',
     # Extra logins bought self-serve at accounts.coglass.co.uk → Billing → Extra logins (Dean, 21 Oct 2026).
     # Only priced in GBP today, so other countries still say "Ask us".
     seats={'office': '£29', 'fitter': '£6'},
@@ -196,7 +198,7 @@ C['uk'] = dict(
          'that look the part. One system for the office, the van and the workshop.',
     title='Coglass UK | Glazing Software for Glaziers, Glass Merchants & Sealed Unit Makers',
     description='Quotes with real glass drawings, surveys, production, supplier POs, fitting and VAT invoicing for UK glass and '
-                'glazing companies. From £89 a month + VAT. Covers the Isle of Man, Jersey, Guernsey and Gibraltar.',
+                'glazing companies. From £49 a month + VAT. Covers the Isle of Man, Jersey, Guernsey and Gibraltar.',
     why_h2='Why UK glaziers choose Coglass',
     why=[
         ('Drawn, priced and ordered properly', 'Shapes, holes, cut-outs, Georgian bars and leaded lights drawn to size in mm — '
@@ -211,7 +213,7 @@ C['uk'] = dict(
          'keeps working with no signal.'),
         ('A UK team', 'Coglass is made by Halliday Morrow Ltd in England. Talk to the people who build it, during UK business hours.'),
     ],
-    proof=[('From £89', 'a month + VAT'), ('Every feature', 'on every plan'), ('No setup fee', 'no minimum term'), ('UK team', 'made in England')],
+    proof=[('From £49', 'a month + VAT'), ('Every feature', 'on every plan'), ('No setup fee', 'no minimum term'), ('UK team', 'made in England')],
     support='Our team is in the UK. Email or call during UK business hours and we usually reply within one working day; '
             'inside Coglass there is also a chat button.',
     tz_note=None,
@@ -234,9 +236,9 @@ C['uk'] = dict(
          'pounds. The Isle of Man is in the UK VAT area, so UK VAT is added; for businesses in Jersey, Guernsey and Gibraltar no '
          'UK VAT is added. When you sign up, choose your island or Gibraltar as the country — the pricing page has a link for '
          'each.'),
-        (('How does the trial work?', 'Pick a plan on the pricing page. We take your card at sign-up and charge nothing for 14 '
-          'days; cancel before the trial ends and you pay nothing. If you would rather look around first, try the live demo — '
-          'no sign-up needed.')
+        (('How does the trial work?', 'Pick a plan on the pricing page. No card is needed to start: confirm your email '
+          'and you are in. Add a card before day 14 to keep going; if you don\'t, the trial just stops and nothing is '
+          'charged. If you would rather look around first, try the live demo — no sign-up needed.')
          if SUBSCRIBE['uk'] else
          ('How do I get started?', 'Sign-up opens soon. Until then, try the live demo to see Coglass on a demo company\'s jobs.')),
         XERO_FAQ,
@@ -251,8 +253,8 @@ C['uk'] = dict(
 C['ie'] = dict(
     code='IE', slug='ie', name='Ireland', short='Ireland', in_name='Ireland', lang='en-IE', og_locale='en_IE',
     hreflang=['en-IE'],
-    currency='EUR', sym='€', prices={'starter': '€109', 'professional': '€239', 'business': '€469'},
-    num={'starter': 109, 'professional': 239, 'business': 469}, inbox='€9.00', tax='VAT', per='per month, no VAT added',
+    currency='EUR', sym='€', prices={'starter': '€59', 'professional': '€179', 'business': '€349'},
+    num={'starter': 59, 'professional': 179, 'business': 349}, inbox='€9.00', tax='VAT', per='per month, no VAT added',
     price_tax=', no VAT added', tax_short='No VAT added',
     price_basis='No VAT added — prices are for VAT-registered businesses (reverse charge).',
     eyebrow='Built for glaziers in Ireland',
@@ -261,7 +263,7 @@ C['ie'] = dict(
          'orders, scheduling and invoices. One system for the office, the van and the workshop.',
     title='Coglass Ireland | Glazing Software for Irish Glaziers & Glass Merchants',
     description='Glazing software for Irish glaziers: quotes in euro with glass drawings, offline surveys, supplier orders, '
-                'scheduling, Irish VAT invoices and Xero. From €109 a month for VAT-registered businesses, no VAT added.',
+                'scheduling, Irish VAT invoices and Xero. From €59 a month for VAT-registered businesses, no VAT added.',
     why_h2='Why Coglass suits glaziers in Ireland',
     why=[
         ('Euro quotes and Irish VAT', 'Quotes and invoices in euro, with your VAT number on them and the Irish VAT rates — '
@@ -276,7 +278,7 @@ C['ie'] = dict(
         ('Xero, set up your way', 'Invoices, payments and supplier bills push to your Xero organisation, coded to your own '
          'accounts and VAT rates.'),
     ],
-    proof=[('From €109', 'a month, no VAT added'), ('Hosted in the EU', 'data held in Germany'), ('Same clock', 'as our UK team'), ('iPhone · Android · web', '')],
+    proof=[('From €59', 'a month, no VAT added'), ('Hosted in the EU', 'data held in Germany'), ('Same clock', 'as our UK team'), ('iPhone · Android · web', '')],
     support='Our team is in the UK, on the same clock as Ireland. Email or call during business hours and we usually reply '
             'within one working day; inside Coglass there is also a chat button.',
     tz_note=None,
@@ -311,8 +313,8 @@ C['ie'] = dict(
 C['au'] = dict(
     code='AU', slug='au', name='Australia', short='Australia', in_name='Australia', lang='en-AU', og_locale='en_AU',
     hreflang=['en-AU'],
-    currency='AUD', sym='A$', prices={'starter': 'A$169', 'professional': 'A$379', 'business': 'A$759'},
-    num={'starter': 169, 'professional': 379, 'business': 759}, inbox='A$14.50', tax='GST', per='per month, no GST added',
+    currency='AUD', sym='A$', prices={'starter': 'A$89', 'professional': 'A$279', 'business': 'A$569'},
+    num={'starter': 89, 'professional': 279, 'business': 569}, inbox='A$14.50', tax='GST', per='per month, no GST added',
     price_tax=', no GST added', tax_short='No GST added',
     price_basis='No GST added — prices are for GST-registered businesses with an ABN.',
     eyebrow='Built for glaziers in Australia',
@@ -321,7 +323,7 @@ C['au'] = dict(
          'scheduling and GST tax invoices. One system for the office, the ute and the workshop.',
     title='Coglass Australia | Glazing Software for Australian Glaziers',
     description='Glazing software for Australian glaziers: quotes with glass drawings, offline surveys, supplier orders, '
-                'scheduling, GST tax invoices with your ABN, and Xero. From A$169 a month for GST-registered businesses, no GST added.',
+                'scheduling, GST tax invoices with your ABN, and Xero. From A$89 a month for GST-registered businesses, no GST added.',
     why_h2='Why Coglass suits glaziers in Australia',
     why=[
         ('GST tax invoices', 'Invoices headed "Tax invoice", with your ABN and GST at 10% — and quotes in Australian dollars.'),
@@ -335,7 +337,7 @@ C['au'] = dict(
         ('Drawn and priced properly', 'Shapes, holes, cut-outs and IGU make-ups drawn to size in mm, priced from your own '
          'catalogue and trade price lists.'),
     ],
-    proof=[('From A$169', 'a month, no GST added'), ('Every feature', 'on every plan'), ('No setup fee', 'no minimum term'), ('iPhone · Android · web', '')],
+    proof=[('From A$89', 'a month, no GST added'), ('Every feature', 'on every plan'), ('No setup fee', 'no minimum term'), ('iPhone · Android · web', '')],
     support='Our team is in the UK. Australian business hours overlap our early morning and late evening — the east coast is '
             '9 to 11 hours ahead of the UK, depending on the season and your state. Email any time and we usually reply within '
             'one UK working day.',
@@ -362,8 +364,8 @@ C['au'] = dict(
 C['nz'] = dict(
     code='NZ', slug='nz', name='New Zealand', short='New Zealand', in_name='New Zealand', lang='en-NZ', og_locale='en_NZ',
     hreflang=['en-NZ'],
-    currency='NZD', sym='NZ$', prices={'starter': 'NZ$209', 'professional': 'NZ$469', 'business': 'NZ$939'},
-    num={'starter': 209, 'professional': 469, 'business': 939}, inbox='NZ$17.50', tax='GST', per='per month, no GST added',
+    currency='NZD', sym='NZ$', prices={'starter': 'NZ$119', 'professional': 'NZ$349', 'business': 'NZ$699'},
+    num={'starter': 119, 'professional': 349, 'business': 699}, inbox='NZ$17.50', tax='GST', per='per month, no GST added',
     price_tax=', no GST added', tax_short='No GST added',
     price_basis='No GST added — prices are for GST-registered businesses.',
     eyebrow='Built for glaziers in New Zealand',
@@ -372,7 +374,7 @@ C['nz'] = dict(
          'scheduling and GST invoices. One system for the office, the van and the workshop.',
     title='Coglass New Zealand | Glazing Software for NZ Glaziers',
     description='Glazing software for New Zealand glaziers: quotes with glass drawings, offline surveys, supplier orders, '
-                'scheduling, GST invoices and Xero. From NZ$209 a month for GST-registered businesses, no GST added.',
+                'scheduling, GST invoices and Xero. From NZ$119 a month for GST-registered businesses, no GST added.',
     why_h2='Why Coglass suits glaziers in New Zealand',
     why=[
         ('GST at 15%', 'Quotes and invoices in New Zealand dollars, with your GST number and GST at 15%.'),
@@ -385,7 +387,7 @@ C['nz'] = dict(
          'accounts and GST rates.'),
         ('Customers pay by card', 'Connect your Stripe account and customers can pay an invoice by card from its link.'),
     ],
-    proof=[('From NZ$209', 'a month, no GST added'), ('Every feature', 'on every plan'), ('No setup fee', 'no minimum term'), ('iPhone · Android · web', '')],
+    proof=[('From NZ$119', 'a month, no GST added'), ('Every feature', 'on every plan'), ('No setup fee', 'no minimum term'), ('iPhone · Android · web', '')],
     support='Our team is in the UK, 11 to 13 hours behind New Zealand depending on the season, so our working day is your '
             'evening and night. Email any time and we usually reply within one UK working day.',
     tz_note='New Zealand is 11 to 13 hours ahead of the UK.',
@@ -410,8 +412,8 @@ C['nz'] = dict(
 C['za'] = dict(
     code='ZA', slug='za', name='South Africa', short='South Africa', in_name='South Africa', lang='en-ZA', og_locale='en_ZA',
     hreflang=['en-ZA'],
-    currency='ZAR', sym='R', prices={'starter': 'R1,969', 'professional': 'R4,399', 'business': 'R8,809'},
-    num={'starter': 1969, 'professional': 4399, 'business': 8809}, inbox='R165', tax='VAT', per='per month, no VAT added',
+    currency='ZAR', sym='R', prices={'starter': 'R1,089', 'professional': 'R3,289', 'business': 'R6,599'},
+    num={'starter': 1089, 'professional': 3289, 'business': 6599}, inbox='R165', tax='VAT', per='per month, no VAT added',
     price_tax=', no VAT added', tax_short='No VAT added',
     price_basis='No VAT added — prices are for VAT-registered businesses.',
     eyebrow='Built for glaziers in South Africa',
@@ -420,7 +422,7 @@ C['za'] = dict(
          'suppliers, scheduling and tax invoices. One system for the office, the bakkie and the workshop.',
     title='Coglass South Africa | Glazing Software for South African Glaziers',
     description='Glazing software for South African glaziers: quotes in rand with glass drawings, offline surveys, supplier '
-                'orders, scheduling, VAT tax invoices and Xero. From R1,969 a month for VAT-registered businesses, no VAT added.',
+                'orders, scheduling, VAT tax invoices and Xero. From R1,089 a month for VAT-registered businesses, no VAT added.',
     why_h2='Why Coglass suits glaziers in South Africa',
     why=[
         ('Rand quotes and VAT tax invoices', 'Quotes and invoices in rand, with your VAT number and VAT at 15% — and your '
@@ -435,7 +437,7 @@ C['za'] = dict(
         ('Xero, set up your way', 'Invoices, payments and supplier bills push to your Xero organisation, coded to your own '
          'accounts and VAT rates.'),
     ],
-    proof=[('From R1,969', 'a month, no VAT added'), ('Every feature', 'on every plan'), ('1–2 hours', 'from our UK team'), ('iPhone · Android · web', '')],
+    proof=[('From R1,089', 'a month, no VAT added'), ('Every feature', 'on every plan'), ('1–2 hours', 'from our UK team'), ('iPhone · Android · web', '')],
     support='Our team is in the UK, one to two hours behind South Africa, so our working days largely overlap. Email or call '
             'during business hours and we usually reply within one working day.',
     tz_note='South Africa is 1 to 2 hours ahead of the UK.',
@@ -463,8 +465,8 @@ C['za'] = dict(
 C['na'] = dict(
     code='NA', slug='na', name='Namibia', short='Namibia', in_name='Namibia', lang='en-NA', og_locale='en_NA',
     hreflang=['en-NA'],
-    currency='NAD', sym='N$', prices={'starter': 'N$1,969', 'professional': 'N$4,399', 'business': 'N$8,809'},
-    num={'starter': 1969, 'professional': 4399, 'business': 8809}, inbox='N$165', tax='VAT', per='per month, no VAT added',
+    currency='NAD', sym='N$', prices={'starter': 'N$1,089', 'professional': 'N$3,289', 'business': 'N$6,599'},
+    num={'starter': 1089, 'professional': 3289, 'business': 6599}, inbox='N$165', tax='VAT', per='per month, no VAT added',
     price_tax=', no VAT added', tax_short='No VAT added',
     price_basis='No VAT added — prices are for VAT-registered businesses.',
     eyebrow='Built for glaziers in Namibia',
@@ -473,7 +475,7 @@ C['na'] = dict(
          'scheduling and invoices. One system for the office, the bakkie and the workshop.',
     title='Coglass Namibia | Glazing Software for Namibian Glaziers',
     description='Glazing software for glaziers in Namibia: quotes with glass drawings, offline surveys, supplier orders, '
-                'scheduling and invoicing. Priced in Namibian dollars, from N$1,969 a month for VAT-registered businesses, no VAT added.',
+                'scheduling and invoicing. Priced in Namibian dollars, from N$1,089 a month for VAT-registered businesses, no VAT added.',
     why_h2='Why Coglass suits glaziers in Namibia',
     why=[
         ('Priced in Namibian dollars', 'Your subscription is priced in N$. Quotes and invoices go out in your currency, with '
@@ -488,7 +490,7 @@ C['na'] = dict(
         ('Close to our working day', 'Namibia is one to two hours ahead of our UK team, so support fits your '
          'business hours.'),
     ],
-    proof=[('From N$1,969', 'a month, no VAT added'), ('Every feature', 'on every plan'), ('1–2 hours', 'from our UK team'), ('iPhone · Android · web', '')],
+    proof=[('From N$1,089', 'a month, no VAT added'), ('Every feature', 'on every plan'), ('1–2 hours', 'from our UK team'), ('iPhone · Android · web', '')],
     support='Our team is in the UK, one to two hours behind Namibia, so our working days largely overlap. Email or call during '
             'business hours and we usually reply within one working day.',
     tz_note='Namibia is 1 to 2 hours ahead of the UK.',
@@ -512,11 +514,13 @@ C['na'] = dict(
 # Prices: converted from GBP at the Bank of Botswana rate for 2 Oct 2026 (BWP 1 = GBP 0.0563, so £1 = P17.762),
 # rounded to the nearest price ending in 9; extra inbox to the nearest P5. Source:
 # https://www.bankofbotswana.bw/exchange-rates/2-october-2026
+# 3 Dec 2026 (Dean): plan prices lowered — every country's price scaled by the UK change for that plan
+# (Starter ×49/89, Professional ×149/199, Business ×299/399), rounded to the nearest price ending in 9.
 C['bw'] = dict(
     code='BW', slug='bw', name='Botswana', short='Botswana', in_name='Botswana', lang='en-BW', og_locale='en_BW',
     hreflang=['en-BW'],
-    currency='BWP', sym='P', prices={'starter': 'P1,579', 'professional': 'P3,539', 'business': 'P7,089'},
-    num={'starter': 1579, 'professional': 3539, 'business': 7089}, inbox='P135', tax='VAT', per='per month, no VAT added',
+    currency='BWP', sym='P', prices={'starter': 'P869', 'professional': 'P2,649', 'business': 'P5,309'},
+    num={'starter': 869, 'professional': 2649, 'business': 5309}, inbox='P135', tax='VAT', per='per month, no VAT added',
     price_tax=', no VAT added', tax_short='No VAT added',
     price_basis='No VAT added — prices are for VAT-registered businesses.',
     eyebrow='Built for glaziers in Botswana',
@@ -525,7 +529,7 @@ C['bw'] = dict(
          'scheduling and invoices. One system for the office, the van and the workshop.',
     title='Coglass Botswana | Glazing Software for Glaziers in Botswana',
     description='Glazing software for glaziers in Botswana: quotes with glass drawings, offline surveys, supplier orders, '
-                'scheduling and invoicing. Priced in pula, from P1,579 a month for VAT-registered businesses, no VAT added.',
+                'scheduling and invoicing. Priced in pula, from P869 a month for VAT-registered businesses, no VAT added.',
     why_h2='Why Coglass suits glaziers in Botswana',
     why=[
         ('Priced in pula', 'Your subscription is priced in pula. Quotes and invoices go out in your currency, with your VAT '
@@ -540,7 +544,7 @@ C['bw'] = dict(
         ('Close to our working day', 'Botswana is one to two hours ahead of our UK team, so support fits your '
          'business hours.'),
     ],
-    proof=[('From P1,579', 'a month, no VAT added'), ('Every feature', 'on every plan'), ('1–2 hours', 'from our UK team'), ('iPhone · Android · web', '')],
+    proof=[('From P869', 'a month, no VAT added'), ('Every feature', 'on every plan'), ('1–2 hours', 'from our UK team'), ('iPhone · Android · web', '')],
     support='Our team is in the UK, one to two hours behind Botswana, so our working days largely overlap. Email or call during '
             'business hours and we usually reply within one working day.',
     tz_note='Botswana is 1 to 2 hours ahead of the UK.',
@@ -564,8 +568,8 @@ C['bw'] = dict(
 C['mt'] = dict(
     code='MT', slug='mt', name='Malta', short='Malta', in_name='Malta', lang='en-MT', og_locale='en_MT',
     hreflang=['en-MT'],
-    currency='EUR', sym='€', prices={'starter': '€109', 'professional': '€239', 'business': '€469'},
-    num={'starter': 109, 'professional': 239, 'business': 469}, inbox='€9.00', tax='VAT', per='per month, no VAT added',
+    currency='EUR', sym='€', prices={'starter': '€59', 'professional': '€179', 'business': '€349'},
+    num={'starter': 59, 'professional': 179, 'business': 349}, inbox='€9.00', tax='VAT', per='per month, no VAT added',
     price_tax=', no VAT added', tax_short='No VAT added',
     price_basis='No VAT added — prices are for VAT-registered businesses (reverse charge).',
     eyebrow='Built for glaziers in Malta',
@@ -574,7 +578,7 @@ C['mt'] = dict(
          'VAT invoices. One system for the office, the van and the workshop.',
     title='Coglass Malta | Glazing Software for Glaziers in Malta & Gozo',
     description='Glazing software for glaziers in Malta and Gozo: quotes in euro with glass drawings, surveys on the phone, '
-                'supplier orders, scheduling and VAT invoicing. From €109 a month for VAT-registered businesses, no VAT added.',
+                'supplier orders, scheduling and VAT invoicing. From €59 a month for VAT-registered businesses, no VAT added.',
     why_h2='Why Coglass suits glaziers in Malta',
     why=[
         ('Euro quotes and invoices', 'Quotes and invoices in euro, with your VAT number on them.'),
@@ -587,7 +591,7 @@ C['mt'] = dict(
          'barcode labels for every pane.'),
         ('Hosted in the EU', 'Your data is held on servers in Germany, and our team is one hour behind you in the UK.'),
     ],
-    proof=[('From €109', 'a month, no VAT added'), ('Hosted in the EU', 'data held in Germany'), ('1 hour', 'from our UK team'), ('iPhone · Android · web', '')],
+    proof=[('From €59', 'a month, no VAT added'), ('Hosted in the EU', 'data held in Germany'), ('1 hour', 'from our UK team'), ('iPhone · Android · web', '')],
     support='Our team is in the UK, one hour behind Malta. Email or call during business hours and we usually reply within one '
             'working day.',
     tz_note='Malta is 1 hour ahead of the UK.',
