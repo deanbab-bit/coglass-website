@@ -36,7 +36,6 @@ SELLING = True  # 3 Dec 2026 (Dean): sell worldwide. Needs accounts PR #57 live 
 # Where texts are included (Dean, 3 Dec 2026). Everywhere else SMS starts off (sender-name rules, cost per text).
 SMS_COUNTRIES = ('the UK, Ireland, Australia, New Zealand, South Africa, Namibia, Botswana, Malta, the Isle of Man, '
                  'Jersey, Guernsey and Gibraltar')
-SMS_NOTE = f'*SMS included in {SMS_COUNTRIES}; email and WhatsApp everywhere.'
 
 # Outside the UK area and the EU the pound price is charged in the buyer's own currency (Stripe Adaptive Pricing).
 CHARGE_NOTE = "Charged in your own currency at today's rate — or pay in pounds."
@@ -60,6 +59,9 @@ LANGUAGE_FAQ = ('Can I use Coglass outside the UK?',
                 'can pay in pounds). Coglass is in English and measures in millimetres.')
 
 WHATSAPP_LIVE = False  # 21 Oct: Meta approved messaging, but a new instance can't connect yet (relay key / one-click connect pending)
+# The footnote under the plans. "WhatsApp everywhere" only once WhatsApp is live (WHATSAPP_LIVE).
+SMS_NOTE = (f'*SMS included in {SMS_COUNTRIES}; email and WhatsApp everywhere.' if WHATSAPP_LIVE else
+            f'*SMS included in {SMS_COUNTRIES}; email everywhere, and WhatsApp everywhere once it switches on.')
 
 # JSON/legal: `{{trial::live::soon}}` — the trial wording while SELLING is on.
 TRIAL_LIVE = SELLING
