@@ -32,7 +32,7 @@ PHONE = '0121 517 0383'
 TRIAL = 'https://accounts.coglass.co.uk/subscribe'
 TRIAL_TEXT = 'Start your free trial'
 SIGN_IN = 'https://accounts.coglass.co.uk'
-ASSET_V = '9'
+ASSET_V = '10'
 # App Store links must carry a storefront code: without one Apple sends visitors to the US store, where
 # the app isn't listed (404). Live in these storefronts; the Isle of Man, Jersey, Guernsey and Gibraltar
 # have no store of their own and use gb, as do the global pages.

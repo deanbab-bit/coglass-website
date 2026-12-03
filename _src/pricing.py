@@ -155,8 +155,8 @@ def pricing_page(ctx):
   </div>
 </section>
 {ctx['cta_band']('Not sure which plan fits?', 'Every plan has every feature, and you can move up a plan any time. Email us and we will help you pick.')}'''
-    jsonld = {'@context': 'https://schema.org', '@graph': [CP.org(site), CP.software(site, f'{site}/pricing/', offers(site)),
-                                                          CP.faq_ld(short_faq)]}
+    # FAQPage markup lives on /faq/ only, so the same questions aren't marked up on several pages.
+    jsonld = {'@context': 'https://schema.org', '@graph': [CP.org(site), CP.software(site, f'{site}/pricing/', offers(site))]}
     return ctx['layout'](path='/pricing/', title='Coglass Pricing — Glazing Software from £49 a month',
                          description='Coglass plans from £49 a month, every feature on every plan. Pounds in the UK, euro in the EU, '
                                      'and your own currency everywhere else. 14-day free trial, no card needed.',

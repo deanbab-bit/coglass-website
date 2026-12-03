@@ -29,7 +29,31 @@
   var EU = /^(Europe\/(Dublin|Paris|Berlin|Madrid|Rome|Amsterdam|Brussels|Vienna|Lisbon|Warsaw|Prague|Budapest|Stockholm|Copenhagen|Helsinki|Athens|Bucharest|Sofia|Zagreb|Ljubljana|Bratislava|Vilnius|Riga|Tallinn|Luxembourg|Malta|Nicosia|Busingen|Mariehamn)|Asia\/(Nicosia|Famagusta)|Atlantic\/(Madeira|Canary|Azores)|Africa\/Ceuta)$/;
   function get() { try { return window.localStorage.getItem(KEY); } catch (e) { return null; } }
   function save(v) { try { window.localStorage.setItem(KEY, v); } catch (e) { /* private mode */ } }
+  // In euro the sign-up form must not open on the UK: give the trial links an EU country (the visitor's, from
+  // the time zone, else Ireland). Without JavaScript the page shows pounds and the links carry no country — the
+  // form then opens on the UK, which matches the pounds shown; the form lets anyone change the country.
+  var TZ_CC = { Dublin: 'ie', Paris: 'fr', Berlin: 'de', Madrid: 'es', Rome: 'it', Amsterdam: 'nl', Brussels: 'be', Vienna: 'at',
+    Lisbon: 'pt', Warsaw: 'pl', Prague: 'cz', Budapest: 'hu', Stockholm: 'se', Copenhagen: 'dk', Helsinki: 'fi', Athens: 'gr',
+    Bucharest: 'ro', Sofia: 'bg', Zagreb: 'hr', Ljubljana: 'si', Bratislava: 'sk', Vilnius: 'lt', Riga: 'lv', Tallinn: 'ee',
+    Luxembourg: 'lu', Malta: 'mt', Nicosia: 'cy', Famagusta: 'cy', Busingen: 'de', Mariehamn: 'fi', Madeira: 'pt', Azores: 'pt',
+    Canary: 'es', Ceuta: 'es' };
+  var euCC = 'ie';
+  try {
+    var tzn = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (EU.test(tzn)) euCC = TZ_CC[tzn.split('/')[1]] || 'ie';
+  } catch (e) { /* old browser */ }
+  var links = document.querySelectorAll('a[href^="https://accounts.coglass.co.uk/subscribe"]');
+  function setLinks(c) {
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var base = a.getAttribute('data-href') || a.getAttribute('href');
+      a.setAttribute('data-href', base);
+      if (c !== 'eur' || /[?&]country=/.test(base)) { a.setAttribute('href', base); continue; }
+      a.setAttribute('href', base + (base.indexOf('?') === -1 ? '?' : '&') + 'country=' + euCC);
+    }
+  }
   function show(c) {
+    setLinks(c);
     var els = document.querySelectorAll('[data-cur-show]');
     for (var i = 0; i < els.length; i++) els[i].hidden = els[i].getAttribute('data-cur-show') !== c;
     for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-cur') === c ? 'true' : 'false');

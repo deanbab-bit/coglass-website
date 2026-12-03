@@ -281,7 +281,7 @@ def country_home(ctx, c):
 </section>
 {cta_band(ctx, c, 'See it on your own kind of jobs', ('Start a 14-day trial and set Coglass up with the glass you sell — or try the live demo first, no sign-up needed.' if c['subscribe'] else "Try the live demo to see a glazing company's day in Coglass — no sign-up needed."))}'''
     url = site + cpath(c, 'home')
-    jsonld = {'@context': 'https://schema.org', '@graph': [org(site), software(site, url, offers(site, c)), faq_ld(faq_items)]}
+    jsonld = {'@context': 'https://schema.org', '@graph': [org(site), software(site, url, offers(site, c))]}
     return ctx['layout'](path=cpath(c, 'home'), title=c['title'], description=c['description'], body=body,
                          current=cpath(c, 'home'), og_title=c['title'].split(' | ')[0] + ' — every glass job, from enquiry to paid',
                          jsonld=jsonld, lang=c['lang'], og_locale=c['og_locale'], alternates=alternates('home'), country=c)
