@@ -97,7 +97,7 @@ def not_found(ctx):
   <p class="kicker">Error 404</p>
   <h1>We can't find that page</h1>
   <p style="color:var(--ink2);max-width:520px;margin:0 auto 26px">It may have moved, or the link may be wrong. Try one of these instead.</p>
-  <div class="ctas"><a class="btn pri lg" href="/">Go to the home page</a><a class="btn lg" href="/#features">See all features</a><a class="btn lg" href="/pricing/">Pricing</a><a class="btn lg" href="/support/">Help</a></div>
+  <div class="ctas"><a class="btn pri lg" href="/">Go to the home page</a><a class="btn lg" href="/features/">See all features</a><a class="btn lg" href="/pricing/">Pricing</a><a class="btn lg" href="/support/">Help</a></div>
 </div></section>'''
     return ctx['layout'](path='/404.html', title='Page not found | Coglass', description='This page could not be found.', body=body, noindex=True)
 

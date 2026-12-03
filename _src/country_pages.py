@@ -288,24 +288,8 @@ def country_home(ctx, c):
 
 
 # ---------------------------------------------------------------------------- choosers
-GLOBAL_FAQ = [
-    CS.LANGUAGE_FAQ,
-    ('Is Coglass built for glass and glazing companies?', 'Yes. It holds full sealed-unit make-ups (double and triple glazed, cavity, '
-     'spacer, gas), every edge and shape, and a drawing canvas for holes, Georgian bars, lead and diamond — plus a 1:1 lay-under '
-     'template the factory copies onto the glass. It is not a general CRM adapted to glass.'),
-    CS.OFFLINE_FAQ,
-    ('Does it work on iPhone, Android and the web?', 'Yes — the office uses the web app in a browser, fitters use the iPhone or '
-     'Android app, and the workshop uses the shop-floor app on an iPad.'),
-    CS.XERO_FAQ,
-    CS.SETUP_FAQ,
-    CS.EMAIL_FAQ,
-    CS.TEXT_FAQ,
-    ('Who makes Coglass?', 'Halliday Morrow Ltd, a company registered in England & Wales. Our team is in the UK and supports '
-     'customers wherever they are, in UK office hours.'),
-]
-
-
-def global_home(ctx):
+def features_page(ctx):
+    """/features/ — the long feature list that used to be the home page (Dec 2026)."""
     e, I, site = ctx['e'], ctx['ICON'], ctx['SITE']
     tiles = [
         ('shaped', 'Shaped glass', 'Arches, gables, holes and cut-outs drawn to size and priced.', 'coglass-feature-glass-specs.html'),
@@ -322,21 +306,7 @@ def global_home(ctx):
         ('processor', 'Processors', 'Cutting, edgework, toughening and unit sealing on one board — in-house or bought-in.', 'coglass-feature-production.html', 'The production board'),
     ]
     aud_html = ''.join(f'<li class="tile">{I[i]}<h3>{e(t)}</h3><p>{e(x)}</p><a href="/{l}">{e(lt)} →</a></li>' for i, t, x, l, lt in aud)
-    src, alt, w, h = ctx['IMG']['planning']
-    hero_img = f'<div class="shot"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="{src}" alt="{e(alt)}" width="{w}" height="{h}" fetchpriority="high"></div>'
-    body = f'''<section class="hero">
-  <div class="wrap grid">
-    <div class="copy">
-      <span class="eyebrow">Software for glass &amp; glazing companies</span>
-      <h1>Glass software that runs every job, from enquiry to paid.</h1>
-      <p class="lead">Coglass is glass software for glass shops, glaziers, merchants, processors and sealed unit makers. Quote with the glass drawn on every line, order from your suppliers, track every pane through the workshop, book the fitting and send the invoice — one system for the office, the van and the workshop.</p>
-      <div class="ctas">{ctx['trial_btn']()}{ctx['try_demo']()}</div>
-      {ctx['try_note']()}
-      {ctx['trust'](['Phone, iPad & web apps', 'Xero connected', 'Pay in your own currency'])}
-    </div>
-    <div class="visual">{hero_img}{ctx['phone']('Today · Gary', [('f', '08:00 Fitting', 'School · 1h 30m'), ('s', '10:30 Survey', 'Kitchen + bay · 45m'), ('f', '13:00 Fitting', 'Offices · 2h')])}</div>
-  </div>
-</section>
+    body = f'''<section class="page-head"><div class="wrap"><h1>Everything in Coglass</h1><p>Every feature is on every plan — from the first enquiry to the final payment, for the office, the van and the workshop.</p><div class="ctas" style="margin-top:18px">{ctx['trial_btn']()}</div>{ctx['try_note']()}</div></section>
 <section class="sect">
   <div class="wrap">
     <div class="sect-head"><span class="kicker">Made for glass</span><h2>Made for glass, not bolted on</h2><p>The things a general CRM can't do — drawn, priced and sent to the supplier properly.</p></div>
@@ -359,7 +329,7 @@ def global_home(ctx):
     <ul class="tiles" style="list-style:none;padding:0;margin:0">{aud_html}</ul>
   </div>
 </section>
-<section class="sect alt" id="features">
+<section class="sect alt" id="all">
   <div class="wrap">
     <div class="sect-head"><span class="kicker">Everything in Coglass</span><h2>From the first enquiry to the final payment</h2><p>Every plan includes all of it. Plans differ by how many people use Coglass and how much you put through it.</p></div>
     <ul class="fgrid" style="list-style:none;padding:0;margin:0">{local_features(ctx, dict(key='global', tax='VAT or GST'))}</ul>
@@ -368,12 +338,6 @@ def global_home(ctx):
 </section>
 {pages.flow_html(ctx)}
 {smart_scheduling_html(ctx)}
-<section class="sect">
-  <div class="wrap" style="max-width:860px">
-    <div class="sect-head"><span class="kicker">Questions</span><h2>Frequently asked questions</h2></div>
-    <div class="faq">{faq_html(ctx, GLOBAL_FAQ)}</div>
-  </div>
-</section>
 <section class="cta-band">
   <div class="wrap">
     <h2>See it on your own kind of jobs</h2>
@@ -382,25 +346,16 @@ def global_home(ctx):
     {ctx['try_note'](dark=True)}
   </div>
 </section>'''
-    all_offers = offers(site, C['uk']) + offers(site, C['ie'])
-    jsonld = {'@context': 'https://schema.org', '@graph': [
-        org(site),
-        {'@type': 'WebSite', '@id': f'{site}/#website', 'url': f'{site}/', 'name': 'Coglass', 'publisher': {'@id': ORG_ID}},
-        dict(software(site, f'{site}/', all_offers), applicationSubCategory='Glass software',
-             description='Glass software for glaziers, glass shops, merchants, processors and sealed unit makers: quoting, '
-                         'production, supplier orders, fitting and invoicing in one system.'),
-        faq_ld(GLOBAL_FAQ),
-    ]}
-    return ctx['layout'](path='/', title='Glass Software for Glaziers & Glass Shops | Coglass',
-                         description='Glass software for glaziers, glass shops, merchants and sealed unit makers: quotes with the glass '
-                                     'drawn, production, fitting and invoicing in one system.',
-                         body=body, current='/', og_title='Coglass — every glass job, from enquiry to paid', jsonld=jsonld,
-                         lang='en', og_locale='en_GB', alternates=alternates('home'))
+    jsonld = {'@context': 'https://schema.org', '@graph': [org(site)]}
+    return ctx['layout'](path='/features/', title='Features — Glass & Glazing Software | Coglass',
+                         description='Every Coglass feature: quoting with drawn glass, surveys, sealed-unit make-ups, production, '
+                                     'supplier orders, planning, fitting, invoicing, Xero, labels and messaging — on every plan.',
+                         body=body, current='/features/', og_title='Everything in Coglass', jsonld=jsonld)
 
 
 def build(ctx):
-    import pricing
-    out = {'index.html': global_home(ctx)}
+    import pricing, home
+    out = {'index.html': home.page(ctx), 'features/index.html': features_page(ctx), 'about/index.html': home.about(ctx)}
     out.update(pricing.build(ctx))
     for k in ORDER:
         c = C[k]
@@ -413,6 +368,7 @@ def build(ctx):
 def sitemap_entries():
     """(path, priority, changefreq, alternates or None)"""
     out = [('/', '1.0', 'weekly', alternates()), ('/pricing/', '0.9', 'monthly', None),
+           ('/features/', '0.8', 'monthly', None), ('/about/', '0.5', 'monthly', None),
            ('/pricing/billing/', '0.5', 'monthly', None), ('/faq/', '0.7', 'monthly', None)]
     for k in ORDER:
         c = C[k]

@@ -290,3 +290,55 @@ th{color:var(--navy);font-weight:700;background:var(--bg)}
 @media (max-width:860px){.allplans ul{columns:1}}
 .taxline{font-size:14px;color:var(--muted);margin:16px 0 0;text-align:center}
 @media (max-width:900px){.plan.pop{order:-1}}
+
+/* Home page (Dec 2026 redesign): centred hero, big screenshot, proof strip, feature rows, job flow, getting started */
+.hero-c{background:linear-gradient(180deg,#f5f9fb 0%,#fff 100%)}
+.hero-c .copy{max-width:760px;margin:0 auto;text-align:center;padding-bottom:0}
+.hero-c .lead{margin:0 auto 28px;max-width:640px;font-size:clamp(17px,2vw,20px)}
+.hero-c .ctas{justify-content:center}
+.ticks{display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;list-style:none;padding:0;margin:16px 0 0;font-size:14.5px;color:var(--ink2);font-weight:600}
+.ticks li::before{content:"✓";color:var(--fit);font-weight:800;margin-right:6px}
+.hero-shot{position:relative;max-width:1080px;margin:44px auto 0}
+.hero-shot .shot{box-shadow:0 30px 60px rgba(18,52,71,.14)}
+.hphone{position:absolute;right:-8px;bottom:-60px;width:200px;border-radius:30px;background:#0d1b22;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.28)}
+.hphone img{border-radius:23px;width:100%;height:auto}
+@media (max-width:700px){
+  .hphone{display:none}
+  .hero-c .copy{text-align:left}.hero-c .ctas,.ticks{justify-content:flex-start}.hero-c .lead{margin-left:0}
+  /* On phones show the left part of the board bigger, so the cards can be read */
+  .crop-phone{overflow:hidden}
+  .crop-phone img{width:230%;max-width:none}
+}
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;position:relative;z-index:2}
+.proof ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.proof li{font-size:14px;color:var(--muted);line-height:1.35}
+.proof b{display:block;color:var(--navy);font-size:15.5px}
+@media (max-width:900px){.proof ul{grid-template-columns:1fr 1fr}}
+.sect-head.c{margin:0 auto 34px;text-align:center}
+.tiles.who{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.tiles.who{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tiles.who{grid-template-columns:1fr}}
+.hrow{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;margin-bottom:80px}
+.hrow.flip .txt{order:2}
+.hrow .txt p{color:var(--ink2)}
+.hrow .pic .framed.crop{max-height:520px}
+.hrow .pic .framed.crop img{object-fit:cover;object-position:top}
+@media (max-width:860px){.hrow{grid-template-columns:1fr;gap:24px;margin-bottom:56px}.hrow.flip .txt{order:0}}
+.more-all{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.flow7{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;list-style:none;padding:0;margin:0;counter-reset:s}
+.flow7 li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 12px;font-size:13.5px;color:var(--ink2);counter-increment:s}
+.flow7 li b{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+.flow7 li b::before{content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;margin-right:8px}
+@media (max-width:980px){.flow7{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.flow7{grid-template-columns:1fr}}
+.help{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.help .sub{color:var(--ink2);font-size:17px}
+.steps3{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps3 li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 18px 64px;position:relative;color:var(--ink2)}
+.steps3 li span{position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:9px;background:var(--tint);color:var(--accent);font-weight:800;display:grid;place-items:center}
+.steps3 b{color:var(--navy)}
+.founder{background:var(--navy);color:#dfeaf0;border-radius:var(--radius);padding:28px}
+.founder h3{color:#fff}
+.founder a{color:#8fd3f0}
+.founder .hours{font-size:14px}
+@media (max-width:860px){.help{grid-template-columns:1fr}}

@@ -32,7 +32,7 @@ PHONE = '0121 517 0383'
 TRIAL = 'https://accounts.coglass.co.uk/subscribe'
 TRIAL_TEXT = 'Start your free trial'
 SIGN_IN = 'https://accounts.coglass.co.uk'
-ASSET_V = '10'
+ASSET_V = '11'
 # App Store links must carry a storefront code: without one Apple sends visitors to the US store, where
 # the app isn't listed (404). Live in these storefronts; the Isle of Man, Jersey, Guernsey and Gibraltar
 # have no store of their own and use gb, as do the global pages.
@@ -53,9 +53,8 @@ LOGO_SVG = ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect
             '<rect x="9.25" y="9.25" width="45.5" height="45.5" rx="8.75" fill="none" stroke="#3fa9d6" stroke-width="4.5"/>'
             '<path d="M32 9.25V54.75M9.25 32H54.75" stroke="#3fa9d6" stroke-width="4.5"/></svg>')
 
-NAV = [('Features', '/#features'), ('For merchants', '/coglass-for-merchants.html'),
-       ('Sealed units', '/coglass-for-sealed-units.html'), ('Mobile app', '/coglass-feature-mobile.html'),
-       ('Pricing', '/pricing/'), ('Help', '/support/')]
+NAV = [('Features', '/features/'), ('Who it\'s for', '/#who'), ('Pricing', '/pricing/'),
+       ('Getting started', '/#start'), ('FAQ', '/faq/'), ('About', '/about/')]
 
 
 def nav_for(country):
@@ -124,7 +123,7 @@ def footer(country=None):
       <div>
         <h2>Product</h2>
         <ul>
-          <li><a href="/#features">All features</a></li>
+          <li><a href="/features/">All features</a></li>
           <li><a href="/glass-software/">What glass software does</a></li>
           <li><a href="{pricing}">Pricing</a></li>
           <li><a href="/faq/">Questions &amp; answers</a></li>
@@ -138,8 +137,9 @@ def footer(country=None):
         </ul>
       </div>
       <div>
-        <h2>Contact us</h2>
+        <h2>Company</h2>
         <ul>
+          <li><a href="/about/">About us</a></li>
           <li><a href="mailto:{CONTACT}">{CONTACT}</a></li>
           <li><a href="tel:{phone_tel}">{phone_txt}</a></li>
           <li><a href="/support/">Help &amp; support</a></li>
