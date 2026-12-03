@@ -84,9 +84,10 @@ AI_SOON_PRICING = "It isn't part of the plans above yet."
 # The one line used wherever both are mentioned together while they're coming soon.
 PORTAL_SHOP_SOON = 'The customer portal and the online shop are coming soon, and will be included in your plan when they launch.'
 
-ORDER = ['uk', 'ie', 'au', 'nz', 'za', 'na', 'bw', 'mt']
-# The local pages we keep for Google (Dean, 3 Dec 2026); the footer lists only these.
-LOCAL_PAGES = ['uk', 'ie', 'au', 'nz', 'za']
+# The local pages we keep for Google (Dean, 3 Dec 2026). Namibia, Botswana and Malta were removed (301 → /,
+# nginx.conf); they are sold to like everywhere else (Malta: the EU euro price).
+ORDER = ['uk', 'ie', 'au', 'nz', 'za']
+LOCAL_PAGES = ORDER
 
 # Plan allowances are the same in every country; only the price changes.
 PLAN_LINES = {
@@ -259,8 +260,7 @@ C['uk'] = dict(
          'the factory copies onto the glass. It is not a general CRM adapted to glass.'),
         ('Do you cover the Isle of Man, Jersey, Guernsey and Gibraltar?', 'Yes — they are covered by the UK site and priced in '
          'pounds. The Isle of Man is in the UK VAT area, so UK VAT is added; for businesses in Jersey, Guernsey and Gibraltar no '
-         'UK VAT is added. When you sign up, choose your island or Gibraltar as the country — the pricing page has a link for '
-         'each.'),
+         'UK VAT is added. When you sign up, choose your island or Gibraltar as the country.'),
         ('How does the trial work?', 'Start your trial and pick a plan — you can change plan any time. No card is needed to '
          'start: confirm your email and you are in. Add a card before day 14 to keep going; if you don\'t, the trial just '
          'stops and nothing is charged.'),
@@ -483,164 +483,6 @@ C['za'] = dict(
         ('What hours is support?', 'Our team is in the UK, one to two hours behind you. Email or call during business hours; we '
          'usually reply within one working day.'),
         _wa_faq('South Africa'),
-        XERO_FAQ,
-    ],
-)
-
-# ----------------------------------------------------------------------------- Namibia
-C['na'] = dict(
-    code='NA', slug='na', name='Namibia', short='Namibia', in_name='Namibia', lang='en-NA', og_locale='en_NA',
-    hreflang=['en-NA'],
-    currency='GBP', sym='£', prices={'starter': '£49', 'professional': '£149', 'business': '£299'},
-    num={'starter': 49, 'professional': 149, 'business': 299}, inbox='£7.50', seats={'office': '£29', 'fitter': '£6'},
-    local_ccy='Namibian dollars', adaptive=True, tax='VAT', per='per month, no VAT added',
-    price_tax=', no VAT added', tax_short='No VAT added',
-    price_basis='No VAT added — prices are for VAT-registered businesses.',
-    eyebrow='Built for glaziers in Namibia',
-    h1='Glazing software for Namibian glaziers.',
-    lead='Quotes with the glass drawn on every line, surveys on your phone even far from signal, purchase orders to suppliers, '
-         'scheduling and invoices. One system for the office, the bakkie and the workshop.',
-    title='Coglass Namibia | Glazing Software for Namibian Glaziers',
-    description='Glazing software for glaziers in Namibia: quotes with glass drawings, offline surveys, supplier orders, '
-                'scheduling and invoicing. From £49 a month for VAT-registered businesses, charged in Namibian dollars.',
-    why_h2='Why Coglass suits glaziers in Namibia',
-    why=[
-        ('Your own currency', 'Your subscription is charged in Namibian dollars at the day\'s rate. Quotes and invoices go '
-         'out in your currency, with your VAT number on them.'),
-        ('Surveys far from signal', 'Measure, draw and photograph every opening on the phone, however remote the site. It '
-         'syncs when you are back in coverage.'),
-        _wa_point('Namibia'),
-        ('Drawn and priced properly', 'Shapes, holes, cut-outs and IGU make-ups drawn to size in mm, priced from your own '
-         'catalogue and trade price lists.'),
-        ('Production and suppliers', 'Purchase orders with the drawing on them, a production board from To plan to Ready to go, and '
-         'barcode labels for every pane.'),
-        ('Close to our working day', 'Namibia is one to two hours ahead of our UK team, so support fits your '
-         'business hours.'),
-    ],
-    proof=[('From £49', 'a month, in N$ at the day\'s rate'), ('Every feature', 'on every plan'), ('1–2 hours', 'from our UK team'), ('iPhone · Android · web', '')],
-    support='Our team is in the UK, one to two hours behind Namibia, so our working days largely overlap. Email or call during '
-            'business hours and we usually reply within one working day.',
-    tz_note='Namibia is 1 to 2 hours ahead of the UK.',
-    tax_notes=[
-        'Coglass is sold to VAT-registered businesses by Halliday Morrow Ltd, a UK company. No VAT is added to our prices.',
-        'Give us your VAT number when you sign up.',
-    ],
-    faq=[
-        ('Can I use Coglass in Namibia?', 'Yes. Coglass is sold in Namibia to VAT-registered businesses. The price is in pounds and charged in Namibian dollars at the day\'s rate — or you can pay in pounds.'),
-        ('Is my Coglass subscription charged VAT?', 'No VAT is added. Coglass is sold to VAT-registered businesses: give us your '
-         'VAT number when you sign up.'),
-        ('What hours is support?', 'Our team is in the UK, one to two hours behind you. Email or call during business hours; we '
-         'usually reply within one working day.'),
-        _wa_faq('Namibia'),
-        OFFLINE_FAQ,
-        XERO_FAQ,
-    ],
-)
-
-# ----------------------------------------------------------------------------- Botswana
-# Prices: converted from GBP at the Bank of Botswana rate for 2 Oct 2026 (BWP 1 = GBP 0.0563, so £1 = P17.762),
-# rounded to the nearest price ending in 9; extra inbox to the nearest P5. Source:
-# https://www.bankofbotswana.bw/exchange-rates/2-october-2026
-# 3 Dec 2026 (Dean): plan prices lowered — every country's price scaled by the UK change for that plan
-# (Starter ×49/89, Professional ×149/199, Business ×299/399), rounded to the nearest price ending in 9.
-C['bw'] = dict(
-    code='BW', slug='bw', name='Botswana', short='Botswana', in_name='Botswana', lang='en-BW', og_locale='en_BW',
-    hreflang=['en-BW'],
-    currency='GBP', sym='£', prices={'starter': '£49', 'professional': '£149', 'business': '£299'},
-    num={'starter': 49, 'professional': 149, 'business': 299}, inbox='£7.50', seats={'office': '£29', 'fitter': '£6'},
-    local_ccy='pula', adaptive=True, tax='VAT', per='per month, no VAT added',
-    price_tax=', no VAT added', tax_short='No VAT added',
-    price_basis='No VAT added — prices are for VAT-registered businesses.',
-    eyebrow='Built for glaziers in Botswana',
-    h1='Glazing software for glaziers in Botswana.',
-    lead='Quotes with the glass drawn on every line, surveys on your phone even far from signal, purchase orders to suppliers, '
-         'scheduling and invoices. One system for the office, the van and the workshop.',
-    title='Coglass Botswana | Glazing Software for Glaziers in Botswana',
-    description='Glazing software for glaziers in Botswana: quotes with glass drawings, offline surveys, supplier orders, '
-                'scheduling and invoicing. From £49 a month for VAT-registered businesses, charged in pula.',
-    why_h2='Why Coglass suits glaziers in Botswana',
-    why=[
-        ('Your own currency', 'Your subscription is charged in pula at the day\'s rate. Quotes and invoices go out in your '
-         'currency, with your VAT number on them.'),
-        ('Surveys far from signal', 'Measure, draw and photograph every opening on the phone, however remote the site. It '
-         'syncs when you are back in coverage.'),
-        _wa_point('Botswana'),
-        ('Drawn and priced properly', 'Shapes, holes, cut-outs and IGU make-ups drawn to size in mm, priced from your own '
-         'catalogue and trade price lists.'),
-        ('Production and suppliers', 'Purchase orders with the drawing on them, a production board from To plan to Ready to go, and '
-         'barcode labels for every pane.'),
-        ('Close to our working day', 'Botswana is one to two hours ahead of our UK team, so support fits your '
-         'business hours.'),
-    ],
-    proof=[('From £49', 'a month, in pula at the day\'s rate'), ('Every feature', 'on every plan'), ('1–2 hours', 'from our UK team'), ('iPhone · Android · web', '')],
-    support='Our team is in the UK, one to two hours behind Botswana, so our working days largely overlap. Email or call during '
-            'business hours and we usually reply within one working day.',
-    tz_note='Botswana is 1 to 2 hours ahead of the UK.',
-    tax_notes=[
-        'Coglass is sold to VAT-registered businesses by Halliday Morrow Ltd, a UK company. No VAT is added to our prices.',
-        'Give us your VAT number when you sign up.',
-    ],
-    faq=[
-        ('Can I use Coglass in Botswana?', 'Yes. Coglass is sold in Botswana to VAT-registered businesses. The price is in pounds and charged in pula at the day\'s rate — or you can pay in pounds.'),
-        ('Is my Coglass subscription charged VAT?', 'No VAT is added. Coglass is sold to VAT-registered businesses: give us your '
-         'VAT number when you sign up.'),
-        ('What hours is support?', 'Our team is in the UK, one to two hours behind you. Email or call during business hours; we '
-         'usually reply within one working day.'),
-        _wa_faq('Botswana'),
-        OFFLINE_FAQ,
-        XERO_FAQ,
-    ],
-)
-
-# ----------------------------------------------------------------------------- Malta
-C['mt'] = dict(
-    code='MT', slug='mt', name='Malta', short='Malta', in_name='Malta', lang='en-MT', og_locale='en_MT',
-    hreflang=['en-MT'],
-    currency='EUR', sym='€', prices={'starter': '€59', 'professional': '€179', 'business': '€349'},
-    num={'starter': 59, 'professional': 179, 'business': 349}, inbox='€9.00', tax='VAT', per='per month, no VAT added',
-    price_tax=', no VAT added', tax_short='No VAT added',
-    price_basis='No VAT added — prices are for VAT-registered businesses (reverse charge).',
-    eyebrow='Built for glaziers in Malta',
-    h1='Glazing software for glaziers in Malta.',
-    lead='Quotes in euro with the glass drawn on every line, surveys on the phone, purchase orders to suppliers, scheduling and '
-         'VAT invoices. One system for the office, the van and the workshop.',
-    title='Coglass Malta | Glazing Software for Glaziers in Malta & Gozo',
-    description='Glazing software for glaziers in Malta and Gozo: quotes in euro with glass drawings, surveys on the phone, '
-                'supplier orders, scheduling and VAT invoicing. From €59 a month for VAT-registered businesses, no VAT added.',
-    why_h2='Why Coglass suits glaziers in Malta',
-    why=[
-        ('Euro quotes and invoices', 'Quotes and invoices in euro, with your VAT number on them.'),
-        _wa_point('Malta'),
-        ('Drawn and priced properly', 'Shapes, holes, cut-outs and IGU make-ups drawn to size in mm, priced from your own '
-         'catalogue and trade price lists.'),
-        ('A planner for a busy island', 'Drag surveys, fittings and deliveries onto people and vans, and see which ready jobs '
-         'are close to the day\'s other stops.'),
-        ('Production and suppliers', 'Purchase orders with the drawing on them, a production board from To plan to Ready to go, and '
-         'barcode labels for every pane.'),
-        ('Hosted in the EU', 'Your data is held on servers in Germany, and our team is one hour behind you in the UK.'),
-    ],
-    proof=[('From €59', 'a month, no VAT added'), ('Hosted in the EU', 'data held in Germany'), ('1 hour', 'from our UK team'), ('iPhone · Android · web', '')],
-    support='Our team is in the UK, one hour behind Malta. Email or call during business hours and we usually reply within one '
-            'working day.',
-    tz_note='Malta is 1 hour ahead of the UK.',
-    # TODO(OSS): once the EU non-Union OSS registration is in Stripe Tax, buyers without a VAT number can be
-    # sold to again (Maltese VAT at 18% added at checkout). Then restore the "No VAT number? You can still sign up"
-    # line below, the matching FAQ sentence, and the per/price_tax/price_basis wording above ("+ VAT").
-    tax_notes=[
-        'Coglass is sold to VAT-registered businesses by Halliday Morrow Ltd, a UK company. No VAT is added to our prices.',
-        'Give us your Maltese VAT number when you sign up (we check it on the EU VIES register): no VAT is added to our invoice '
-        'and you account for it yourself under the reverse charge.',
-    ],
-    faq=[
-        ('Can I use Coglass in Malta and Gozo?', 'Yes. Coglass is sold in Malta in euro, and quotes and invoices go out in euro.'),
-        ('How is VAT handled on my Coglass subscription?', 'Coglass is sold to VAT-registered businesses. Give us your Maltese VAT '
-         'number when you sign up: no VAT is added to our invoice — you account for it under the reverse charge. For now you '
-         'need a VAT number to subscribe.'),
-        ('Where is my data held?', 'In the EU — on servers in Germany.'),
-        ('What hours is support?', 'Our team is in the UK, one hour behind Malta. Email or call during business hours; we usually '
-         'reply within one working day.'),
-        _wa_faq('Malta'),
-        OFFLINE_FAQ,
         XERO_FAQ,
     ],
 )

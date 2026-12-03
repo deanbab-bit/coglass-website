@@ -270,3 +270,23 @@ th{color:var(--navy);font-weight:700;background:var(--bg)}
 /* Screenshot and document pictures: a light fill while the picture downloads, so a slow
    phone signal shows a grey box rather than a blank white one (Dean, 14 Nov 2026). */
 .doc img,.shot img,.framed img,.ipad-frame img{background:#eef2f5}
+
+/* Pricing (Dec 2026): one page for everyone, £ / € switch (site.js) */
+.page-head.center{text-align:center}
+.page-head.center p{margin-left:auto;margin-right:auto}
+.cur-switch{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;background:#fff;gap:4px;margin-top:10px}
+.cur-switch button{font:700 14px var(--font);border:0;background:transparent;min-height:44px;padding:0 16px;border-radius:9px;color:var(--ink2);cursor:pointer}
+.cur-switch button[aria-pressed=true]{background:var(--navy);color:#fff}
+.no-js .cur-switch{display:none}
+[data-cur-show][hidden]{display:none}
+.plan .for{color:var(--muted);font-size:14.5px;margin:6px 0 4px;min-height:44px}
+.plan-notes{max-width:860px;margin:22px auto 0;text-align:center;font-size:14.5px;color:var(--ink2)}
+.plan-notes p{margin:0 0 8px}
+.allplans{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px}
+.allplans h3{font-size:16px;margin:0 0 10px}
+.allplans ul{columns:3;column-gap:28px;list-style:none;padding:0;margin:0;font-size:14.5px;color:var(--ink2)}
+.allplans li{break-inside:avoid;padding:3px 0 3px 22px;position:relative}
+.allplans li::before{content:"✓";position:absolute;left:0;color:var(--fit);font-weight:800}
+@media (max-width:860px){.allplans ul{columns:1}}
+.taxline{font-size:14px;color:var(--muted);margin:16px 0 0;text-align:center}
+@media (max-width:900px){.plan.pop{order:-1}}

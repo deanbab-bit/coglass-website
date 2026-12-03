@@ -5,7 +5,7 @@ import os, re, json
 import countries as _CS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LASTMOD = '2026-10-27'
+LASTMOD = '2026-12-03'
 
 FEATURES = [
     # icon, title, text, bullets, link

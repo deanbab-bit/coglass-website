@@ -32,7 +32,7 @@ PHONE = '0121 517 0383'
 TRIAL = 'https://accounts.coglass.co.uk/subscribe'
 TRIAL_TEXT = 'Start your free trial'
 SIGN_IN = 'https://accounts.coglass.co.uk'
-ASSET_V = '8'
+ASSET_V = '9'
 # App Store links must carry a storefront code: without one Apple sends visitors to the US store, where
 # the app isn't listed (404). Live in these storefronts; the Isle of Man, Jersey, Guernsey and Gibraltar
 # have no store of their own and use gb, as do the global pages.
@@ -64,7 +64,7 @@ def nav_for(country):
     s = country['slug']
     return [('Features', f'/{s}/#features'), ('For merchants', '/coglass-for-merchants.html'),
             ('iPad', '/coglass-ipad.html'), ('Mobile app', '/coglass-feature-mobile.html'),
-            ('Pricing', f'/{s}/pricing/'), ('FAQ', f'/{s}/faq/'), ('Help', '/support/')]
+            ('Pricing', '/pricing/?cur=eur' if country.get('currency') == 'EUR' else '/pricing/'), ('FAQ', '/faq/'), ('Help', '/support/')]
 
 
 def trial_href(country=None, plan=None):
@@ -113,7 +113,7 @@ def footer(country=None):
     phone_txt, phone_tel = (PHONE, '01215170383') if uk else (PHONE_INTL, '+441215170383')
     clinks = ' · '.join(f'<a href="/{k}/"{" aria-current=page" if country and country["key"] == k else ""}>{_cs.C[k]["name"]}</a>'
                         for k in _cs.LOCAL_PAGES)
-    pricing = f'/{country["slug"]}/pricing/' if country else '/pricing/'
+    pricing = '/pricing/'
     return f'''<footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
@@ -127,6 +127,7 @@ def footer(country=None):
           <li><a href="/#features">All features</a></li>
           <li><a href="/glass-software/">What glass software does</a></li>
           <li><a href="{pricing}">Pricing</a></li>
+          <li><a href="/faq/">Questions &amp; answers</a></li>
           <li><a href="/coglass-ipad.html">Coglass on the iPad</a></li>
           <li><a href="/coglass-feature-mobile.html">Mobile app</a></li>
           <li><a href="/coglass-feature-customer-portal.html">Customer portal</a></li>
@@ -610,7 +611,8 @@ def write(rel, content):
 
 
 def main():
-    ctx = dict(related_html=related_html, soon_badge=soon_badge, big_phone=big_phone, phone_img=phone_img, visual_html=visual_html, RELATED=RELATED, layout=layout, e=e, trust=trust, shot=shot, cta_band=cta_band, phone=phone, panel=panel, IMG=IMG,
+    import country_pages
+    ctx = dict(pricing_href=country_pages.pricing_href, related_html=related_html, soon_badge=soon_badge, big_phone=big_phone, phone_img=phone_img, visual_html=visual_html, RELATED=RELATED, layout=layout, e=e, trust=trust, shot=shot, cta_band=cta_band, phone=phone, panel=panel, IMG=IMG,
                ICON=ICON, TRIAL=TRIAL, TRIAL_TEXT=TRIAL_TEXT, SIGN_IN=SIGN_IN, CONTACT=CONTACT, PHONE=PHONE, PHONE_INTL=PHONE_INTL, SITE=SITE,
                trial_href=trial_href, trial_btn=trial_btn, app_store=app_store, try_demo=try_demo, try_note=try_note, TRY_DEMO=TRY_DEMO)
     cdir = os.path.join(SRC, 'content')

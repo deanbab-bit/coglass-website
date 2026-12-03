@@ -1,6 +1,7 @@
-"""Country sections (/uk/, /ie/, …), the global home / country chooser (/) and the pricing chooser (/pricing/).
+"""The local pages (/uk/, /ie/, /au/, /nz/, /za/) and the global home (/).
 
-Every country has three pages — home, pricing, FAQ — each carrying the full hreflang cluster.
+Each local page is one page (Dec 2026): its pricing and questions live on the shared /pricing/ and /faq/
+(see pricing.py); /xx/pricing/ and /xx/faq/ are 301s in nginx.conf. The local homes and / carry the hreflang cluster.
 Copy lives in countries.py. Every trial button goes straight to the sign-up form (countries.SELLING).
 """
 import countries as CS
@@ -11,20 +12,23 @@ from countries import C, ORDER, PLAN_NAMES
 ORG_ID = 'https://coglass.net/#org'
 SIGNUP_URL = 'https://accounts.coglass.co.uk/subscribe'
 
-KIND_PATH = {'home': '', 'pricing': 'pricing/', 'faq': 'faq/'}
-X_DEFAULT = {'home': '/', 'pricing': '/pricing/', 'faq': '/'}
+def cpath(c, kind='home'):
+    return f'/{c["slug"]}/'
 
 
-def cpath(c, kind):
-    return f'/{c["slug"]}/{KIND_PATH[kind]}'
+def pricing_href(c=None):
+    """/pricing/, opened in euro for an EU local page (Ireland)."""
+    return '/pricing/?cur=eur' if c and c.get('currency') == 'EUR' else '/pricing/'
 
 
-def alternates(kind):
-    out = []
+def alternates(kind='home'):
+    """The hreflang cluster: the global home (x-default + plain en) and the five local homes.
+    /pricing/ and /faq/ are one page for everyone and carry none."""
+    out = [('en', '/')]
     for k in ORDER:
         for h in C[k]['hreflang']:
-            out.append((h, cpath(C[k], kind)))
-    out.append(('x-default', X_DEFAULT[kind]))
+            out.append((h, cpath(C[k])))
+    out.append(('x-default', '/'))
     return out
 
 
@@ -38,7 +42,7 @@ def org(site):
 
 def offers(site, c):
     return [{'@type': 'Offer', 'name': f'Coglass {n}', 'price': str(c['num'][k]), 'priceCurrency': c['currency'],
-             'url': f'{site}{cpath(c, "pricing")}#plans',
+             'url': f'{site}/pricing/#plans',
              'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': str(c['num'][k]), 'priceCurrency': c['currency'],
                                     'unitText': 'MONTH', 'valueAddedTaxIncluded': False}}
             for n, k, _ in PLAN_NAMES]
@@ -63,7 +67,7 @@ def plans_html(ctx, c, full=True):
         if full:
             href, label, new_tab = plan_cta(ctx, c, k, n)
         else:
-            href, label = f'{cpath(c, "pricing")}#plans', f'See the {n} plan'
+            href, label = pricing_href(c) + '#plans', f'See the {n} plan'
         tgt = ' target="_blank" rel="noopener"' if new_tab else ''
         out += (f'<div class="plan{" pop" if pop else ""}">{f"<span class=tag>{CS.POP_TAG}</span>" if pop else ""}<h3>{n}</h3>'
                 f'<p class="pr">{c["prices"][k]}</p><p class="per">{c["per"]}</p>'
@@ -97,11 +101,6 @@ def cta_band(ctx, c, h, p):
     {ctx['try_note'](dark=True, trial=c['subscribe'])}
   </div>
 </section>'''
-
-
-def other_countries(c, kind, label):
-    links = ' · '.join(f'<a href="{cpath(C[k], kind)}" data-country="{k}">{C[k]["name"]}</a>' for k in ORDER if k != c['key'])
-    return f'<p class="fine other-cty">{label} {links}</p>'
 
 
 def pricing_includes():
@@ -183,8 +182,8 @@ def country_home(ctx, c):
     crown = ''
     if c.get('crown'):
         crown = ('<p class="fine" style="margin-top:14px">Also covers the Isle of Man, Jersey, Guernsey and Gibraltar — '
-                 f'<a href="{cpath(c, "pricing")}#crown">how VAT works there</a>.</p>')
-    faq_items = c['faq'][:4]
+                 f'<a href="/pricing/billing/#crown">how VAT works there</a>.</p>')
+    faq_items = c['faq']
     body = f'''<section class="hero">
   <div class="wrap grid">
     <div class="copy">
@@ -277,179 +276,15 @@ def country_home(ctx, c):
   <div class="wrap" style="max-width:860px">
     <div class="sect-head"><span class="kicker">Questions</span><h2>Coglass in {e(c['in_name'])}: common questions</h2></div>
     <div class="faq">{faq_html(ctx, faq_items)}</div>
-    <p style="margin-top:18px"><a href="{cpath(c, 'faq')}">All questions about Coglass in {e(c['in_name'])} →</a></p>
+    <p style="margin-top:18px"><a href="/faq/">More questions and answers →</a> · <a href="{pricing_href(c)}">Pricing</a> · <a href="/pricing/billing/">Tax and billing details</a></p>
   </div>
 </section>
 {cta_band(ctx, c, 'See it on your own kind of jobs', ('Start a 14-day trial and set Coglass up with the glass you sell — or try the live demo first, no sign-up needed.' if c['subscribe'] else "Try the live demo to see a glazing company's day in Coglass — no sign-up needed."))}'''
     url = site + cpath(c, 'home')
-    jsonld = {'@context': 'https://schema.org', '@graph': [org(site), software(site, url, offers(site, c))]}
+    jsonld = {'@context': 'https://schema.org', '@graph': [org(site), software(site, url, offers(site, c)), faq_ld(faq_items)]}
     return ctx['layout'](path=cpath(c, 'home'), title=c['title'], description=c['description'], body=body,
                          current=cpath(c, 'home'), og_title=c['title'].split(' | ')[0] + ' — every glass job, from enquiry to paid',
                          jsonld=jsonld, lang=c['lang'], og_locale=c['og_locale'], alternates=alternates('home'), country=c)
-
-
-# ---------------------------------------------------------------------------- country pricing
-ACCOUNTS = 'https://accounts.coglass.co.uk'
-
-
-def extras_html(ctx, c):
-    """The Extras section, and the 'reach your logins limit' answer, for one country.
-
-    Where extra logins have a price (c['seats'] — UK only today, in GBP) they're bought self-serve from
-    accounts.coglass.co.uk → Billing → Extra logins; everywhere else they're still "Ask us"."""
-    e, CONTACT = ctx['e'], ctx['CONTACT']
-    tax = e(c['price_tax'])
-    seats = c.get('seats')
-    if not seats:
-        extras = f'''<p>Need more than your plan includes? Email <a href="mailto:{CONTACT}">{CONTACT}</a> and we'll add it to your subscription — you can't yet buy extras yourself from your account.</p>
-    <div class="table-wrap"><table>
-      <tr><th scope="col">Extra</th><th scope="col">Price</th></tr>
-      <tr><td>Additional shared email inbox</td><td>{c['inbox']} a month{tax}</td></tr>
-      <tr><td>Additional office login (comes with its own inbox)</td><td>Ask us</td></tr>
-      <tr><td>Additional fitter on the phone app</td><td>Ask us</td></tr>
-      <tr><td>More SMS credit</td><td>Ask us — bought in advance, never billed in arrears</td></tr>
-      <tr><td>Coglass WhatsApp number — a mobile number for your business WhatsApp</td><td>Coming soon</td></tr>
-      <tr><td>The app in your own branding (iPhone/Android)</td><td>Ask us</td></tr>
-    </table></div>'''
-        return extras, "The next person can't sign in until a place is free, or until we add another login to your plan."
-    office, fitter = seats['office'], seats['fitter']
-    rows = ''.join(f'<tr><th scope="row">{n}</th><td>{o}</td><td>{f}</td><td>{xo}</td><td>{xf}</td></tr>'
-                   for n, o, f, xo, xf in [
-                       ('Starter', '1', '2', f'{office} a month', f'{fitter} a month'),
-                       ('Professional', '3', '8', f'{office} a month', f'{fitter} a month'),
-                       ('Business', '7', '12', f'{office} a month', f'{fitter} a month'),
-                       ('Enterprise', 'Unlimited', 'Unlimited', '—', '—'),
-                   ])
-    vat = ''
-    if c.get('crown'):
-        vat = (' UK VAT is added for businesses in the UK and the Isle of Man; it isn\'t added for businesses in Jersey, '
-               'Guernsey or Gibraltar (see <a href="#crown">below</a>).')
-    extras = f'''<p>Need more people on Coglass? Add or remove extra office logins and fitter logins yourself: sign in at <a href="{ACCOUNTS}">accounts.coglass.co.uk</a> and open <strong>Billing → Extra logins</strong>. For the other extras below, email <a href="mailto:{CONTACT}">{CONTACT}</a> and we'll add them to your subscription.</p>
-    <div class="table-wrap"><table>
-      <tr><th scope="col">Extra</th><th scope="col">Price</th></tr>
-      <tr><td>Extra office login (comes with its own inbox)</td><td>{office} a month{tax} — add it yourself</td></tr>
-      <tr><td>Extra fitter login on the phone app</td><td>{fitter} a month{tax} — add it yourself</td></tr>
-      <tr><td>Additional shared email inbox</td><td>{c['inbox']} a month{tax}</td></tr>
-      <tr><td>More SMS credit</td><td>Ask us — bought in advance, never billed in arrears</td></tr>
-      <tr><td>Coglass WhatsApp number — a mobile number for your business WhatsApp</td><td>Coming soon</td></tr>
-      <tr><td>The app in your own branding (iPhone/Android)</td><td>Ask us</td></tr>
-    </table></div>
-    <h3>Logins on each plan</h3>
-    <div class="table-wrap"><table>
-      <tr><th scope="col">Plan</th><th scope="col">Office logins included</th><th scope="col">Fitter logins included</th><th scope="col">Extra office login</th><th scope="col">Extra fitter login</th></tr>
-      {rows}
-    </table></div>
-    <p class="fine">Extra login prices: {e(c['price_basis'])}{vat} Enterprise is for larger and multi-branch companies — <a href="mailto:{CONTACT}">email us</a>.</p>
-    <h3>How extra logins are billed</h3>
-    <ul>
-      <li>An extra login you add is charged straight away for the rest of your current billing month (a part-month, pro rata), then monthly with your plan.</li>
-      <li>Removing extra logins credits the difference on your next invoice.</li>
-      <li>You can't remove extras below the number of logins in use. Remove a login in Coglass first, then lower the number.</li>
-      <li>During the free trial every login is unlimited, so there's nothing to add until your plan has started.</li>
-    </ul>'''
-    limit = (f"The next person can't be added until a place is free, or until you add an extra login at "
-             f'<a href="{ACCOUNTS}">accounts.coglass.co.uk</a> → <strong>Billing → Extra logins</strong> '
-             f'({office} a month per office login, {fitter} per fitter login{tax}).')
-    return extras, limit
-
-
-def country_pricing(ctx, c):
-    e, site = ctx['e'], ctx['SITE']
-    CONTACT = ctx['CONTACT']
-    start = ('<div class="note"><strong>How the trial works.</strong> Your first 14 days are free and no card is needed to start — '
-             'confirm your email and you\'re in. Pick a plan when you sign up; you can change plan any time. To keep going, add a '
-             'card before day 14; if you don\'t, the trial just stops and nothing is charged. We email you before the trial ends. '
-             'During the trial every feature is switched on, with 50 SMS to try texting.</div>')
-    ph, tel = (ctx['PHONE'], '01215170383') if c['key'] == 'uk' else (ctx['PHONE_INTL'], '+441215170383')
-    start += (f'<p>Questions first? Email <a href="mailto:{CONTACT}">{CONTACT}</a> or call <a href="tel:{tel}">{ph}</a>. '
-              "We'll load your price list and customers for you — just ask in the chat bubble inside Coglass or email us.</p>")
-    tax = ''.join(f'<p>{e(t)}</p>' for t in c['tax_notes'])
-    crown = ''
-    if c.get('crown'):
-        # Each place gets its own sign-up link so the accounts site pre-selects it (country decides the tax rule);
-        # without it the buyer lands on the UK default and has to change the dropdown themselves.
-        sub = c['subscribe']
-        the = lambda n: ('the ' if n == 'Isle of Man' else '') + n
-        rows = ''.join(f'<tr><th scope="row">{e(n)}</th><td>{e(t)}'
-                       + (f'<br><a href="{SIGNUP_URL}?country={cc}">Start a trial in {e(the(n))}</a>' if sub else '')
-                       + '</td></tr>' for n, cc, t in c['crown'])
-        crown = f'''<h2 id="crown">Isle of Man, Jersey, Guernsey and Gibraltar</h2>
-    <p>Businesses in the Crown Dependencies and Gibraltar use the UK site and pay the UK prices in pounds.{' Start your trial from the link for your island or Gibraltar, so the right tax is applied.' if sub else ''}</p>
-    <div class="table-wrap"><table>
-      <tr><th scope="col">Where</th><th scope="col">VAT on your Coglass subscription</th></tr>
-      {rows}
-    </table></div>
-    <p class="fine">This is how we bill you, not tax advice for your own business.</p>'''
-    sms = f'<p class="fine">{e(c["sms_note"])}</p>' if c.get('sms_note') else ''
-    extras, seat_limit = extras_html(ctx, c)
-    # No WhatsApp allowance row: Meta bills message charges to the glazier directly (Dean, 3 Dec 2026).
-    wa_limit = ''
-    tz = f'<p>{e(c["support"])}</p>'
-    body = f'''<section class="page-head"><div class="wrap"><h1>Coglass pricing in {e(c['in_name'])}</h1><p>Everything in Coglass on every plan, priced by the size of your team. {e(c['price_basis'])}</p></div></section>
-<section class="sect" style="padding-top:44px">
-  <div class="wrap">
-    <p style="max-width:780px;color:var(--ink2)">All plans include the full system — {e(pricing_includes())} Plans differ by how many people use Coglass and how much you put through it, not by which features you get.{e((' ' + CS.portal_shop_soon_sentence()) if CS.portal_shop_soon_sentence() else '')}</p>
-    <h2 class="sr-only">Plans</h2>
-    <div class="plans" id="plans">{plans_html(ctx, c)}</div>
-    {plan_notes(ctx, c)}
-    {start}{ai_note(ctx, c, pricing=True)}
-    {other_countries(c, 'pricing', 'Prices for another country:')}
-  </div>
-</section>
-<section class="sect alt">
-  <div class="wrap" style="max-width:900px">
-    <h2 id="extras">Extras</h2>
-    {extras}
-    {sms}
-    <h2>If you reach a limit</h2>
-    <div class="table-wrap"><table>
-      <tr><th scope="col">When you reach…</th><th scope="col">What happens</th></tr>
-      <tr><td>Your monthly orders</td><td>Nothing stops. You keep working, we let you know you are close, and you can move up a plan whenever it works out cheaper.</td></tr>
-      <tr><td>Your office logins or fitters</td><td>{seat_limit}</td></tr>
-      <tr><td>Your SMS allowance</td><td>Texts pause until the next month's allowance or until more credit is added. Email us and we'll add it.</td></tr>{wa_limit}
-      <tr><td>AI glass scans</td><td>There is no limit on any plan.</td></tr>
-    </table></div>
-    <h2>Billing</h2>
-    <p>Plans are billed monthly in advance{(' — the pound price, charged in ' + e(c['local_ccy']) + " at the day's rate, or in pounds if you prefer") if c.get('adaptive') else ' in ' + e(c['currency'])}, and you pay by card. They roll on month to month — no minimum term and no setup fee. Change plan, update your card or cancel from <strong>Manage billing</strong> at <a href="https://accounts.coglass.co.uk">accounts.coglass.co.uk</a>. See our <a href="/refunds/">cancellation and refund policy</a>.</p>
-    <h2>{e(c['tax'])}</h2>
-    {tax}
-    {crown}
-    <h2>Support</h2>
-    {tz}
-    <h2>Anything bigger</h2>
-    <p>Several branches, more than the Business plan allows, or the app under your own name? Email <a href="mailto:{CONTACT}">{CONTACT}</a> and we'll work out what suits.</p>
-    <p class="fine">Prices may change; we give existing customers at least 30 days' notice by email first.</p>
-  </div>
-</section>
-{cta_band(ctx, c, 'Not sure which plan fits?', 'Every plan has every feature, and you can move up a plan any time. Try the live demo, or email us and we will help you pick.')}'''
-    url = site + cpath(c, 'pricing')
-    jsonld = {'@context': 'https://schema.org', '@graph': [org(site), software(site, url, offers(site, c))]}
-    low = c['prices']['starter']
-    desc = (f'Coglass plans in {c["in_name"]} from {low} a month{c["price_tax"]}, every feature on every plan. '
-            f'Billed monthly in {c["currency"]}, no setup fee, no minimum term.')
-    return ctx['layout'](path=cpath(c, 'pricing'), title=f'Pricing in {c["in_name"]} | Coglass glazing software — from {low}/month{c["price_tax"]}',
-                         description=desc, body=body, current=cpath(c, 'pricing'), og_title=f'Coglass pricing — {c["name"]}',
-                         jsonld=jsonld, lang=c['lang'], og_locale=c['og_locale'], alternates=alternates('pricing'), country=c)
-
-
-# ---------------------------------------------------------------------------- country FAQ
-def country_faq(ctx, c):
-    e, site = ctx['e'], ctx['SITE']
-    body = f'''<section class="page-head"><div class="wrap"><h1>Coglass in {e(c['in_name'])}: questions and answers</h1><p>Prices, tax, support hours and how Coglass works for glaziers in {e(c['in_name'])}.</p></div></section>
-<section class="sect" style="padding-top:44px">
-  <div class="wrap" style="max-width:860px">
-    <div class="faq">{faq_html(ctx, c['faq'])}</div>
-    <p style="margin-top:22px">Something else? Email <a href="mailto:{ctx['CONTACT']}">{ctx['CONTACT']}</a>, see <a href="/support/">help &amp; support</a>, or <a href="{cpath(c, 'pricing')}">compare plans in {e(c['currency'])}</a>.</p>
-    {other_countries(c, 'faq', 'Questions for another country:')}
-  </div>
-</section>
-{cta_band(ctx, c, 'Want to see it first?', 'Try the live demo — a demo glazing company with every part of Coglass switched on, and no sign-up needed.')}'''
-    jsonld = {'@context': 'https://schema.org', '@graph': [org(site), faq_ld(c['faq'])]}
-    return ctx['layout'](path=cpath(c, 'faq'), title=f'Coglass in {c["in_name"]} — FAQ | Glazing software',
-                         description=f'Questions about Coglass in {c["in_name"]}: prices in {c["currency"]}, {c["tax"]}, support hours, '
-                                     'working offline, Xero and messaging customers.',
-                         body=body, current=cpath(c, 'faq'), og_title=f'Coglass in {c["in_name"]} — FAQ', jsonld=jsonld,
-                         lang=c['lang'], og_locale=c['og_locale'], alternates=alternates('faq'), country=c)
 
 
 # ---------------------------------------------------------------------------- choosers
@@ -547,7 +382,7 @@ def global_home(ctx):
     {ctx['try_note'](dark=True)}
   </div>
 </section>'''
-    all_offers = [o for k in ORDER for o in offers(site, C[k])]
+    all_offers = offers(site, C['uk']) + offers(site, C['ie'])
     jsonld = {'@context': 'https://schema.org', '@graph': [
         org(site),
         {'@type': 'WebSite', '@id': f'{site}/#website', 'url': f'{site}/', 'name': 'Coglass', 'publisher': {'@id': ORG_ID}},
@@ -563,45 +398,13 @@ def global_home(ctx):
                          lang='en', og_locale='en_GB', alternates=alternates('home'))
 
 
-EUR_PRICES = {'starter': '€59', 'professional': '€179', 'business': '€349'}
-
-
-def pricing_chooser(ctx):
-    """/pricing/ — one page for everyone: the plans in pounds, the euro prices for the EU, and how other
-    countries are charged. Every plan button goes straight to the sign-up form."""
-    e, site = ctx['e'], ctx['SITE']
-    uk = C['uk']
-    eur = ' / '.join(EUR_PRICES[k] for _, k, _ in PLAN_NAMES)
-    local = ' · '.join(f'<a href="{cpath(C[k], "pricing")}">{e(C[k]["name"])}</a>' for k in CS.LOCAL_PAGES)
-    body = f'''<section class="page-head"><div class="wrap"><h1>Pricing</h1><p>Everything in Coglass on every plan, priced by the size of your team. No setup fee, no contract.</p></div></section>
-<section class="sect" style="padding-top:44px">
-  <div class="wrap">
-    <h2 class="sr-only">Plans</h2>
-    <div class="plans" id="plans">{plans_html(ctx, dict(uk, key='global', per='per month'))}</div>
-    <p class="fine" style="margin:14px 0 0"><strong>UK, Isle of Man, Jersey, Guernsey and Gibraltar:</strong> prices in pounds; UK VAT is added in the UK and the Isle of Man.
-    <strong>EU:</strong> {eur} a month (Starter / Professional / Business). <strong>Everywhere else:</strong> the pound price. {e(CS.CHARGE_NOTE)}</p>
-    {plan_notes(ctx, dict(uk, key='global'))}
-    <div class="note"><strong>How the trial works.</strong> 14 days free and no card needed — confirm your email and you\'re in. Pick a plan when you sign up; you can change plan any time. Add a card before day 14 to keep going; if you don\'t, the trial just stops and nothing is charged.</div>
-    <p>Tax, extra logins and billing details: {local}.</p>
-  </div>
-</section>
-{ctx['cta_band']('Not sure which plan fits?', 'Every plan has every feature, and you can move up a plan any time. Email us and we will help you pick.')}'''
-    offer_list = offers(site, uk)
-    jsonld = {'@context': 'https://schema.org', '@graph': [org(site), software(site, f'{site}/pricing/', offer_list)]}
-    return ctx['layout'](path='/pricing/', title='Coglass Pricing — Glazing Software from £49 a month',
-                         description='Coglass plans from £49 a month, every feature on every plan. Sold worldwide: pounds in the UK, '
-                                     'euro in the EU, and your own currency everywhere else. 14-day free trial, no card needed.',
-                         body=body, current='/pricing/', og_title='Coglass pricing', jsonld=jsonld,
-                         lang='en', og_locale='en_GB', alternates=alternates('pricing'))
-
-
 def build(ctx):
-    out = {'index.html': global_home(ctx), 'pricing/index.html': pricing_chooser(ctx)}
+    import pricing
+    out = {'index.html': global_home(ctx)}
+    out.update(pricing.build(ctx))
     for k in ORDER:
         c = C[k]
         out[f'{c["slug"]}/index.html'] = country_home(ctx, c)
-        out[f'{c["slug"]}/pricing/index.html'] = country_pricing(ctx, c)
-        out[f'{c["slug"]}/faq/index.html'] = country_faq(ctx, c)
         for g in LG.guides_for(c):
             out[f'{c["slug"]}/{g["slug"]}/index.html'] = LG.guide_page(ctx, c, g, org, cta_band)
     return out
@@ -609,12 +412,11 @@ def build(ctx):
 
 def sitemap_entries():
     """(path, priority, changefreq, alternates or None)"""
-    out = [('/', '1.0', 'weekly', alternates('home')), ('/pricing/', '0.9', 'monthly', alternates('pricing'))]
+    out = [('/', '1.0', 'weekly', alternates()), ('/pricing/', '0.9', 'monthly', None),
+           ('/pricing/billing/', '0.5', 'monthly', None), ('/faq/', '0.7', 'monthly', None)]
     for k in ORDER:
         c = C[k]
-        out += [(cpath(c, 'home'), '0.9', 'weekly', alternates('home')),
-                (cpath(c, 'pricing'), '0.8', 'monthly', alternates('pricing')),
-                (cpath(c, 'faq'), '0.6', 'monthly', alternates('faq'))]
+        out.append((cpath(c), '0.8', 'weekly', alternates()))
         # Local guides have no equivalent in other countries: no hreflang alternates.
         out += [(LG.gpath(c, g), '0.7', 'monthly', None) for g in LG.guides_for(c)]
     return out
