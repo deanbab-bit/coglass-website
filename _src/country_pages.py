@@ -354,7 +354,8 @@ def country_pricing(ctx, c):
         start = ('<div class="note"><strong>How the trial works.</strong> Your first 14 days are free and no card is needed to start — '
                  'confirm your email and you\'re in. To keep going, add a card before day 14; if you don\'t, the trial just stops and '
                  'nothing is charged. We email you before the trial ends. '
-                 "During the trial every feature is switched on with no limits; your plan's limits apply from the first payment.</div>")
+                 "During the trial every feature is switched on. Texts are capped at 50 for the trial; your plan's limits apply from the "
+                 'first payment.</div>')
         ph, tel = (ctx['PHONE'], '01215170383') if c['key'] == 'uk' else (ctx['PHONE_INTL'], '+441215170383')
         start += (f'<p>Questions first? Email <a href="mailto:{CONTACT}">{CONTACT}</a> or call <a href="tel:{tel}">{ph}</a>, '
                   f'or <a href="{ctx["TRY_DEMO"]}" target="_blank" rel="noopener">try the live demo</a>.</p>')
