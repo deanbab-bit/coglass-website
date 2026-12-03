@@ -302,6 +302,7 @@ def extras_html(ctx, c):
       <tr><td>Additional office login (comes with its own inbox)</td><td>Ask us</td></tr>
       <tr><td>Additional fitter on the phone app</td><td>Ask us</td></tr>
       <tr><td>More SMS credit</td><td>Ask us — bought in advance, never billed in arrears</td></tr>
+      <tr><td>Coglass WhatsApp number (a UK mobile number for your business WhatsApp)</td><td>Coming soon</td></tr>
       <tr><td>The app in your own branding (iPhone/Android)</td><td>Ask us</td></tr>
     </table></div>'''
         return extras, "The next person can't sign in until a place is free, or until we add another login to your plan."
@@ -324,6 +325,7 @@ def extras_html(ctx, c):
       <tr><td>Extra fitter login on the phone app</td><td>{fitter} a month{tax} — add it yourself</td></tr>
       <tr><td>Additional shared email inbox</td><td>{c['inbox']} a month{tax}</td></tr>
       <tr><td>More SMS credit</td><td>Ask us — bought in advance, never billed in arrears</td></tr>
+      <tr><td>Coglass WhatsApp number (a UK mobile number for your business WhatsApp)</td><td>Coming soon</td></tr>
       <tr><td>The app in your own branding (iPhone/Android)</td><td>Ask us</td></tr>
     </table></div>
     <h3>Logins on each plan</h3>
@@ -380,10 +382,10 @@ def country_pricing(ctx, c):
     <p class="fine">This is how we bill you, not tax advice for your own business.</p>'''
     sms = f'<p class="fine">{e(c["sms_note"])}</p>' if c.get('sms_note') else ''
     extras, seat_limit = extras_html(ctx, c)
-    wa_limit = ('\n      <tr><td>Your WhatsApp allowance</td><td>WhatsApp messages to customers pause until next month\'s allowance; '
-                'send by email or SMS in the meantime. Replies from customers are free and never count.</td></tr>') if CS.WHATSAPP_LIVE else ''
+    # No WhatsApp allowance row: Meta bills message charges to the glazier directly (Dean, 3 Dec 2026).
+    wa_limit = ''
     tz = f'<p>{e(c["support"])}</p>'
-    body = f'''<section class="page-head"><div class="wrap"><h1>Coglass pricing in {e(c['in_name'])}</h1><p>Everything in Coglass on every plan, priced in {e(c['currency'])} by the size of your team. {e(c['price_basis'])} Last updated: October 2026.</p></div></section>
+    body = f'''<section class="page-head"><div class="wrap"><h1>Coglass pricing in {e(c['in_name'])}</h1><p>Everything in Coglass on every plan, priced in {e(c['currency'])} by the size of your team. {e(c['price_basis'])} Last updated: December 2026.</p></div></section>
 <section class="sect" style="padding-top:44px">
   <div class="wrap">
     <p style="max-width:780px;color:var(--ink2)">All plans include the full system — {e(pricing_includes())} Plans differ by how many people use Coglass and how much you put through it, not by which features you get.{e((' ' + CS.portal_shop_soon_sentence()) if CS.portal_shop_soon_sentence() else '')}</p>
@@ -584,7 +586,7 @@ def pricing_chooser(ctx):
         f'<tr><th scope="row"><a href="{cpath(C[k], "pricing")}" data-country="{k}">{e(C[k]["name"])}</a></th>'
         + ''.join(f'<td>{C[k]["prices"][p]}</td>' for _, p, _ in PLAN_NAMES) + f'<td>{e(C[k]["tax_short"])}</td></tr>'
         for k in ORDER)
-    body = f'''<section class="page-head"><div class="wrap"><h1>Pricing</h1><p>Everything in Coglass on every plan, priced in your currency by the size of your team. Choose your country for its plans, tax and billing details. Last updated: October 2026.</p></div></section>
+    body = f'''<section class="page-head"><div class="wrap"><h1>Pricing</h1><p>Everything in Coglass on every plan, priced in your currency by the size of your team. Choose your country for its plans, tax and billing details. Last updated: December 2026.</p></div></section>
 <section class="sect" style="padding-top:44px" id="plans">
   <div class="wrap">
     <h2>Choose your country</h2>

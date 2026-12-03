@@ -71,11 +71,12 @@ PLAN_LINES = {
 }
 PLAN_NAMES = [('Starter', 'starter', False), ('Professional', 'professional', True), ('Business', 'business', False)]
 
-# Outbound WhatsApp messages a month (replies from customers are free) — the app's PLAN_TIERS
-# maxWhatsappPerMonth (src/lib/plan-tiers.ts). Enterprise is unlimited. Inserted straight after the SMS
-# line on the plan cards, labelled "when WhatsApp switches on" while WHATSAPP_LIVE is False.
-WHATSAPP_LINES = {'starter': '500 WhatsApp messages a month', 'professional': '1,500 WhatsApp messages a month',
-                  'business': '3,000 WhatsApp messages a month'}
+# The WhatsApp line on each plan card. Dean, 3 Dec 2026: no message allowance is quoted any more — Meta bills
+# each glazier directly for WhatsApp message charges (Coglass is a Meta Tech Provider; the glazier adds their own
+# card in WhatsApp Manager). Inserted straight after the SMS line on the plan cards, labelled "when WhatsApp
+# switches on" while WHATSAPP_LIVE is False.
+_WA_LINE = 'WhatsApp inbox included — Meta bills message charges to you directly (replies within 24 hours are free)'
+WHATSAPP_LINES = {'starter': _WA_LINE, 'professional': _WA_LINE, 'business': _WA_LINE}
 
 
 def wa(live, soon):
@@ -83,7 +84,7 @@ def wa(live, soon):
 
 
 def plan_lines(k):
-    """The bullet list for one plan card: PLAN_LINES, plus the WhatsApp allowance after SMS
+    """The bullet list for one plan card: PLAN_LINES, plus the WhatsApp line after SMS
     (labelled "when WhatsApp switches on" until it's live)."""
     lines = list(PLAN_LINES[k])
     i = next(n for n, x in enumerate(lines) if 'SMS' in x)
@@ -161,10 +162,11 @@ def _wa_point(where):
 def _wa_faq(where):
     return ('Can I message customers on WhatsApp?',
             wa('Yes. Connect your own WhatsApp Business number in Coglass Settings, then send quotes and invoices on '
-               'WhatsApp and answer customers from the Coglass inbox, with their messages and photos kept on the job. Every '
-               'plan includes a monthly allowance of WhatsApp messages; replies from customers are free.',
-               'Soon. WhatsApp in Coglass is approved by Meta, and one-click connect is switching on shortly — included in '
-               'your plan, with a monthly allowance of WhatsApp messages. Until then you can reach customers by '
+               'WhatsApp and answer customers from the Coglass inbox, with their messages and photos kept on the job. The WhatsApp '
+               'inbox is included in every plan; Meta bills any message charges to you directly, and replies within 24 hours '
+               'are free.',
+               'Soon. WhatsApp in Coglass is approved by Meta, and one-click connect is switching on shortly — the inbox is '
+               'included in your plan, and Meta bills any message charges to you directly. Until then you can reach customers by '
                'email, SMS and the chat on your quote and tracking pages.'))
 
 
