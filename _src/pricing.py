@@ -59,12 +59,31 @@ FAQ_SUPPORT = ('What support do I get?', 'Our team is in the UK. Email any time,
 FAQ_ISLANDS = ('Do you cover the Isle of Man, Jersey, Guernsey and Gibraltar?', 'Yes, priced in pounds. The Isle of Man is '
                'in the UK VAT area, so UK VAT is added; for businesses in Jersey, Guernsey and Gibraltar no UK VAT is added. '
                'Choose your island or Gibraltar as the country when you sign up.')
+# "Works where you work" (Dean, 5 Dec 2026): facts only — no flags, no country lists. Inches are typed on a desktop
+# order line and converted; Coglass is NOT fully imperial, so never claim it is.
+WORKS_WHERE = [
+    'Prices in pounds or euro. Anywhere else, checkout shows the price in your own currency at the day\'s rate.',
+    'In English, with measurements in millimetres. On a desktop order line you can type a size in inches and it '
+    'converts to millimetres.',
+    'Set your own tax rate on your quotes and invoices.',
+    'Works with Xero.',
+    'Apps for iPhone and Android, and the web app in your browser.',
+    CS.wa('Text messages (SMS) in some countries only. Email and WhatsApp work everywhere.',
+          'Text messages (SMS) in some countries only. Email works everywhere, and WhatsApp will once it switches on.'),
+]
+FAQ_WHERE = ('Will Coglass work in my country?',
+             'Very likely. Prices are in pounds or euro, and anywhere else checkout shows the price in your own currency at '
+             'the day\'s rate. Coglass is in English and measures in millimetres — on a desktop order line you can type a '
+             'size in inches and it converts to millimetres. You set your own tax rate on quotes and invoices, it works with '
+             'Xero, and there are iPhone, Android and web apps. Text messages (SMS) are available in some countries only; '
+             + CS.wa('email and WhatsApp work everywhere. ', 'email works everywhere, and WhatsApp will once it switches on. ')
+             + CS.NOT_YET_AVAILABLE)
 FAQ_TRAINING = ('Do we need training?', 'Most of it is plain to pick up. When you start, we\'ll set it up around how you work '
                 'and show your team round on a call — no charge.')
 
 
 def all_faq():
-    out = list(FAQ_START) + [FAQ_TEXT, CS._wa_faq('your country'), CS.OFFLINE_FAQ, CS.XERO_FAQ, FAQ_TAX, FAQ_ISLANDS,
+    out = list(FAQ_START) + [FAQ_WHERE, FAQ_TEXT, CS._wa_faq('your country'), CS.OFFLINE_FAQ, CS.XERO_FAQ, FAQ_TAX, FAQ_ISLANDS,
                              FAQ_SUPPORT, FAQ_TRAINING,
                              ('Is Coglass built for glass and glazing companies?', 'Yes. It holds full sealed-unit make-ups '
                               '(double and triple glazed, cavity, spacer, gas), every edge and shape, and a drawing canvas for '
@@ -73,6 +92,12 @@ def all_faq():
                              ('Who makes Coglass?', 'Halliday Morrow Ltd, a company registered in England & Wales. Our team is '
                               'in the UK and supports customers wherever they are, in UK office hours.')]
     return out
+
+
+def works_where(e):
+    return ('<div class="allplans" id="works-where"><h3>Works where you work</h3><ul>'
+            + ''.join(f'<li>{e(x)}</li>' for x in WORKS_WHERE) + '</ul>'
+            f'<p class="fine" style="margin:10px 0 0">{e(CS.NOT_YET_AVAILABLE)}</p></div>')
 
 
 def includes(e):
@@ -125,7 +150,7 @@ def offers(site):
 def pricing_page(ctx):
     e, site, CONTACT = ctx['e'], ctx['SITE'], ctx['CONTACT']
     soon = CS.portal_shop_soon_sentence()
-    short_faq = FAQ_START[:1] + [FAQ_TEXT, FAQ_TAX, FAQ_START[3], FAQ_START[2], CS.EMAIL_FAQ]
+    short_faq = FAQ_START[:1] + [FAQ_WHERE, FAQ_TEXT, FAQ_TAX, FAQ_START[3], FAQ_START[2], CS.EMAIL_FAQ]
     body = f'''<section class="page-head center"><div class="wrap">
   <h1>Simple monthly plans. Every feature on every plan.</h1>
   <p>Plans differ only by the size of your team and how much you put through Coglass. No setup fee, no contract.</p>
@@ -142,6 +167,7 @@ def pricing_page(ctx):
       <p data-tax>{two(e(TAX_GBP), e(TAX_EUR))}</p>
     </div>
     {includes(e)}
+    {works_where(e)}
     <p class="taxline">Need more logins? {two("Add them any time: £29 a month per office login, £6 per fitter.", "Email us and we&#x27;ll add them.")} Over 7 office logins or several branches? <a href="mailto:{CONTACT}">Talk to us</a>.{(' ' + e(soon)) if soon else ''}</p>
     <p class="taxline"><a href="/pricing/billing/">Extras, limits, billing and tax by country →</a></p>
     {CP.ai_note(ctx, C['uk'], pricing=True)}
@@ -214,7 +240,7 @@ def billing_page(ctx):
     </table></div>
     <p class="fine">{e(CS.SMS_NOTE.lstrip('*'))}</p>
     <h2>Billing</h2>
-    <p>Plans are billed monthly in advance, and you pay by card. In the UK, the Isle of Man, Jersey, Guernsey and Gibraltar you pay in pounds; in the EU, in euro. Everywhere else the pound price is charged in your own currency at the day's rate — Stripe shows its conversion fee before you pay, or you can choose to pay in pounds. Plans roll on month to month — no minimum term and no setup fee. Change plan, update your card or cancel from <strong>Manage billing</strong> at <a href="{ACC}">accounts.coglass.co.uk</a>. See our <a href="/refunds/">cancellation and refund policy</a>.</p>
+    <p>Plans are billed monthly in advance, and you pay by card. In the UK, the Isle of Man, Jersey, Guernsey and Gibraltar you pay in pounds; in the EU, in euro. Everywhere else the pound price is charged in your own currency at the day's rate — Stripe shows its conversion fee before you pay, or you can choose to pay in pounds. Plans roll on month to month — no minimum term and no setup fee. {e(CS.NOT_YET_AVAILABLE)} Change plan, update your card or cancel from <strong>Manage billing</strong> at <a href="{ACC}">accounts.coglass.co.uk</a>. See our <a href="/refunds/">cancellation and refund policy</a>.</p>
     <h2 id="tax">Tax</h2>
     <p>Coglass is sold to businesses by Halliday Morrow Ltd, a UK company. How tax is handled on your subscription:</p>
     <div class="table-wrap"><table>

@@ -53,10 +53,14 @@ SETUP_FAQ = ('Can you help us set it up?',
              "Yes. We'll load your price list and customers for you — just ask in the chat bubble inside Coglass or email us. "
              'Send one price list (a spreadsheet or a supplier PDF) and one customer list, and we usually have them in within '
              'two working days. There is no setup fee.')
+# Tax hold (Dean, 5 Dec 2026; accounts PR #57): these tax foreign digital services even for businesses, so sign-up
+# refuses them for now. Keep this line wherever the site says where Coglass is sold. Lift it with the accounts list.
+NOT_YET_AVAILABLE = 'Not yet available in Norway, Switzerland, India or Saudi Arabia.'
+
 LANGUAGE_FAQ = ('Can I use Coglass outside the UK?',
                 'Yes. Coglass is sold to glass and glazing businesses anywhere. In the UK and the islands you pay in pounds, in '
                 'the EU in euro, and everywhere else the pound price is charged in your own currency at the day\'s rate (or you '
-                'can pay in pounds). Coglass is in English and measures in millimetres.')
+                'can pay in pounds). Coglass is in English and measures in millimetres. ' + NOT_YET_AVAILABLE)
 
 WHATSAPP_LIVE = False  # 21 Oct: Meta approved messaging, but a new instance can't connect yet (relay key / one-click connect pending)
 # The footnote under the plans. "WhatsApp everywhere" only once WhatsApp is live (WHATSAPP_LIVE).
