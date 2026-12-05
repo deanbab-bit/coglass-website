@@ -17,7 +17,6 @@ Rules for the copy (same as countries.py, stricter because these pages talk abou
 Copy lives in GUIDES below; rendering is `guide_page`. Built from country_pages.build().
 """
 import html
-from countries import SUBSCRIBE as _SUB
 
 from countries import C
 import countries as CS
@@ -48,8 +47,8 @@ def guide_page(ctx, c, g, org, cta_band):
     others = [o for o in guides_for(c) if o['slug'] != g['slug']]
     more = ''.join(f'<li><a href="{gpath(c, o)}">{e(o["nav"])}</a></li>' for o in others)
     more += (f'<li><a href="{home}">Coglass in {e(c["in_name"])}</a></li>'
-             f'<li><a href="/{c["slug"]}/pricing/">Pricing in {e(c["currency"])}</a></li>'
-             f'<li><a href="/{c["slug"]}/faq/">{e(c["short"])} FAQ</a></li>')
+             f'<li><a href="{ctx["pricing_href"](c)}">Pricing</a></li>'
+             '<li><a href="/faq/">Questions and answers</a></li>')
     body = f'''<section class="page-head"><div class="wrap">
   <nav aria-label="Breadcrumb" class="fine" style="margin:0 0 12px"><a href="{home}">Coglass in {e(c['in_name'])}</a> <span aria-hidden="true">›</span> Guides for glaziers</nav>
   <h1>{e(g['h1'])}</h1>
@@ -61,7 +60,7 @@ def guide_page(ctx, c, g, org, cta_band):
 <h2>Where Coglass fits</h2>
 {fits_note}
 <ul class="checks">{fits}</ul>
-<p>Want to see it working? <a href="{ctx['TRY_DEMO']}" target="_blank" rel="noopener">Try the live demo</a>{f' or <a href="/{c["slug"]}/pricing/#plans">start a 14-day trial</a>' if c['subscribe'] else f' or <a href="/{c["slug"]}/pricing/">see pricing in {e(c["currency"])}</a>'}.</p>
+<p>Want to see it working? <a href="{ctx['TRY_DEMO']}" target="_blank" rel="noopener">Try the live demo</a> or <a href="{ctx['trial_href'](c)}">start a 14-day free trial</a>.</p>
 <h2>Sources</h2>
 <ul>{sources}</ul>
 <p class="fine">This page explains the rules in general terms. Standards and tax rules change, and how they apply depends on the job — check the source, your building control body or your accountant before relying on it.</p>
@@ -470,84 +469,6 @@ GUIDES['za'] = [
 ]
 
 
-def _distance_guide(c, slug, blurb, title, description, h1, lead, distances, intro, tax_h, tax, sources):
-    rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in distances)
-    return dict(
-        slug=slug, nav='Glazing jobs across long distances', blurb=blurb, title=title, description=description, h1=h1, lead=lead,
-        sections=[
-            ('The distances are the job', f'''<p>{intro}</p>
-<div class="table-wrap"><table>
-<tr><th scope="col">Route</th><th scope="col">Approximate road distance</th></tr>
-{rows}
-</table></div>
-<p class="fine">Approximate distances by the main roads; check your route.</p>'''),
-            ('Get the survey right first time', '''<p>When the site is hours away, a missed measurement or a forgotten photo means another day on the road. Capture everything on the first visit: every opening measured and drawn, photos of each one and of the access, and notes on what the fitting team will need. Then the quote, the glass order and the fitting all work from the same information.</p>'''),
-            ('Make each trip count', '''<p>Group work by area: when a job is ready, look at what else is ready nearby before booking the trip, and fit a survey in on the way. Confirm the day with the customer before the van leaves, so nobody drives four hours to a locked gate.</p>'''),
-            (tax_h, tax),
-        ],
-        coglass_note='Coglass is built for work spread over long distances:',
-        coglass=[FIT_SURVEY,
-                 '<strong>A planner for spread-out work.</strong> Drag surveys, fittings and deliveries onto people and vans, and see which ready jobs are near the day\'s other stops, scored by driving distance rather than a straight line.',
-                 '<strong>Customers know when you are coming.</strong> Booking confirmations and on-the-way messages can go out by email, and customers can follow their job on a tracking page on their phone.',
-                 FIT_XERO],
-        sources=sources,
-        cta=('See it working', f'Try the live demo to see how Coglass plans the vans and fittings of a glazing company\'s day — the long drives in {c} included.'),
-    )
-
-
-# ============================================================================ Namibia
-GUIDES['na'] = [
-    _distance_guide(
-        'Namibia', 'long-distance-glazing-jobs',
-        'Surveys far from signal, planning trips from Windhoek to the coast and the south, and VAT basics.',
-        'Long-Distance Glazing Jobs in Namibia | Coglass',
-        'How Namibian glaziers can run jobs across long distances — Windhoek to Swakopmund, Walvis Bay and Lüderitz: offline '
-        'surveys, planning trips and keeping customers informed. Plus VAT basics.',
-        'Glazing jobs across long distances in Namibia',
-        'When the next job is 360 km away, the survey has to be right first time and every trip has to count. Here is how to plan '
-        'for it.',
-        [('Windhoek – Swakopmund', 'about 360 km'), ('Windhoek – Walvis Bay', 'about 395 km'), ('Windhoek – Lüderitz', 'about 830–850 km')],
-        'Namibian glaziers routinely cover distances that would cross several countries in Europe. A job at the coast is a full day '
-        'from Windhoek, and a lot of the road between towns is out of mobile coverage.',
-        'VAT basics in Namibia',
-        '<p>VAT in Namibia is administered by the Namibia Revenue Agency (NamRA). The standard rate is <strong>15%</strong>, and '
-        'registration is compulsory once your taxable supplies pass <strong>N$500,000</strong> in 12 months. Check the detail with '
-        'NamRA or your accountant.</p>',
-        [('Namibia Revenue Agency — Taxes', 'https://itas.namra.org.na/taxes'),
-         ('PwC — Namibia tax reference and rate card (July 2026)', 'https://www.pwc.com/na/en/assets/pdf/namibia-tax-reference-and-rate-card-2026-july.pdf'),
-         ('B1 road (Namibia)', 'https://en.wikipedia.org/wiki/B1_road_(Namibia)'),
-         ('B2 road (Namibia)', 'https://en.wikipedia.org/wiki/B2_road_(Namibia)')],
-    ),
-]
-
-# ============================================================================ Botswana
-GUIDES['bw'] = [
-    _distance_guide(
-        'Botswana', 'long-distance-glazing-jobs',
-        'Surveys far from signal, planning trips between Gaborone, Francistown and Maun, and VAT basics.',
-        'Long-Distance Glazing Jobs in Botswana | Coglass',
-        'How glaziers in Botswana can run jobs across long distances — Gaborone, Palapye, Francistown and Maun: offline surveys, '
-        'planning trips and keeping customers informed. Plus VAT basics.',
-        'Glazing jobs across long distances in Botswana',
-        'When a job in Francistown is 435 km from the workshop, the survey has to be right first time and every trip has to count. '
-        'Here is how to plan for it.',
-        [('Gaborone – Palapye', 'about 270 km'), ('Gaborone – Francistown', 'about 435 km'), ('Francistown – Maun', 'about 480 km'),
-         ('Gaborone – Maun', 'about 855 km')],
-        'Glaziers in Botswana cover long stretches of the A1 and A3. A job in the north is a full day from Gaborone, and coverage '
-        'between towns can be patchy.',
-        'VAT basics in Botswana',
-        '<p>VAT in Botswana is administered by the Botswana Unified Revenue Service (BURS). The standard rate is <strong>14%</strong> '
-        '— it went back to 14% on 1 April 2023 after a temporary cut to 12% — and the new VAT Act that took effect on 1 July 2026 '
-        'kept that rate. Check the detail with BURS or your accountant.</p>',
-        [('Botswana Unified Revenue Service', 'https://burs.org.bw'),
-         ('PwC tax summaries — Botswana, other taxes', 'https://taxsummaries.pwc.com/botswana/corporate/other-taxes'),
-         ('KPMG — Botswana tax measures enacted (July 2026)', 'https://kpmg.com/us/en/taxnewsflash/news/2026/07/botswana-corporate-tax-dmtt-vat-enacted.html'),
-         ('A1 road (Botswana)', 'https://en.wikipedia.org/wiki/A1_road_(Botswana)'),
-         ('A3 road (Botswana)', 'https://en.wikipedia.org/wiki/A3_road_(Botswana)')],
-    ),
-]
-
-
 # ============================================================================ United Kingdom
 GUIDES['uk'] = [
     dict(
@@ -633,7 +554,7 @@ GUIDES['uk'] = [
             ('GOV.UK — Find software for Making Tax Digital for Income Tax', 'https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax'),
             ('Xero — Making Tax Digital', 'https://www.xero.com/uk/programme/making-tax-digital/income-tax/'),
         ],
-        cta=('From invoice to Xero without re-typing', ('Start a 14-day trial and connect your Xero organisation — or try the live demo first.' if _SUB['uk'] else 'Try the live demo to see how invoices go to Xero.')),
+        cta=('From invoice to Xero without re-typing', 'Start a 14-day trial and connect your Xero organisation — or try the live demo first.'),
     ),
     dict(
         slug='van-mot-reminders', nav='Van MOTs and reminders',
@@ -667,7 +588,7 @@ GUIDES['uk'] = [
             ('GOV.UK — Get an MOT reminder', 'https://www.gov.uk/mot-reminder'),
             ('nidirect — How the MOT scheme works', 'https://www.nidirect.gov.uk/articles/how-mot-scheme-works'),
         ],
-        cta=('Keep every van on the road', ('Start a 14-day trial and add your fleet — or try the live demo first.' if _SUB['uk'] else 'Try the live demo to see how Coglass keeps track of your vans.')),
+        cta=('Keep every van on the road', 'Start a 14-day trial and add your fleet — or try the live demo first.'),
     ),
 ]
 

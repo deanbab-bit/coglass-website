@@ -5,7 +5,7 @@ import os, re, json
 import countries as _CS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LASTMOD = '2026-10-27'
+LASTMOD = '2026-12-03'
 
 FEATURES = [
     # icon, title, text, bullets, link
@@ -18,7 +18,7 @@ FEATURES = [
     ('schedule', 'Planning', 'Drag surveys, fittings and deliveries onto people and vans, with runs of nearby jobs suggested for you.', ['Customers tick the times that suit them', 'Nearby ready jobs suggested for each day', 'Fitters see their day on the phone'], 'coglass-feature-scheduling.html'),
     ('fitting', 'Fitting & delivery', 'Per-pane sign-off on site with photos, GPS and the customer\'s signature.', ['Partial fits and re-orders flagged', 'Delivery and collection proof', 'Draft invoice raised on completion'], 'coglass-feature-fitting.html'),
     ('invoice', 'Invoicing', 'Deposit, proforma and final invoices with VAT, payments and Xero.', ['Overdue invoices flagged', 'Customers pay online from the link', 'Invoices and payments push to Xero'], 'coglass-feature-invoicing.html'),
-    ('chat', 'Customer messages', 'Email, SMS and quote-page chat on the job, with automatic updates as it moves.', ['Gmail and Outlook inbox', 'SMS under your company name', _CS.wa('WhatsApp, with Messenger coming soon', 'WhatsApp switching on shortly')], 'coglass-feature-communication.html'),
+    ('chat', 'Customer messages', 'Email, SMS and quote-page chat on the job, with automatic updates as it moves.', ['Emails sent in your company name from day one', 'SMS under your company name', _CS.wa('WhatsApp, with Messenger coming soon', 'WhatsApp coming soon')], 'coglass-feature-communication.html'),
     ('webshop', 'Webshop', 'A branded shop where trade customers order cut-to-size on their own prices.', ['Card or PayPal checkout, or enquiry only', 'Embeds in your own website', 'Orders drop straight into Coglass'], 'coglass-feature-webshop.html'),
     ('fleet', 'Fleet', 'Vans on the planner, MOT or roadworthiness dates and reminders, and the paperwork with the vehicle.', ['Daily van per person', 'Test history and certificates', 'Reminders before the vehicle test is due'], 'coglass-feature-fleet.html'),
     ('scan', 'AI glass scan', 'Glass sizes read out of a customer\'s email, matched to your products and prices, and added to an order.', ['Reads quantities and sizes', 'Matched to your catalogue', 'You check before it\'s added'], 'coglass-feature-ai-glass-scan.html'),
@@ -65,6 +65,9 @@ def legal(ctx, name, path, title, description):
     h1 = re.search(r'<!-- h1: (.*?) -->', raw).group(1)
     intro = re.search(r'<!-- intro: (.*?) -->', raw).group(1)
     body_src = _CS.launch_text(re.sub(r'<!-- (h1|intro): .*? -->\n', '', raw))
+    # Internal notes ([[DECISION …]], TODOs) stay in the source only, never in the published page.
+    body_src = re.sub(r'^[ \t]*<!--.*?-->[ \t]*\n', '', body_src, flags=re.S | re.M)  # comment on its own line
+    body_src = re.sub(r'[ \t]*<!--.*?-->', '', body_src, flags=re.S)  # inline: keep the space after it
     body = f'''<section class="page-head"><div class="wrap"><h1>{h1}</h1><p>{intro}</p></div></section>
 <article class="prose">
 {body_src}</article>'''
@@ -72,28 +75,23 @@ def legal(ctx, name, path, title, description):
 
 
 def signup_redirect(ctx):
-    """/signup.html used to be the "book a demo" lead form (posted to hq.coglass.app/api/leads). Dean, Nov 2026:
-    the only way to start is the 14-day trial from a country's pricing plans, and anyone who wants to look
-    first can try the live demo — so this page just forwards old links and search results.
-    ?country=<slug> goes to that country's pricing (assets/signup-redirect.js; the CSP allows no inline script);
-    without JS, the meta refresh goes to the country chooser and the links below are there to click."""
-    e = ctx['e']
-    import countries as CS
-    links = ' · '.join(f'<a href="/{k}/pricing/">{e(CS.C[k]["name"])}</a>' for k in CS.ORDER)
-    body = f'''<section class="page-head"><div class="wrap"><h1>Start your 14-day trial</h1><p>Taking you to the plans for your country…</p></div></section>
+    """/signup.html used to be the "book a demo" lead form. Since Dec 2026 it forwards old links and search results
+    straight to the trial sign-up form on accounts.coglass.co.uk (assets/signup-redirect.js passes ?country=<code>
+    on; the CSP allows no inline script). Without JS, the meta refresh and the button do the same."""
+    body = f'''<section class="page-head"><div class="wrap"><h1>Start your free trial</h1><p>Taking you to the sign-up form…</p></div></section>
 <section class="sect" style="padding-top:44px">
   <div class="wrap" style="max-width:760px">
-    <p>To start with Coglass, pick a plan for your country — your first 14 days are free and no card is needed to start. Add a card before day 14 to keep going; if you don't, the trial just stops and nothing is charged.</p>
+    <p>Your first 14 days are free and no card is needed to start. Add a card before day 14 to keep going; if you don't, the trial just stops and nothing is charged.</p>
     <div class="ctas"><a class="btn acc lg" href="{ctx['TRIAL']}" id="signup-go">{ctx['TRIAL_TEXT']}</a>{ctx['try_demo']()}</div>
     {ctx['try_note']()}
-    <p>Pricing by country: {links}. The UK prices also cover <a href="/uk/pricing/#crown">the Isle of Man, Jersey, Guernsey and Gibraltar</a>.</p>
+    <p>See <a href="/pricing/">pricing</a> first if you like.</p>
     <p class="fine">Got a question first? Email <a href="mailto:{ctx['CONTACT']}">{ctx['CONTACT']}</a> or call <a href="tel:+441215170383">{ctx['PHONE_INTL']}</a> (UK).</p>
   </div>
 </section>'''
-    head = ('<script src="/assets/signup-redirect.js?v=1"></script>\n'
+    head = ('<script src="/assets/signup-redirect.js?v=2"></script>\n'
             f'<meta http-equiv="refresh" content="3;url={ctx["TRIAL"]}">\n')
-    return ctx['layout'](path='/signup.html', title='Start your 14-day trial | Coglass',
-                         description='Start a 14-day trial of Coglass from the plans for your country, or try the live demo.',
+    return ctx['layout'](path='/signup.html', title='Start your free trial | Coglass',
+                         description='Start a 14-day free trial of Coglass — no card needed.',
                          body=body, head=head, noindex=True)
 
 
@@ -102,7 +100,7 @@ def not_found(ctx):
   <p class="kicker">Error 404</p>
   <h1>We can't find that page</h1>
   <p style="color:var(--ink2);max-width:520px;margin:0 auto 26px">It may have moved, or the link may be wrong. Try one of these instead.</p>
-  <div class="ctas"><a class="btn pri lg" href="/">Go to the home page</a><a class="btn lg" href="/#features">See all features</a><a class="btn lg" href="/pricing/">Pricing</a><a class="btn lg" href="/support/">Help</a></div>
+  <div class="ctas"><a class="btn pri lg" href="/">Go to the home page</a><a class="btn lg" href="/features/">See all features</a><a class="btn lg" href="/pricing/">Pricing</a><a class="btn lg" href="/support/">Help</a></div>
 </div></section>'''
     return ctx['layout'](path='/404.html', title='Page not found | Coglass', description='This page could not be found.', body=body, noindex=True)
 
@@ -157,7 +155,7 @@ def ipad(ctx):
     e, I = ctx['e'], ctx['ICON']
     src, alt, w, h = ctx['IMG']['ipad-planner']
     hero = (f'<div class="ipad-frame"><img src="{src}" alt="{e(alt)}" width="{w}" height="{h}" fetchpriority="high"></div>'
-            '<p class="cap">The real planner in a browser at iPad width: a Tuesday with 16 visits across five teams, on the demo company Example Glazing Ltd with made-up details.</p>')
+            '<p class="cap">The real planner in a browser at iPad width: a Tuesday with 16 visits across five teams, on a sample company (Example Glazing Ltd, made-up details).</p>')
     checks = lambda xs: '<ul class="checks">' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>'
 
     def block(kicker, h2, p, items, visual, link=None, rev=False, alt_bg=False):
@@ -217,7 +215,7 @@ def ipad(ctx):
                                                         ('d', '13:00 Dan · Delivery', 'D. Harris'), ('', 'Messages · 2 new', 'Reply by email')]),
                     ('More about the app', '/coglass-feature-mobile.html'))
     apps = (f'<div class="ctas"><a class="btn acc lg" href="{ctx["app_store"]()}" rel="noopener">Download for iPhone &amp; iPad</a>'
-            f'<a class="btn lg" href="{ctx["TRIAL"]}">{ctx["TRIAL_TEXT"]}</a>{ctx["try_demo"]()}</div>')
+            f'{ctx["trial_btn"](cls="btn lg")}{ctx["try_demo"]()}</div>')
     body = f'''<section class="hero">
   <div class="wrap grid">
     <div class="copy">
