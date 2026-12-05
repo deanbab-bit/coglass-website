@@ -157,7 +157,7 @@ def footer(country=None):
       </div>
     </div>
     <p class="countries"><span>Local pages:</span> {clinks}.</p>{_lg.footer_links(country)}
-    <div class="legal">Coglass is a product of Halliday Morrow Ltd, registered in England &amp; Wales, company no. 17358542 · VAT no. 526 4805 84 · Registered office: 39a The Riddings, Sutton Coldfield, England, B76 1RW. © 2026 Halliday Morrow Ltd.</div>
+    <div class="legal">Coglass is a product of Halliday Morrow Ltd, registered in England &amp; Wales, company no. 17358542 · VAT no. 526 4805 84 · Registered office: 39a The Riddings, Sutton Coldfield, England, B76 1RW · ICO registration ZC294299. © 2026 Halliday Morrow Ltd.</div>
   </div>
 </footer>'''
 
