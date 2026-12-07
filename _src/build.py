@@ -60,6 +60,8 @@ NAV = [('Features', '/features/'), ('Who it\'s for', '/#who'), ('Pricing', '/pri
 def nav_for(country):
     if not country:
         return NAV
+    if country.get('nav'):
+        return country['nav']  # the US section has its own (countries.py C['us'])
     s = country['slug']
     return [('Features', f'/{s}/#features'), ('For merchants', '/coglass-for-merchants.html'),
             ('iPad', '/coglass-ipad.html'), ('Mobile app', '/coglass-feature-mobile.html'),
@@ -110,9 +112,12 @@ def footer(country=None):
     import local_guides as _lg
     uk = (not country) or country['key'] == 'uk'
     phone_txt, phone_tel = (PHONE, '01215170383') if uk else (PHONE_INTL, '+441215170383')
+    # The US section: no UK phone number, and pricing / questions point at the US pages (countries.py C['us']).
+    phone_li = '' if (country and country.get('footer_no_phone')) else f'\n          <li><a href="tel:{phone_tel}">{phone_txt}</a></li>'
+    faq_href = (country or {}).get('faq_path', '/faq/')
     clinks = ' · '.join(f'<a href="/{k}/"{" aria-current=page" if country and country["key"] == k else ""}>{_cs.C[k]["name"]}</a>'
                         for k in _cs.LOCAL_PAGES)
-    pricing = '/pricing/'
+    pricing = (country or {}).get('pricing_path', '/pricing/')
     return f'''<footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
@@ -126,7 +131,7 @@ def footer(country=None):
           <li><a href="/features/">All features</a></li>
           <li><a href="/glass-software/">What glass software does</a></li>
           <li><a href="{pricing}">Pricing</a></li>
-          <li><a href="/faq/">Questions &amp; answers</a></li>
+          <li><a href="{faq_href}">Questions &amp; answers</a></li>
           <li><a href="/coglass-ipad.html">Coglass on the iPad</a></li>
           <li><a href="/coglass-feature-mobile.html">Mobile app</a></li>
           <li><a href="/coglass-feature-customer-portal.html">Customer portal</a></li>
@@ -140,8 +145,7 @@ def footer(country=None):
         <h2>Company</h2>
         <ul>
           <li><a href="/about/">About us</a></li>
-          <li><a href="mailto:{CONTACT}">{CONTACT}</a></li>
-          <li><a href="tel:{phone_tel}">{phone_txt}</a></li>
+          <li><a href="mailto:{CONTACT}">{CONTACT}</a></li>{phone_li}
           <li><a href="/support/">Help &amp; support</a></li>
           <li><a href="{SIGN_IN}">Sign in to your account</a></li>
         </ul>
@@ -231,6 +235,16 @@ TRY_DEMO = 'https://demo.coglass.app/login?try=1'
 # Dean 17 Nov 2026: demo hidden from the website for a while, to see if more people start the trial.
 # Set back to True to bring every demo button and mention back.
 SHOW_DEMO = False
+# The US section (/us/: home, pricing, guides, glass calculator). False = built but hidden: noindex, not linked from
+# the nav, footer or country links, not in sitemap.xml, no hreflang. True (Dean, at the US launch) = linked, in the
+# sitemap, indexable, with an en-US hreflang alternate in the home-page cluster.
+# Flip ONLY when every one of these is true (PR #36 fact-check, Dec 2026):
+#   [ ] QuickBooks Online import files are live in the app (the pages say "export ready-to-import files on every plan")
+#   [ ] the Coglass app is listed in the US App Store and on Google Play in the US (the pages say iPhone · Android · web)
+#   [ ] the trial sign-up creates US instances with US regions on (US_CA_REGIONS_LIVE) and checkout charges the USD prices
+#   [ ] Stripe Connect onboarding of US accounts is confirmed (the pages say customers can pay by card once Stripe is connected)
+#   [ ] Twilio US number registration works end to end (the pages say texting starts once the US number is registered)
+US_LIVE = False
 TRY_NOTE = 'no sign-up, nothing you do reaches anyone.'
 TRIAL_NOTE = '14 days free · No card needed · Cancel any time.'
 
@@ -611,6 +625,7 @@ def write(rel, content):
 
 
 def main():
+    CS.set_us_live(US_LIVE)
     import country_pages
     ctx = dict(pricing_href=country_pages.pricing_href, related_html=related_html, soon_badge=soon_badge, big_phone=big_phone, phone_img=phone_img, visual_html=visual_html, RELATED=RELATED, layout=layout, e=e, trust=trust, shot=shot, cta_band=cta_band, phone=phone, panel=panel, IMG=IMG,
                ICON=ICON, TRIAL=TRIAL, TRIAL_TEXT=TRIAL_TEXT, SIGN_IN=SIGN_IN, CONTACT=CONTACT, PHONE=PHONE, PHONE_INTL=PHONE_INTL, SITE=SITE,

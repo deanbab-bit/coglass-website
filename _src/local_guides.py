@@ -44,6 +44,7 @@ def guide_page(ctx, c, g, org, cta_band):
     fits = ''.join(f'<li>{x}</li>' for x in g['coglass'])
     fits_note = f'<p>{g["coglass_note"]}</p>' if g.get('coglass_note') else ''
     sources = ''.join(f'<li>{ext(e(lbl), url)}</li>' for lbl, url in g['sources'])
+    sources = f'<h2>Sources</h2>\n<ul>{sources}</ul>' if sources else ''
     others = [o for o in guides_for(c) if o['slug'] != g['slug']]
     more = ''.join(f'<li><a href="{gpath(c, o)}">{e(o["nav"])}</a></li>' for o in others)
     more += (f'<li><a href="{home}">Coglass in {e(c["in_name"])}</a></li>'
@@ -53,7 +54,7 @@ def guide_page(ctx, c, g, org, cta_band):
   <nav aria-label="Breadcrumb" class="fine" style="margin:0 0 12px"><a href="{home}">Coglass in {e(c['in_name'])}</a> <span aria-hidden="true">›</span> Guides for glaziers</nav>
   <h1>{e(g['h1'])}</h1>
   <p>{e(g['lead'])}</p>
-  <p class="updated" style="margin-top:14px">General guidance, not legal or tax advice. Last checked: {UPDATED}.</p>
+  <p class="updated" style="margin-top:14px">General guidance, not legal or tax advice. Last checked: {g.get('updated', UPDATED)}.</p>
 </div></section>
 <article class="prose">
 {sections}
@@ -61,9 +62,8 @@ def guide_page(ctx, c, g, org, cta_band):
 {fits_note}
 <ul class="checks">{fits}</ul>
 <p>Want to see it working? <a href="{ctx['TRY_DEMO']}" target="_blank" rel="noopener">Try the live demo</a> or <a href="{ctx['trial_href'](c)}">start a 14-day free trial</a>.</p>
-<h2>Sources</h2>
-<ul>{sources}</ul>
-<p class="fine">This page explains the rules in general terms. Standards and tax rules change, and how they apply depends on the job — check the source, your building control body or your accountant before relying on it.</p>
+{sources}
+<p class="fine">{g.get('fine', 'This page explains the rules in general terms. Standards and tax rules change, and how they apply depends on the job — check the source, your building control body or your accountant before relying on it.')}</p>
 <h2>More for glaziers in {e(c['in_name'])}</h2>
 <ul class="related">{more}</ul>
 </article>
@@ -72,7 +72,7 @@ def guide_page(ctx, c, g, org, cta_band):
     jsonld = {'@context': 'https://schema.org', '@graph': [
         org(site),
         {'@type': 'Article', 'headline': g['h1'], 'description': g['description'], 'inLanguage': c['lang'],
-         'dateModified': DATE_MODIFIED, 'mainEntityOfPage': url, 'author': {'@id': 'https://coglass.net/#org'},
+         'dateModified': g.get('date_modified', DATE_MODIFIED), 'mainEntityOfPage': url, 'author': {'@id': 'https://coglass.net/#org'},
          'publisher': {'@id': 'https://coglass.net/#org'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': f'Coglass in {c["in_name"]}', 'item': site + home},
@@ -80,7 +80,7 @@ def guide_page(ctx, c, g, org, cta_band):
     ]}
     return ctx['layout'](path=gpath(c, g), title=g['title'], description=g['description'], body=body,
                          current=gpath(c, g), og_title=g['h1'], jsonld=jsonld, lang=c['lang'],
-                         og_locale=c['og_locale'], alternates=None, country=c)
+                         og_locale=c['og_locale'], alternates=None, country=c, noindex=c.get('noindex', False))
 
 
 def guides_section(ctx, c):
@@ -93,7 +93,7 @@ def guides_section(ctx, c):
                     f'<a href="{gpath(c, g)}">Read the guide<span class="sr-only">: {e(g["nav"])}</span>&nbsp;→</a></li>' for g in gs)
     return f'''<section class="sect" id="guides">
   <div class="wrap">
-    <div class="sect-head"><span class="kicker">Guides for glaziers in {e(c['in_name'])}</span><h2>The local rules, in plain English</h2><p>Short guides to the standards and paperwork glaziers in {e(c['in_name'])} deal with — and where Coglass helps.</p></div>
+    <div class="sect-head"><span class="kicker">Guides for glaziers in {e(c['in_name'])}</span><h2>{e(c.get('guides_h2', 'The local rules, in plain English'))}</h2><p>{e(c.get('guides_sub', f"Short guides to the standards and paperwork glaziers in {c['in_name']} deal with — and where Coglass helps."))}</p></div>
     <ul class="tiles why" style="list-style:none;padding:0;margin:0">{tiles}</ul>
   </div>
 </section>
@@ -657,5 +657,283 @@ GUIDES['ie'] = [
             ('Eircode — What is Eircode?', 'https://www.eircode.ie/what-is-eircode'),
         ],
         cta=('Every job with the right address', 'Try the live demo to see a glazing company\'s day in Coglass — no sign-up needed.'),
+    ),
+]
+
+
+# ============================================================================ United States (hidden until US_LIVE)
+# US spelling and trade words. "Where Coglass fits" lines only say what the US version does today (Dec 2026 —
+# US_CA_REGIONS_LIVE tenants): inches & fractions, square-foot / linear-foot pricing, sales tax by area with exempt
+# customers, US words, safety glass described to ANSI Z97.1 / CPSC 16 CFR 1201 in the catalog and design checks, a JHA
+# for installation and delivery jobs, QuickBooks Online export files (one-click sync coming soon), Xero.
+US_UPDATED = 'December 2026'
+US_DATE_MODIFIED = '2026-12-07'
+US_FINE = ('This page is general guidance, not legal advice. Codes are adopted and amended state by state and city by '
+           'city — check the code your building department enforces, and the instructions from your glass and hardware '
+           'suppliers, before relying on it.')
+US_FINE_PRICING = ('This page is general guidance. The prices in the examples are made up to show the arithmetic — use '
+                   'your own costs and your supplier\'s price list.')
+
+FIT_US_INCHES = ('<strong>Inches, fractions and square feet.</strong> Type sizes the way you measure them — 36 1/2 × 48 3/4 — '
+                 'and glass is priced per square foot, with edgework priced per linear foot.')
+FIT_US_SPEC = ('<strong>The glass written down once.</strong> The product, make-up and processing you pick on the line go on '
+               "the quote, the supplier's purchase order and the shop's cutting sheet, so everyone works from the same "
+               'specification.')
+FIT_US_PRICELISTS = ('<strong>Your prices, applied for you.</strong> Glass, edgework, holes and processing come from your own '
+                     'catalog, with trade price lists and quantity breaks for contractor customers.')
+FIT_US_TAX = ('<strong>Sales tax by state or local area.</strong> Set the rate for the area you work in, and mark tax-exempt '
+              'customers and keep their certificate on file, so their quotes and invoices leave it off.')
+FIT_US_MEASURE = ('<strong>Site measures on the phone.</strong> Each opening is measured, drawn and photographed, with notes, '
+                  'GPS and access — and it works with no signal, syncing when you are back in coverage.')
+FIT_US_IGU = ('<strong>IGU make-ups on the line.</strong> Each lite, the airspace, gas fill and spacer are set per line, and the '
+              'same description goes on the quote, the purchase order and the pane label.')
+FIT_US_SIGNOFF = ('<strong>Installer sign-off.</strong> The installer marks each lite installed, partly done or not installed, '
+                  'with photos and the customer\'s signature — anything left over is flagged back to the office.')
+FIT_US_ANSI = ('<strong>Safety glass described to US standards.</strong> Safety glass is described to ANSI Z97.1 / CPSC 16 CFR '
+               '1201 in your product catalog and design checks.')
+FIT_US_JHA = ('<strong>A Job Hazard Analysis (JHA)</strong> for installation and delivery jobs, as a PDF.')
+FIT_US_QBO = ('<strong>QuickBooks Online.</strong> Works with QuickBooks Online — export ready-to-import files on every plan; '
+              'one-click sync coming soon.')
+FIT_US_XERO = ('<strong>Xero.</strong> If you keep your books in Xero, invoices, payments and supplier bills sync to it directly, '
+               'coded to the accounts and tax rates you choose.')
+FIT_US_DOCS = ('<strong>Paperwork on the job.</strong> Keep product sheets, certificates and photos in the job\'s Documents tab, '
+               'next to the quote and invoice.')
+
+GUIDES['us'] = [
+    dict(
+        slug='price-glass-per-square-foot', nav='Pricing glass per square foot',
+        blurb='Square feet from inches, minimum charges, edgework per linear foot, holes and tempering — with a worked example.',
+        title='How to Price Glass per Square Foot — a Guide for Glass Shops | Coglass',
+        description='How to price cut glass per square foot: square feet from inches, rounding and minimum charges, edgework per '
+                    'linear foot, holes, cut-outs and tempering, with a worked example for US glass shops.',
+        h1='How to price glass per square foot',
+        lead='The arithmetic behind a cut-glass price — square feet from inches, minimums, edgework by the linear foot and the '
+             'extras — so every person in the shop quotes the same job the same way.',
+        updated=US_UPDATED, date_modified=US_DATE_MODIFIED, fine=US_FINE_PRICING,
+        sections=[
+            ('Square feet from inches', '''<p>Flat glass is bought and sold by area, so the base of almost every glass price is the square foot. Multiply the width by the height in inches and divide by 144 (the square inches in a square foot):</p>
+<p><strong>square feet = width (in) × height (in) ÷ 144</strong></p>
+<p>A 36 1/2" × 48 3/4" lite is 36.5 × 48.75 = 1,779.4 square inches, or <strong>12.36 sq ft</strong>. Work in decimals while you calculate (1/8 = .125, 1/4 = .25, 3/8 = .375, 1/2 = .5, 5/8 = .625, 3/4 = .75, 7/8 = .875) and only round the answer. Our <a href="/us/glass-weight-calculator/">glass weight and price-per-square-foot calculator</a> does the conversion for you.</p>'''),
+            ('Rounding and minimum charges', '''<p>Most shops don't charge for the exact area. Two habits are common, and whichever you use, write it down so everyone applies it the same way:</p>
+<ul>
+<li><strong>Round the size up</strong> — for example to the next whole inch, or the next even inch — before working out the area. It covers the waste around every cut.</li>
+<li><strong>Set a minimum area per piece</strong> — for example 2 or 3 sq ft — so a small piece still pays for the handling, cutting and wrapping it takes.</li>
+</ul>
+<p>Thick glass, tinted, low-iron and specialty products often carry higher minimums or are sold in full sheets only. Check the supplier's terms before you quote a small piece of something unusual.</p>'''),
+            ('What the square-foot price should cover', '''<p>Your price per square foot for each product is more than the glass cost on the supplier's price list. Build it from:</p>
+<ul>
+<li><strong>Glass cost</strong> per square foot, delivered to your shop.</li>
+<li><strong>Waste and breakage</strong> — the offcuts you can't use and the occasional lite that breaks on the table.</li>
+<li><strong>Handling</strong> — cutting, moving, racking and wrapping.</li>
+<li><strong>Your margin.</strong></li>
+</ul>
+<p>Then add the work done to the glass as separate items, so a plain cut piece and a fully processed one are priced fairly.</p>'''),
+            ('Edgework, holes, cut-outs and tempering', '''<p><strong>Edgework is priced per linear foot</strong> of edge. The perimeter of a rectangle is 2 × (width + height) in inches; divide by 12 for linear feet. The 36 1/2" × 48 3/4" lite has 2 × 85.25 = 170.5 inches of edge, or 14.2 linear feet. Price seamed, flat-polished, pencil-polished and beveled edges separately — they take different time on the machine.</p>
+<p><strong>Holes and cut-outs</strong> are usually priced per each, often stepped by hole diameter, with notches and cut-outs priced by size or complexity.</p>
+<p><strong>Tempering and laminating</strong> are usually priced per square foot with a minimum per piece, whether you temper in-house or send the glass to a fabricator. Remember all cutting, edgework and holes must be done <em>before</em> tempering — the glass can't be worked afterwards.</p>'''),
+            ('A worked example', '''<p>A 1/4" clear tempered tabletop, 30" × 40", polished edge all around, with two holes. The prices are made up to show the arithmetic:</p>
+<div class="table-wrap"><table>
+<tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Rate</th><th scope="col">Amount</th></tr>
+<tr><td>1/4" clear, tempered</td><td>8.33 sq ft (30 × 40 ÷ 144)</td><td>$9.50 / sq ft</td><td>$79.17</td></tr>
+<tr><td>Flat polished edge</td><td>11.67 linear ft (2 × 70 ÷ 12)</td><td>$3.00 / linear ft</td><td>$35.00</td></tr>
+<tr><td>Holes up to 1"</td><td>2</td><td>$12.00 each</td><td>$24.00</td></tr>
+<tr><th scope="row" colspan="3">Total before sales tax</th><td>$138.17</td></tr>
+</table></div>
+<p>Installation, delivery and removal of old glass are separate lines — price labor by the hour or by the opening, not by burying it in the square-foot price.</p>'''),
+            ('A quick checklist', '''<ol>
+<li>Convert fractions to decimals and work out the area in square feet.</li>
+<li>Apply your rounding rule and minimum area.</li>
+<li>Price the glass from your square-foot price for that product and thickness.</li>
+<li>Add edgework by the linear foot, holes and cut-outs per each, and tempering or laminating.</li>
+<li>Add labor, delivery and disposal as separate lines.</li>
+<li>Add sales tax where it applies — or leave it off for a tax-exempt customer.</li>
+</ol>'''),
+        ],
+        coglass_note='Coglass does this arithmetic on every line, from the prices you set:',
+        coglass=[FIT_US_INCHES, FIT_US_PRICELISTS, FIT_US_SPEC, FIT_US_TAX],
+        sources=[],
+        cta=('Price every job the same way', 'Set up your own square-foot and linear-foot prices and quote your next job in Coglass.'),
+    ),
+    dict(
+        slug='quoting-insulated-glass-units', nav='Quoting insulated glass units (IGUs)',
+        blurb='What to record at the measure, how IGUs are priced, and how to stop a wrong unit being made.',
+        title='Quoting Insulated Glass Units (IGUs) — a Guide for Glass Shops | Coglass',
+        description='How to measure, specify and price insulated glass units: lites, airspace, gas fill, spacer, Low-E, tempered '
+                    'lites and grilles — and how to make sure the unit you quoted is the unit that gets made.',
+        h1='Quoting insulated glass units (IGUs)',
+        lead='Replacing a fogged or broken IGU is everyday work — and an easy one to get wrong. What to record at the measure, '
+             'how units are priced, and how to keep one description from the quote to the fabricator.',
+        updated=US_UPDATED, date_modified=US_DATE_MODIFIED, fine=US_FINE_PRICING,
+        sections=[
+            ('What an IGU is made of', '''<p>An insulated glass unit is two lites of glass (three in a triple-pane unit) held apart by a spacer and sealed around the edge. The space between them — the airspace — is filled with dry air or a gas such as argon.</p>
+<p>The <strong>overall thickness</strong> is the lites plus the airspace. A common 1" unit is 1/4" glass, a 1/2" airspace and 1/4" glass; a 3/4" unit is often 1/8" glass, a 1/2" airspace and 1/8" glass. A replacement unit has to match the overall thickness the sash or frame was built for, or it won't glaze in properly.</p>'''),
+            ('What to record at the measure', '''<ul>
+<li><strong>The size</strong> — and which size you measured. The glass size, the daylight opening and the sight size are different numbers; note the one you took and the deduction you'll make.</li>
+<li><strong>The overall thickness</strong> of the existing unit, measured with a gauge.</li>
+<li><strong>Each lite</strong>: thickness and type — clear, Low-E, tinted, obscure — and whether it is tempered or laminated. Note where the unit is: in or near a door, near the floor, by a tub or shower, by stairs. Those locations usually need safety glazing (see our <a href="/us/safety-glazing-hazardous-locations/">safety glazing guide</a>).</li>
+<li><strong>The airspace, gas fill and spacer</strong> — including the spacer color, so the new unit matches the others in the house.</li>
+<li><strong>Grilles</strong> between the glass: pattern, profile and color.</li>
+<li><strong>Shape</strong> — for anything that isn't a rectangle, a template or a drawing with every dimension.</li>
+<li><strong>Photos</strong> of the opening, the frame and any label or mark on the old unit.</li>
+</ul>'''),
+            ('How IGUs are priced', '''<p>Fabricators price units by the square foot for each make-up, usually with a minimum size, and then add:</p>
+<ul>
+<li>upcharges for tempered or laminated lites, Low-E, tints and low-iron glass;</li>
+<li>gas fill and warm-edge spacers;</li>
+<li>grilles, priced by pattern or by the number of lites;</li>
+<li>shapes and oversize units.</li>
+</ul>
+<p>Your selling price is the fabricator's cost plus your margin, plus the labor to remove the old unit, set the new one and re-stop or re-glaze it, and disposal. Check the fabricator's maximum size and aspect ratio before you promise a large unit.</p>'''),
+            ('One description, from quote to fabricator', '''<p>Most wrong units come from a description that changed somewhere between the measure, the quote and the order. Write the build-up once, outside lite first, and use it everywhere:</p>
+<p><strong>IGU 1/4" Clear Tempered / 1/4" Low-E Tempered · 1/2" Argon · Black spacer · 23 7/8" × 35 1/2"</strong></p>
+<p>The same line goes on the quote, the purchase order and the label on the finished unit. When the unit arrives, check it against that line before it leaves the shop.</p>'''),
+            ('Tell the customer the lead time', '''<p>Units with tempered lites, grilles, special coatings or shapes take longer from the fabricator. Give the customer a realistic date when they accept the quote, and keep the job visible until the unit is in — fogged units are rarely an emergency, but a broken one in a door often is, so board up or temporarily glaze where you need to.</p>'''),
+        ],
+        coglass_note='Coglass keeps the unit you measured the unit that gets ordered and installed:',
+        coglass=[FIT_US_MEASURE, FIT_US_IGU, FIT_US_INCHES, FIT_US_ANSI],
+        sources=[],
+        cta=('Quote IGUs without the remakes', 'Measure on the phone, quote the make-up and order it from the same line.'),
+    ),
+    dict(
+        slug='quoting-frameless-shower-doors', nav='Quoting frameless shower doors',
+        blurb='Measuring out-of-plumb walls, glass and hardware choices, door weight, and pricing a shower enclosure.',
+        title='Quoting Frameless Shower Doors — a Guide for Glass Shops | Coglass',
+        description='How to measure, specify and price frameless shower doors and enclosures: out-of-plumb walls, 3/8" and 1/2" '
+                    'tempered glass, hinges and clamps, door weight, fabrication before tempering, and pricing.',
+        h1='Quoting frameless shower doors',
+        lead='Frameless showers are good work and unforgiving of mistakes: tempered glass can\'t be cut or drilled once it '
+             'arrives. How to measure, specify and price them so the glass fits first time.',
+        updated=US_UPDATED, date_modified=US_DATE_MODIFIED, fine=US_FINE,
+        sections=[
+            ('The usual layouts', '''<ul>
+<li><strong>Single door</strong> between two walls.</li>
+<li><strong>Door and inline panel</strong> — a fixed panel beside the door, often on a curb.</li>
+<li><strong>90° corner</strong> — door and return panel.</li>
+<li><strong>Neo-angle</strong> — three or more panels across a corner.</li>
+<li><strong>Steam showers</strong> — fully enclosed, with a transom and seals; they need more hardware and closer tolerances.</li>
+</ul>'''),
+            ('Glass', '''<p>Frameless enclosures are usually <strong>3/8" or 1/2" tempered glass</strong> — 3/8" is the common choice, 1/2" feels heavier and more solid but needs heavier hardware. Clear and low-iron are the usual types, with patterned or acid-etched glass for privacy. Shower doors and enclosures are safety glazing (see our <a href="/us/safety-glazing-hazardous-locations/">safety glazing guide</a>), so every lite needs the permanent safety-glazing mark.</p>
+<p>Many customers want a factory-applied protective coating to make cleaning easier; price it per square foot like any other process.</p>'''),
+            ('Measuring', '''<p>Bathrooms are rarely square. At the measure:</p>
+<ol>
+<li>Check each wall for <strong>plumb</strong> with a level, and the curb or floor for <strong>level and slope</strong> — curbs often slope into the shower.</li>
+<li>Measure the opening at the <strong>top, middle and bottom</strong>, and the height at each wall and at the door position.</li>
+<li>Note what is behind the wall where hinges and clamps will go — studs, blocking or tile only.</li>
+<li>Photograph everything, including the tile and the plumbing, so the drawing can be checked back at the shop.</li>
+</ol>
+<p>Out-of-plumb walls usually mean the panel against the wall is cut out of square to follow it. Draw each lite with every dimension and the position of every hinge, clamp, handle hole and notch before ordering.</p>'''),
+            ('Hardware and door weight', '''<p>Hinges, clamps, handles and seals come as sets from the hardware supplier, with limits on <strong>door weight and width</strong>. Work out the weight before choosing hinges: 1/4" glass weighs about 3.25 lb per square foot, so 3/8" is about 4.9 lb and 1/2" about 6.5 lb. A 28" × 76" door is 14.78 sq ft — roughly 72 lb in 3/8" and 96 lb in 1/2". The <a href="/us/glass-weight-calculator/">glass weight calculator</a> does it for you.</p>
+<p>Wall-mount hinges, glass-to-glass hinges, pivot hinges, clamps or U-channel, header or headerless — follow the hardware maker's instructions for hole sizes, positions and the gaps between panels.</p>'''),
+            ('Fabrication happens before tempering', '''<p>Every hole, notch and polished edge must be in the glass <em>before</em> it is tempered. If a hole is in the wrong place, the lite is scrap. That is why the drawing matters more than on almost any other job: check the measurements, the hardware positions and the edge finish before the order goes to the temperer.</p>'''),
+            ('Pricing a shower enclosure', '''<ul>
+<li><strong>Glass</strong> per square foot, by thickness and type, with a minimum per lite.</li>
+<li><strong>Polished edges</strong> per linear foot.</li>
+<li><strong>Holes and notches</strong> per each.</li>
+<li><strong>Coating</strong> per square foot, if chosen.</li>
+<li><strong>Hardware</strong> per set, by finish — brushed nickel, matte black and brass usually cost more than chrome.</li>
+<li><strong>Installation</strong> — by the job or by the hour, with removal of the old enclosure and any travel.</li>
+</ul>
+<p>Show the hardware finish and the glass type on the quote in words the customer recognizes, and get it signed off before you order — changes after the glass is tempered are expensive.</p>'''),
+        ],
+        coglass_note='Coglass keeps the drawing, the price and the order on the same line:',
+        coglass=[FIT_US_MEASURE, FIT_US_INCHES, FIT_US_SPEC, FIT_US_SIGNOFF],
+        sources=[],
+        cta=('Measure it once, make it once', 'Draw the shower on the phone, price it from your catalog and send the order with the drawing.'),
+    ),
+    dict(
+        slug='glass-shop-software-quickbooks-online', nav='Glass shop software and QuickBooks Online',
+        blurb='What belongs in your shop software, what belongs in QuickBooks Online, and how to stop typing invoices twice.',
+        title='Glass Shop Software and QuickBooks Online | Coglass',
+        description='How glass shop software and QuickBooks Online fit together: what to keep where, getting invoices and '
+                    'customers into QuickBooks, sales tax and exempt customers, and what to look for when choosing software.',
+        h1='Glass shop software and QuickBooks Online',
+        lead='QuickBooks Online is where many US glass shops keep their books. Here is how a glass-shop system and QuickBooks '
+             'divide the work — so invoices are typed once and the books still balance.',
+        updated=US_UPDATED, date_modified=US_DATE_MODIFIED,
+        fine='This page is general guidance, not accounting or tax advice. Ask your bookkeeper or accountant how your own books '
+             'should be set up.',
+        sections=[
+            ('Two systems, two jobs', '''<p>QuickBooks Online is built for the books: invoices and payments, bills, bank feeds, sales tax returns and your profit and loss. It isn't built to measure a window, draw a shower door, order glass from a fabricator or plan the installers' week.</p>
+<p>Glass-shop software does the job side — enquiries, measures, quotes with the glass priced properly, purchase orders, the shop floor, scheduling and the installer's sign-off — and hands the finished invoice to QuickBooks. The rule that saves the most time: <strong>each invoice is created once</strong>, in the system where the job lives, and then passed to the books.</p>'''),
+            ('What goes across to QuickBooks', '''<ul>
+<li><strong>Invoices</strong> — the final figures, with sales tax.</li>
+<li><strong>Customers</strong> — so names and addresses match in both places.</li>
+<li><strong>Payments</strong> — so the invoice shows as paid.</li>
+<li><strong>Vendors</strong> (your glass and hardware suppliers) and, if you track them, the bills for what you bought.</li>
+</ul>
+<p>Quotes, measures, drawings and schedules stay in the shop software; QuickBooks doesn't need them.</p>'''),
+            ('Import files or a direct sync', '''<p>There are two ways to get the data across. A <strong>direct sync</strong> connects the two systems and sends each invoice as it's created. An <strong>import file</strong> is a spreadsheet in QuickBooks Online's own layout, which you upload from QuickBooks (in QuickBooks Online, open the settings menu and choose Import data). Import files take a minute a week and need nothing connected; a sync saves that minute.</p>
+<p>Whichever you use, export on a routine — weekly, or before your bookkeeper starts — and don't create the same invoice by hand in QuickBooks as well, or it will be counted twice.</p>'''),
+            ('Sales tax and exempt customers', '''<p>Sales tax on glass work depends on the state, sometimes the county and city, and on the kind of job — repair, new construction, materials only. Many contractor customers buy for resale or hold exemption certificates.</p>
+<ul>
+<li>Set the rate in your shop software for the area the job is in, so the quote the customer accepted already shows the right tax.</li>
+<li>Mark exempt customers once, and keep their certificate on file.</li>
+<li>Make sure the tax on the invoice that reaches QuickBooks is the tax the customer was charged — don't let the books recalculate it differently.</li>
+</ul>
+<p>Your accountant can tell you what is taxable in the states you work in.</p>'''),
+            ('Keep the lists tidy', '''<ul>
+<li>Use the same customer name in both systems — "Smith Construction LLC", not "Smith Const." in one and "John Smith" in the other — or QuickBooks will create duplicates.</li>
+<li>Decide which products and services map to which QuickBooks items and income accounts before the first export.</li>
+<li>Let one system number the invoices, and don't renumber them in the other.</li>
+</ul>'''),
+            ('Choosing shop software: questions to ask', '''<ol>
+<li><strong>Does it do glass maths?</strong> Inches and fractions, square-foot and linear-foot pricing, IGU make-ups, holes, cut-outs and tempering.</li>
+<li><strong>How is it priced?</strong> Per user, or per shop? Per-user pricing grows every time you hire an installer.</li>
+<li><strong>Does the installer app work with no signal?</strong> Basements and new builds often have none.</li>
+<li><strong>How does it get invoices into QuickBooks Online?</strong> And what does that cost?</li>
+<li><strong>Can you try it on your own jobs</strong> before you pay?</li>
+</ol>'''),
+        ],
+        coglass_note='How Coglass fits with your books today:',
+        coglass=[FIT_US_QBO, FIT_US_XERO, FIT_US_TAX, FIT_US_INCHES],
+        sources=[],
+        cta=('Keep the job side in Coglass', 'Quote, order, schedule and invoice in Coglass, and take ready-to-import files to QuickBooks Online.'),
+    ),
+    dict(
+        slug='safety-glazing-hazardous-locations', nav='Safety glazing and hazardous locations',
+        blurb='Doors, glass beside doors, large low windows, tubs and showers, stairs: where safety glazing is usually required.',
+        title='Safety Glazing and Hazardous Locations (IRC R308) — a Guide for Glaziers | Coglass',
+        description='A plain-English guide to safety glazing in hazardous locations for US glaziers: IRC R308, CPSC 16 CFR 1201 '
+                    'categories, ANSI Z97.1, the permanent mark, and a routine that keeps the right glass on the job.',
+        h1='Safety glazing and hazardous locations',
+        lead='Which openings usually need tempered or laminated safety glass in a home, how safety glass is tested and marked, '
+             'and a simple routine that makes sure the glass you specified is the glass that gets installed.',
+        updated=US_UPDATED, date_modified=US_DATE_MODIFIED, fine=US_FINE,
+        sections=[
+            ('Where the rules come from', '''<p>For one- and two-family homes, most US jurisdictions adopt the <strong>International Residential Code (IRC)</strong>, with or without local amendments. Section <strong>R308</strong> covers glazing, and R308.4 lists the <em>hazardous locations</em> — places where people are likely to walk or fall into glass — that need safety glazing. Commercial buildings follow the International Building Code (IBC) instead, in Section 2406.</p>
+<p>Which edition is enforced, and what has been amended, varies by state and city. <strong>Always check IRC R308 as adopted by your local code, and ask your building department when in doubt.</strong> The summary below is general guidance, not legal advice.</p>'''),
+            ('Hazardous locations in a home, in plain terms', '''<p>In recent editions of the IRC, safety glazing is generally required for:</p>
+<ul>
+<li><strong>Glass in doors</strong> — swinging, sliding and bifold doors, with limited exceptions such as small openings and decorative glass.</li>
+<li><strong>Glass next to doors</strong> — within a 24-inch arc of either vertical edge of a door in its closed position, where the bottom edge of the glass is less than 60 inches above the floor.</li>
+<li><strong>Large, low windows</strong> — a single pane where all of these apply: more than 9 square feet, bottom edge less than 18 inches above the floor, top edge more than 36 inches above the floor, and a walking surface within 36 inches horizontally.</li>
+<li><strong>Guards and railings</strong> — glass in railings, regardless of size or height.</li>
+<li><strong>Wet surfaces</strong> — glass in walls and enclosures facing tubs, showers, hot tubs, whirlpools, saunas, steam rooms and indoor or outdoor pools, where the bottom edge is less than 60 inches above a standing or walking surface.</li>
+<li><strong>Stairs and ramps</strong> — glass near stairways, landings and ramps, and near the bottom of a stairway, at the heights and distances the code sets out.</li>
+</ul>
+<p>Each of these has exceptions and measurement details. Read the section itself before deciding an opening doesn't need safety glass — and when unsure, use safety glass.</p>'''),
+            ('How safety glass is tested', '''<p>Safety glazing must pass an impact test. Two standards are used:</p>
+<ul>
+<li><strong>CPSC 16 CFR 1201</strong> — the federal safety standard for architectural glazing. It has two categories: <strong>Category II</strong> covers shower and bathtub doors and enclosures, patio-type sliding doors, and doors and storm doors with any piece of glass over 9 square feet; <strong>Category I</strong> covers doors and storm doors where no single piece is over 9 square feet.</li>
+<li><strong>ANSI Z97.1</strong> — the American National Standard for safety glazing materials.</li>
+</ul>
+<p>The IRC generally requires glazing in hazardous locations to pass <strong>CPSC 16 CFR 1201</strong> — and doors and enclosures, such as shower and tub enclosures, always fall under the federal standard. In the other hazardous locations the federal standard doesn't cover, such as glass beside a door or a large low window, the code generally allows glazing tested to <strong>ANSI Z97.1</strong> instead. The details are in R308.3 — check them in the edition your jurisdiction enforces.</p>
+<p>Tempered and laminated glass are the usual ways to meet them. Your glass supplier or fabricator can tell you which standard and category their product is tested to.</p>'''),
+            ('The permanent mark', '''<p>Each pane of safety glass in a hazardous location must carry a mark — often called the "bug" — that identifies who applied it, the type of glass and the safety-glazing standard it meets, and that can still be seen once the glass is installed. On tempered glass it must be permanent: etched, sandblasted, ceramic-fired, laser-etched, embossed, or a label that is destroyed if removed. The code has limited exceptions for other glazing, so check R308.1.</p>
+<p>The inspector will look for it, and so should you: on a replacement job, the mark on the glass coming out tells you what was there before.</p>'''),
+            ('A routine that avoids the expensive mistake', '''<ol>
+<li><strong>At the measure</strong>, note where each opening is — in a door, beside a door, low and large, by a tub or shower, by stairs — and photograph it.</li>
+<li><strong>On the quote</strong>, write the glass as safety glass: "1/4" clear tempered", not just "1/4" clear".</li>
+<li><strong>On the purchase order</strong>, use the same description, so the fabricator makes what you quoted.</li>
+<li><strong>Before it goes in</strong>, check the mark on every lite.</li>
+</ol>'''),
+        ],
+        coglass_note='Coglass does not decide whether an opening is a hazardous location — that stays with you and your local code. What it does is keep the specification the same from the measure to the install:',
+        coglass=[FIT_US_MEASURE, FIT_US_SPEC, FIT_US_ANSI, FIT_US_DOCS],
+        sources=[
+            ('ICC — 2021 International Residential Code, Chapter 3 (Section R308 Glazing)', 'https://codes.iccsafe.org/content/IRC2021P2/chapter-3-building-planning'),
+            ('16 CFR 1201 — Safety standard for architectural glazing materials (Cornell LII)', 'https://www.law.cornell.edu/cfr/text/16/part-1201'),
+        ],
+        cta=('Keep the glass you quoted the glass you install', 'Measure on the phone, specify safety glass on the line and order exactly that.'),
     ),
 ]
