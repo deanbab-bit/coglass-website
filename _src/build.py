@@ -32,7 +32,7 @@ PHONE = '0121 517 0383'
 TRIAL = 'https://accounts.coglass.co.uk/subscribe'
 TRIAL_TEXT = 'Start your free trial'
 SIGN_IN = 'https://accounts.coglass.co.uk'
-ASSET_V = '11'
+ASSET_V = '12'
 # App Store links must carry a storefront code: without one Apple sends visitors to the US store, where
 # the app isn't listed (404). Live in these storefronts; the Isle of Man, Jersey, Guernsey and Gibraltar
 # have no store of their own and use gb, as do the global pages.
@@ -46,12 +46,13 @@ def app_store(cc='gb'):
 PHONE_INTL = '+44 121 517 0383'
 e = html.escape
 
-# The window-frame mark, geometry = the Facebook profile picture (brand/coglass-mark.svg
-# in the app repo: 100-unit box, frame + cross stroke 9, outer corner radius 22),
-# here 45.5 wide on a 64 navy tile. favicon.svg is the same drawing.
-LOGO_SVG = ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#123447"/>'
-            '<rect x="9.25" y="9.25" width="45.5" height="45.5" rx="8.75" fill="none" stroke="#3fa9d6" stroke-width="4.5"/>'
-            '<path d="M32 9.25V54.75M9.25 32H54.75" stroke="#3fa9d6" stroke-width="4.5"/></svg>')
+# The official window-frame mark, exactly brand/coglass-mark.svg in the app repo (rounded square outline split by a
+# cross, #3fa9d6, 100-unit box, stroke 9, outer corner radius 22) — drawn straight onto the navy top bar and footer, as
+# the app's login page draws it (CoglassMark). Never the four-separate-squares mark. favicon.svg is the same drawing
+# on a navy tile.
+LOGO_SVG = ('<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
+            '<rect x="4.5" y="4.5" width="91" height="91" rx="17.5" fill="none" stroke="#3fa9d6" stroke-width="9"/>'
+            '<path d="M50 4.5V95.5M4.5 50H95.5" stroke="#3fa9d6" stroke-width="9"/></svg>')
 
 NAV = [('Features', '/features/'), ('Who it\'s for', '/#who'), ('Pricing', '/pricing/'),
        ('Getting started', '/#start'), ('FAQ', '/faq/'), ('About', '/about/')]
@@ -203,7 +204,7 @@ def layout(*, path, title, description, body, current=None, og_title=None, jsonl
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Raleway:wght@700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 {ld}{head}</head>
 <body>
