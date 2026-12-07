@@ -9,7 +9,8 @@ Copy rules (website-us-section brief, Dec 2026): only what a US company gets tod
 and linear-foot pricing, sales tax by state/area + exempt customers, US dates and words, US federal holidays and PTO,
 JHA safety sheets, ANSI Z97.1 safety-glass marks, the installer phone app, $65 / $189 / $379 a month for the whole
 shop, 14-day trial with no card, free data load, QuickBooks Online export files (one-click sync coming soon), Xero sync,
-two-way texting add-on. No reviews, customer counts, awards or "trusted by"; no competitor names; no WhatsApp
+two-way texting included (50 / 300 / 750 texts a month) once the shop's US texting number is registered ($39 one-off
++ $10/month for the number). No reviews, customer counts, awards or "trusted by"; no competitor names; no WhatsApp
 allowances; never name a customer. No App Store button: the iPhone app isn't listed in the US App Store yet.
 Pictures are drawn panels in US words — the real screenshots show pounds, VAT and millimetres.
 """
@@ -23,11 +24,11 @@ HOME = '/us/'
 PRICING = '/us/pricing/'
 CALC = '/us/glass-weight-calculator/'
 
-# Plan allowances are the same as everywhere; US words, and no SMS allowance (US texting is the add-on below).
+# Plan allowances are the same as everywhere (texts included, Dean 7 Dec 2026), in US words.
 PLAN_LINES = {
-    'starter': ['1 office login', '2 installers on the phone app', '150 orders a month', '1 email inbox', '1 shop-floor device'],
-    'professional': ['3 office logins', '8 installers on the phone app', '500 orders a month', '3 email inboxes', '2 shop-floor devices'],
-    'business': ['7 office logins', '12 installers on the phone app', '1,500 orders a month', '7 email inboxes', '4 shop-floor devices'],
+    'starter': ['1 office login', '2 installers on the phone app', '150 orders a month', '1 email inbox', '1 shop-floor device', '50 texts a month*'],
+    'professional': ['3 office logins', '8 installers on the phone app', '500 orders a month', '3 email inboxes', '2 shop-floor devices', '300 texts a month*'],
+    'business': ['7 office logins', '12 installers on the phone app', '1,500 orders a month', '7 email inboxes', '4 shop-floor devices', '750 texts a month*'],
 }
 PLAN_FOR = {
     'starter': 'For a one-truck glazier or a small shop.',
@@ -38,6 +39,8 @@ LOGINS = {'starter': (1, 2), 'professional': (3, 8), 'business': (7, 12)}
 
 TRIAL_LINE = ('Free for 14 days, no card needed. Every feature is switched on during the trial. Pick a plan when you sign up '
               '— you can change plan any time. If you don\'t add a card by day 14, the trial simply ends.')
+TEXTS_NOTE = ('*Two-way texting from your own US business number. Texting starts once your US texting number is registered '
+              'with the carriers — usually a few days. Until then, quotes and updates go by email.')
 SETUP_LINE = ('We\'ll load your price list and customers for you, free: send one price list (a spreadsheet or a supplier PDF) '
               'and one customer list.')
 
@@ -54,8 +57,11 @@ FAQ = [
      'tax rates you choose from your own Xero organization.'),
     ('How does the trial work?', 'Sign up with your work email and confirm it — no card needed. You get 14 days with every '
      'feature switched on. Add a card before day 14 to keep going; if you don\'t, the trial just stops and nothing is charged.'),
-    ('Can I text my customers?', 'Yes, with two-way texting from your own US number: setup is $39 one-off, then $10 a month. '
-     'Quotes, invoices and updates also go by email from day one.'),
+    ('Can I text my customers?', 'Yes. Every plan includes two-way texting from your own US business number — 50 texts a '
+     'month on Starter, 300 on Professional and 750 on Business — and customers can text back. US carriers require each '
+     'business texting number to be registered: your US texting number is $39 one-off + $10/month (carrier registration), '
+     'and texting starts once it is registered, usually within a few days. Quotes, invoices and updates go by email from '
+     'day one.'),
     ('Does the installer app work without signal?', 'Yes. Site measures — sizes, drawings, photos, access notes and GPS — and '
      'installation sign-offs are saved on the phone and sync when you are back in coverage. The shop-floor iPad keeps working '
      'if the shop Wi-Fi drops. The office web app needs an internet connection.'),
@@ -79,8 +85,8 @@ WHY = [
     ('Safety glass and JHA', 'ANSI Z97.1 safety-glass marks on your labels and paperwork, and a Job Hazard Analysis (JHA) on '
      'every job, filled in on the phone and exported as a PDF.'),
     ('QuickBooks Online and Xero', CS.US_QBO + ' Xero direct sync is live.'),
-    ('Two-way texting', 'Text customers from your own US number, and they can text back (US number setup: $39 one-off + '
-     '$10/month). Email works from day one.'),
+    ('Two-way texting included', 'Text customers from your own US business number, and they can text back — 50, 300 or 750 '
+     'texts a month by plan. Your US texting number (carrier registration) is $39 one-off + $10/month.'),
 ]
 
 
@@ -88,7 +94,7 @@ def _plan_cards(ctx, full=True):
     e = ctx['e']
     out = ''
     for n, k, pop in PLAN_NAMES:
-        lines = PLAN_LINES[k] if full else PLAN_LINES[k][:3]
+        lines = PLAN_LINES[k] if full else PLAN_LINES[k][:3] + [PLAN_LINES[k][-1].rstrip('*')]
         href, label = ((ctx['trial_href'](US, k), f'Start free trial<span class="sr-only"> on {n}</span>') if full
                        else (PRICING + '#plans', f'See the {n} plan'))
         for_line = f'<p class="for">{e(PLAN_FOR[k])}</p>' if full else ''
@@ -232,6 +238,7 @@ def home(ctx):
   <div class="wrap">
     <div class="sect-head"><span class="kicker">Pricing</span><h2>Simple monthly plans, priced per shop</h2><p>Every feature on every plan, in US dollars. No setup fee, no contract. {CS.US_QBO}</p></div>
     <div class="plans">{_plan_cards(ctx, full=False)}</div>
+    <p class="fine" style="margin:14px 0 0">{e(CS.US_TEXTING)}</p>
   </div>
 </section>
 {LG.guides_section(ctx, US)}<section class="sect alt" id="faq">
@@ -261,7 +268,8 @@ def pricing(ctx):
             'Site measures on the phone, even with no signal', 'IGU make-ups — lites, airspace, gas and spacer',
             'Production board and shop-floor iPad app', 'Supplier purchase orders and reminders when glass is late',
             'Scheduling with suggested runs', 'Installer sign-off with photos and signature',
-            'Sales tax by state or local area, and tax-exempt customers', 'Invoices, and card payments online once you connect Stripe',
+            'Sales tax by state or local area, and tax-exempt customers',
+            'Two-way texting: 50, 300 or 750 texts a month by plan*', 'Invoices, and card payments online once you connect Stripe',
             'QuickBooks Online export files and Xero sync', 'Job Hazard Analysis (JHA) on every job',
             'Barcode glass labels', 'Quotes, invoices and updates by email in your company name',
             'Support by email and chat']
@@ -278,7 +286,8 @@ def pricing(ctx):
     <div class="plan-notes">
       <p><strong>{e(TRIAL_LINE.split('. ')[0])}.</strong> {e('. '.join(TRIAL_LINE.split('. ')[1:]))}</p>
       <p><strong>QuickBooks Online export on every plan.</strong> {e(CS.US_QBO)} Xero direct sync is live.</p>
-      <p>{e(CS.EMAIL_LINE)} {e(CS.US_TEXTING)}</p>
+      <p>{e(TEXTS_NOTE)}</p>
+      <p>{e(CS.EMAIL_LINE)}</p>
       <p>{e(SETUP_LINE)} No setup fee.</p>
     </div>
     <div class="allplans"><h3>Every plan includes</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in incl)}</ul></div>
@@ -288,7 +297,7 @@ def pricing(ctx):
       <tr><td>Extra office login (comes with its own email inbox)</td><td>{office} a month</td></tr>
       <tr><td>Extra installer login on the phone app</td><td>{installer} a month</td></tr>
       <tr><td>Additional shared email inbox</td><td>{US['inbox']} a month</td></tr>
-      <tr><td>Two-way texting from your own US number</td><td>{US['texting']['setup']} one-off setup + {US['texting']['monthly']} a month</td></tr>
+      <tr><td>Your US texting number (carrier registration) — needed before your plan's texts can be sent</td><td>{US['texting']['setup']} one-off + {US['texting']['monthly']} a month</td></tr>
       <tr><td>The app in your own branding (iPhone/Android)</td><td>Ask us</td></tr>
     </table></div>
     <p class="fine">Email <a href="mailto:{CONTACT}">{CONTACT}</a> and we'll add any of them. Over 7 office logins or several locations? <a href="mailto:{CONTACT}">Talk to us</a>.{(' ' + e(soon)) if soon else ''}</p>

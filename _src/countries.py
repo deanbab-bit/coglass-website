@@ -500,13 +500,18 @@ C['za'] = dict(
 
 # ----------------------------------------------------------------------------- United States (hidden until US_LIVE)
 # Fixed US dollar prices (Dean, 3 Dec 2026: $65 / $189 / $379). Add-ons mirror the UK ones: extra office login
-# £29 → $39, extra fitter (installer) login £6 → $8, extra shared email inbox £7.50 → $10. US texting is an add-on
-# (Dean, 6 Dec 2026): $39 one-off number setup + $10 a month. QuickBooks Online direct sync waits on Intuit
+# £29 → $39, extra fitter (installer) login £6 → $8, extra shared email inbox £7.50 → $10. US plans include texts like the UK
+# plans — 50 / 300 / 750 a month (Dean, 7 Dec 2026), two-way, from the shop's own US business number. The number's
+# carrier registration is the one paid extra (Dean, 6 Dec 2026): $39 one-off + $10 a month — word it as the number
+# setup, never as the price of the texts. Texting starts once the number is registered (usually a few days), so the
+# trial can't text before then — never promise "texts to try" on the US pages. QuickBooks Online direct sync waits on Intuit
 # approval — say "export ready-to-import files on every plan; one-click sync coming soon" (Dec 2026).
 # Copy: US spelling and trade words (installer, tempered, grilles, ZIP). Never name competitors or customers,
 # no reviews / customer counts / "trusted by", no WhatsApp allowances. Built by us_pages.py; guides in local_guides.py.
 US_QBO = 'Works with QuickBooks Online — export ready-to-import files on every plan; one-click sync coming soon.'
-US_TEXTING = 'Two-way texting (US number setup: $39 one-off + $10/month).'
+US_TEXTING = ('Two-way texting from your own US business number is included: 50, 300 or 750 texts a month by plan. '
+              'Your US texting number (carrier registration) is $39 one-off + $10/month, and texting starts once it is '
+              'registered — usually a few days.')
 C['us'] = dict(
     code='US', slug='us', name='United States', short='US', in_name='the United States', lang='en-US', og_locale='en_US',
     hreflang=['en-US'],
