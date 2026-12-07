@@ -1,0 +1,65 @@
+<!-- h1: Payments Compliance Process -->
+<!-- intro: How Coglass handles payments, fraud reports and security incidents. Version 1.0. Last updated: December 2026. Next review: December 2027. -->
+<h2>What Coglass is</h2>
+<p>Coglass is business software (a CRM) for glazing companies, made by Halliday Morrow Ltd. Each glazing company that uses Coglass (“our customer”) gets its own separate instance of the software and its own database.</p>
+
+<h2>Which payments Coglass enables</h2>
+<p>Coglass lets our customer get paid by <strong>their own customers</strong> for:</p>
+<ul>
+  <li>quotes, deposits and invoices, through a “Pay now” link on the document;</li>
+  <li>orders placed in our customer’s online shop.</li>
+</ul>
+<p>That is the only kind of money movement involved: an end-customer paying a glazing company for glass and glazing work. Coglass does not offer lending, payroll, bill payment, tax payments, money transfer between individuals, or stored balances.</p>
+
+<h2>Who processes the payment</h2>
+<p>Payments are processed <strong>only</strong> by these regulated payment providers, using <strong>our customer’s own account</strong> with them:</p>
+<ul>
+  <li><strong>Stripe</strong> — our customer’s own Stripe account, connected through Stripe Connect (Standard), or their own Stripe keys.</li>
+  <li><strong>PayPal</strong> — our customer’s own PayPal business account.</li>
+</ul>
+<ul>
+  <li>Coglass <strong>does not process payments itself</strong>, and does not hold, receive or move funds. There is no Coglass balance or wallet. Money goes straight from the end-customer to our customer’s Stripe or PayPal account.</li>
+  <li>Coglass takes <strong>no fee or commission</strong> on these payments.</li>
+  <li>Card details are entered <strong>only on Stripe’s or PayPal’s own hosted payment pages</strong>. Coglass never sees, sends or stores card numbers, security codes or bank details.</li>
+  <li>Coglass does <strong>not</strong> use the QuickBooks Payments API or Intuit Payments. Our QuickBooks Online integration uses the Accounting API only (invoices, payments, customers, suppliers and purchase orders).</li>
+</ul>
+<p>Because Stripe and PayPal are the licensed payment providers, they carry out identity checks, anti-money-laundering checks, sanctions screening, fraud screening and chargeback handling on every account and payment, and handle any reporting to regulators that those checks require.</p>
+
+<h2>Our part in keeping payments safe</h2>
+<h3>Before a customer can take payments</h3>
+<ul>
+  <li>Online payments are a plan add-on that Coglass controls for each customer, and we can switch it off at any time.</li>
+  <li>Our customer must connect their own Stripe or PayPal account, which means passing that provider’s own onboarding and checks.</li>
+  <li>Coglass is sold to businesses only.</li>
+</ul>
+
+<h3>If fraud or misuse is reported or suspected</h3>
+<p>For example: an end-customer reports a payment they did not make or a fake invoice; Stripe or PayPal tells us about suspicious activity on a connected account; or we see unusual payment activity.</p>
+<ol>
+  <li><strong>Within 1 working day</strong> we look at the report and record it (date, who reported it, what happened).</li>
+  <li>If there is a real risk, we <strong>switch off online payments</strong> for that customer’s Coglass instance straight away and, for Stripe Connect, can disconnect their account from our platform.</li>
+  <li>We <strong>tell the payment provider</strong> (Stripe or PayPal) and follow their instructions. The provider decides on refunds, holds and any reports to authorities.</li>
+  <li>We help the end-customer reach the right party (the glazing company and/or the payment provider).</li>
+  <li>If Intuit customer data or a QuickBooks connection could be affected, we <strong>report it to Intuit straight away</strong> through the Intuit developer support page.</li>
+  <li>We co-operate with any lawful request from the police, a regulator or another authority.</li>
+</ol>
+
+<h3>Security incidents</h3>
+<ul>
+  <li>Any security incident that could affect payments or customer data is handled by the Director <strong>the same day</strong>: contain it, reset affected credentials or keys, and record it.</li>
+  <li>Where the law requires it, we notify the UK Information Commissioner’s Office (registration ZC294299) within 72 hours, and the affected customers.</li>
+  <li>Any breach involving Intuit customer data is reported to Intuit immediately.</li>
+  <li>Accounting connection tokens (QuickBooks, Xero) are encrypted at rest, and the platform’s own Stripe secret key is never stored on customer instances.</li>
+</ul>
+
+<h3>Keeping this up to date</h3>
+<ul>
+  <li>This process is <strong>reviewed every year</strong>, and whenever we add a payment provider or a new kind of payment.</li>
+  <li>If we ever plan to hold or move funds ourselves, take a fee, or offer a new payment product, we will get regulatory advice <strong>before</strong> building it and update this page.</li>
+</ul>
+
+<h2>Who is responsible</h2>
+<p>Dean Rogers, Director, Halliday Morrow Ltd (company no. 17358542).</p>
+
+<h2>Contact</h2>
+<p>Payment or fraud concerns about Coglass: <a href="mailto:contact@coglass.co.uk">contact@coglass.co.uk</a> (please put “Payments” in the subject).</p>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="content-language" content="en">
+<title>Payments Compliance Process | Coglass</title>
+<meta name="description" content="How Coglass handles payments, fraud reports and security incidents.">
+<link rel="canonical" href="https://coglass.net/payments-compliance/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coglass">
+<meta property="og:title" content="Payments Compliance Process | Coglass">
+<meta property="og:description" content="How Coglass handles payments, fraud reports and security incidents.">
+<meta property="og:url" content="https://coglass.net/payments-compliance/">
+<meta property="og:image" content="https://coglass.net/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Payments Compliance Process | Coglass">
+<meta name="twitter:description" content="How Coglass handles payments, fraud reports and security incidents.">
+<meta name="twitter:image" content="https://coglass.net/og-image.png">
+<meta name="theme-color" content="#123447">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Raleway:wght@700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=11">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Coglass home"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#123447"/><rect x="9.25" y="9.25" width="45.5" height="45.5" rx="8.75" fill="none" stroke="#3fa9d6" stroke-width="4.5"/><path d="M32 9.25V54.75M9.25 32H54.75" stroke="#3fa9d6" stroke-width="4.5"/></svg><span>COGLASS</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main"><a href="/features/">Features</a><a href="/#who">Who it&#x27;s for</a><a href="/pricing/">Pricing</a><a href="/#start">Getting started</a><a href="/faq/">FAQ</a><a href="/about/">About</a></nav>
+    <div class="head-ctas">
+      <a class="btn" href="https://accounts.coglass.co.uk">Sign in</a>
+      <a class="btn pri" href="https://accounts.coglass.co.uk/subscribe">Start free trial</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap"><h1>Payments Compliance Process</h1><p>How Coglass handles payments, fraud reports and security incidents. Version 1.0. Last updated: December 2026. Next review: December 2027.</p></div></section>
+<article class="prose">
+<h2>What Coglass is</h2>
+<p>Coglass is business software (a CRM) for glazing companies, made by Halliday Morrow Ltd. Each glazing company that uses Coglass (“our customer”) gets its own separate instance of the software and its own database.</p>
+
+<h2>Which payments Coglass enables</h2>
+<p>Coglass lets our customer get paid by <strong>their own customers</strong> for:</p>
+<ul>
+  <li>quotes, deposits and invoices, through a “Pay now” link on the document;</li>
+  <li>orders placed in our customer’s online shop.</li>
+</ul>
+<p>That is the only kind of money movement involved: an end-customer paying a glazing company for glass and glazing work. Coglass does not offer lending, payroll, bill payment, tax payments, money transfer between individuals, or stored balances.</p>
+
+<h2>Who processes the payment</h2>
+<p>Payments are processed <strong>only</strong> by these regulated payment providers, using <strong>our customer’s own account</strong> with them:</p>
+<ul>
+  <li><strong>Stripe</strong> — our customer’s own Stripe account, connected through Stripe Connect (Standard), or their own Stripe keys.</li>
+  <li><strong>PayPal</strong> — our customer’s own PayPal business account.</li>
+</ul>
+<ul>
+  <li>Coglass <strong>does not process payments itself</strong>, and does not hold, receive or move funds. There is no Coglass balance or wallet. Money goes straight from the end-customer to our customer’s Stripe or PayPal account.</li>
+  <li>Coglass takes <strong>no fee or commission</strong> on these payments.</li>
+  <li>Card details are entered <strong>only on Stripe’s or PayPal’s own hosted payment pages</strong>. Coglass never sees, sends or stores card numbers, security codes or bank details.</li>
+  <li>Coglass does <strong>not</strong> use the QuickBooks Payments API or Intuit Payments. Our QuickBooks Online integration uses the Accounting API only (invoices, payments, customers, suppliers and purchase orders).</li>
+</ul>
+<p>Because Stripe and PayPal are the licensed payment providers, they carry out identity checks, anti-money-laundering checks, sanctions screening, fraud screening and chargeback handling on every account and payment, and handle any reporting to regulators that those checks require.</p>
+
+<h2>Our part in keeping payments safe</h2>
+<h3>Before a customer can take payments</h3>
+<ul>
+  <li>Online payments are a plan add-on that Coglass controls for each customer, and we can switch it off at any time.</li>
+  <li>Our customer must connect their own Stripe or PayPal account, which means passing that provider’s own onboarding and checks.</li>
+  <li>Coglass is sold to businesses only.</li>
+</ul>
+
+<h3>If fraud or misuse is reported or suspected</h3>
+<p>For example: an end-customer reports a payment they did not make or a fake invoice; Stripe or PayPal tells us about suspicious activity on a connected account; or we see unusual payment activity.</p>
+<ol>
+  <li><strong>Within 1 working day</strong> we look at the report and record it (date, who reported it, what happened).</li>
+  <li>If there is a real risk, we <strong>switch off online payments</strong> for that customer’s Coglass instance straight away and, for Stripe Connect, can disconnect their account from our platform.</li>
+  <li>We <strong>tell the payment provider</strong> (Stripe or PayPal) and follow their instructions. The provider decides on refunds, holds and any reports to authorities.</li>
+  <li>We help the end-customer reach the right party (the glazing company and/or the payment provider).</li>
+  <li>If Intuit customer data or a QuickBooks connection could be affected, we <strong>report it to Intuit straight away</strong> through the Intuit developer support page.</li>
+  <li>We co-operate with any lawful request from the police, a regulator or another authority.</li>
+</ol>
+
+<h3>Security incidents</h3>
+<ul>
+  <li>Any security incident that could affect payments or customer data is handled by the Director <strong>the same day</strong>: contain it, reset affected credentials or keys, and record it.</li>
+  <li>Where the law requires it, we notify the UK Information Commissioner’s Office (registration ZC294299) within 72 hours, and the affected customers.</li>
+  <li>Any breach involving Intuit customer data is reported to Intuit immediately.</li>
+  <li>Accounting connection tokens (QuickBooks, Xero) are encrypted at rest, and the platform’s own Stripe secret key is never stored on customer instances.</li>
+</ul>
+
+<h3>Keeping this up to date</h3>
+<ul>
+  <li>This process is <strong>reviewed every year</strong>, and whenever we add a payment provider or a new kind of payment.</li>
+  <li>If we ever plan to hold or move funds ourselves, take a fee, or offer a new payment product, we will get regulatory advice <strong>before</strong> building it and update this page.</li>
+</ul>
+
+<h2>Who is responsible</h2>
+<p>Dean Rogers, Director, Halliday Morrow Ltd (company no. 17358542).</p>
+
+<h2>Contact</h2>
+<p>Payment or fraud concerns about Coglass: <a href="mailto:contact@coglass.co.uk">contact@coglass.co.uk</a> (please put “Payments” in the subject).</p>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/" aria-label="Coglass home"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#123447"/><rect x="9.25" y="9.25" width="45.5" height="45.5" rx="8.75" fill="none" stroke="#3fa9d6" stroke-width="4.5"/><path d="M32 9.25V54.75M9.25 32H54.75" stroke="#3fa9d6" stroke-width="4.5"/></svg><span>COGLASS</span></a>
+        <p style="margin:12px 0 0;max-width:340px">Software for glass and glazing companies — quotes, surveys, production, fitting and invoicing in one system. Built in the UK, available worldwide.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/features/">All features</a></li>
+          <li><a href="/glass-software/">What glass software does</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/faq/">Questions &amp; answers</a></li>
+          <li><a href="/coglass-ipad.html">Coglass on the iPad</a></li>
+          <li><a href="/coglass-feature-mobile.html">Mobile app</a></li>
+          <li><a href="/coglass-feature-customer-portal.html">Customer portal</a></li>
+          <li><a href="/coglass-feature-xero.html">Xero</a></li>
+          <li><a href="/coglass-feature-webshop.html">Webshop</a></li>
+          <li><a href="/coglass-for-merchants.html">For glass merchants</a></li>
+          <li><a href="/coglass-for-sealed-units.html">For sealed unit makers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="mailto:contact@coglass.co.uk">contact@coglass.co.uk</a></li>
+          <li><a href="tel:01215170383">0121 517 0383</a></li>
+          <li><a href="/support/">Help &amp; support</a></li>
+          <li><a href="https://accounts.coglass.co.uk">Sign in to your account</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/terms/">Terms of Service</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/refunds/">Cancellation &amp; refunds</a></li>
+          <li><a href="/dpa/">Data Processing Agreement</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="countries"><span>Local pages:</span> <a href="/uk/">United Kingdom</a> · <a href="/ie/">Ireland</a> · <a href="/au/">Australia</a> · <a href="/nz/">New Zealand</a> · <a href="/za/">South Africa</a>.</p>
+    <div class="legal">Coglass is a product of Halliday Morrow Ltd, registered in England &amp; Wales, company no. 17358542 · VAT no. 526 4805 84 · Registered office: 39a The Riddings, Sutton Coldfield, England, B76 1RW · ICO registration ZC294299. © 2026 Halliday Morrow Ltd.</div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=11" defer></script>
+</body>
+</html>
