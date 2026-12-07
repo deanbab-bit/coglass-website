@@ -17,7 +17,9 @@ def cpath(c, kind='home'):
 
 
 def pricing_href(c=None):
-    """/pricing/, opened in euro for an EU local page (Ireland)."""
+    """/pricing/, opened in euro for an EU local page (Ireland); the US section has its own (/us/pricing/)."""
+    if c and c.get('pricing_path'):
+        return c['pricing_path']
     return '/pricing/?cur=eur' if c and c.get('currency') == 'EUR' else '/pricing/'
 
 
@@ -28,6 +30,8 @@ def alternates(kind='home'):
     for k in ORDER:
         for h in C[k]['hreflang']:
             out.append((h, cpath(C[k])))
+    if CS.US_LIVE:
+        out.append(('en-US', '/us/'))
     out.append(('x-default', '/'))
     return out
 
@@ -362,6 +366,8 @@ def build(ctx):
         out[f'{c["slug"]}/index.html'] = country_home(ctx, c)
         for g in LG.guides_for(c):
             out[f'{c["slug"]}/{g["slug"]}/index.html'] = LG.guide_page(ctx, c, g, org, cta_band)
+    import us_pages
+    out.update(us_pages.build(ctx))  # always built; hidden (noindex, unlinked) while US_LIVE is off
     return out
 
 
@@ -375,4 +381,7 @@ def sitemap_entries():
         out.append((cpath(c), '0.8', 'weekly', alternates()))
         # Local guides have no equivalent in other countries: no hreflang alternates.
         out += [(LG.gpath(c, g), '0.7', 'monthly', None) for g in LG.guides_for(c)]
+    if CS.US_LIVE:
+        import us_pages
+        out += us_pages.sitemap_entries(alternates())
     return out

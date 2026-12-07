@@ -91,7 +91,14 @@ PORTAL_SHOP_SOON = 'The customer portal and the online shop are coming soon, and
 # The local pages we keep for Google (Dean, 3 Dec 2026). Namibia, Botswana and Malta were removed (301 → /,
 # nginx.conf); they are sold to like everywhere else (Malta: the EU euro price).
 ORDER = ['uk', 'ie', 'au', 'nz', 'za']
-LOCAL_PAGES = ORDER
+# A copy, not the same list: set_us_live() adds 'us' here (footer + /faq/ country links) but not to ORDER, because
+# the US section is built by us_pages.py, not country_pages.country_home.
+LOCAL_PAGES = list(ORDER)
+
+# The US section (/us/) is built hidden until the US launch. The switch is US_LIVE in build.py, which calls
+# set_us_live() before anything is written. Hidden = built, but noindex, not linked from the nav, footer or
+# country links, not in sitemap.xml and not in the hreflang cluster.
+US_LIVE = False
 
 # Plan allowances are the same in every country; only the price changes.
 PLAN_LINES = {
@@ -491,6 +498,32 @@ C['za'] = dict(
     ],
 )
 
+# ----------------------------------------------------------------------------- United States (hidden until US_LIVE)
+# Fixed US dollar prices (Dean, 3 Dec 2026: $65 / $189 / $379). Add-ons mirror the UK ones: extra office login
+# £29 → $39, extra fitter (installer) login £6 → $8, extra shared email inbox £7.50 → $10. US texting is an add-on
+# (Dean, 6 Dec 2026): $39 one-off number setup + $10 a month. QuickBooks Online direct sync waits on Intuit
+# approval — say "export ready-to-import files on every plan; one-click sync coming soon" (Dec 2026).
+# Copy: US spelling and trade words (installer, tempered, grilles, ZIP). Never name competitors or customers,
+# no reviews / customer counts / "trusted by", no WhatsApp allowances. Built by us_pages.py; guides in local_guides.py.
+US_QBO = 'Works with QuickBooks Online — export ready-to-import files on every plan; one-click sync coming soon.'
+US_TEXTING = 'Two-way texting (US number setup: $39 one-off + $10/month).'
+C['us'] = dict(
+    code='US', slug='us', name='United States', short='US', in_name='the United States', lang='en-US', og_locale='en_US',
+    hreflang=['en-US'],
+    currency='USD', sym='$', prices={'starter': '$65', 'professional': '$189', 'business': '$379'},
+    num={'starter': 65, 'professional': 189, 'business': 379}, inbox='$10', seats={'office': '$39', 'fitter': '$8'},
+    texting={'setup': '$39', 'monthly': '$10'},
+    per='per month for the whole shop',
+    pricing_path='/us/pricing/',
+    nav=[('Features', '/us/#features'), ('Pricing', '/us/pricing/'), ('Glass calculator', '/us/glass-weight-calculator/'),
+         ('Guides', '/us/#guides'), ('FAQ', '/us/#faq'), ('Help', '/support/')],
+    guides_h2='Guides for US glass shops',
+    guides_sub='Practical guides to pricing, quoting and safety glazing for glass shops and glaziers in the United States '
+               '— and where Coglass helps.',
+    noindex=True,
+    faq=[],  # us_pages.FAQ
+)
+
 for _k, _c in C.items():
     _c['key'] = _k
     _c['subscribe'] = SELLING
@@ -498,3 +531,14 @@ for _k, _c in C.items():
     for _q in (SETUP_FAQ, EMAIL_FAQ):
         if _q not in _c['faq']:
             _c['faq'].append(_q)
+
+
+def set_us_live(live):
+    """US_LIVE (build.py): hidden → noindex and unlinked; live → linked from the footer and /faq/ country links."""
+    global US_LIVE
+    US_LIVE = bool(live)
+    C['us']['noindex'] = not US_LIVE
+    if US_LIVE and 'us' not in LOCAL_PAGES:
+        LOCAL_PAGES.append('us')
+    if not US_LIVE and 'us' in LOCAL_PAGES:
+        LOCAL_PAGES.remove('us')

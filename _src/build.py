@@ -60,6 +60,8 @@ NAV = [('Features', '/features/'), ('Who it\'s for', '/#who'), ('Pricing', '/pri
 def nav_for(country):
     if not country:
         return NAV
+    if country.get('nav'):
+        return country['nav']  # the US section has its own (countries.py C['us'])
     s = country['slug']
     return [('Features', f'/{s}/#features'), ('For merchants', '/coglass-for-merchants.html'),
             ('iPad', '/coglass-ipad.html'), ('Mobile app', '/coglass-feature-mobile.html'),
@@ -231,6 +233,11 @@ TRY_DEMO = 'https://demo.coglass.app/login?try=1'
 # Dean 17 Nov 2026: demo hidden from the website for a while, to see if more people start the trial.
 # Set back to True to bring every demo button and mention back.
 SHOW_DEMO = False
+# The US section (/us/: home, pricing, guides, glass calculator). False = built but hidden: noindex, not linked from
+# the nav, footer or country links, not in sitemap.xml, no hreflang. True (Dean, at the US launch) = linked, in the
+# sitemap, indexable, with an en-US hreflang alternate in the home-page cluster. Flip only when the trial sign-up
+# creates US-ready instances and checkout charges the US dollar prices.
+US_LIVE = False
 TRY_NOTE = 'no sign-up, nothing you do reaches anyone.'
 TRIAL_NOTE = '14 days free · No card needed · Cancel any time.'
 
@@ -611,6 +618,7 @@ def write(rel, content):
 
 
 def main():
+    CS.set_us_live(US_LIVE)
     import country_pages
     ctx = dict(pricing_href=country_pages.pricing_href, related_html=related_html, soon_badge=soon_badge, big_phone=big_phone, phone_img=phone_img, visual_html=visual_html, RELATED=RELATED, layout=layout, e=e, trust=trust, shot=shot, cta_band=cta_band, phone=phone, panel=panel, IMG=IMG,
                ICON=ICON, TRIAL=TRIAL, TRIAL_TEXT=TRIAL_TEXT, SIGN_IN=SIGN_IN, CONTACT=CONTACT, PHONE=PHONE, PHONE_INTL=PHONE_INTL, SITE=SITE,
