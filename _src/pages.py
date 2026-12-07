@@ -114,7 +114,7 @@ SITEMAP = [
       'paperwork', 'xero']] + [
     ('/coglass-ipad.html', '0.8', 'monthly'),
     ('/support/', '0.5', 'monthly'), ('/terms/', '0.3', 'yearly'), ('/privacy/', '0.3', 'yearly'),
-    ('/refunds/', '0.3', 'yearly'), ('/dpa/', '0.3', 'yearly'),
+    ('/refunds/', '0.3', 'yearly'), ('/dpa/', '0.3', 'yearly'), ('/payments-compliance/', '0.2', 'yearly'),
 ]
 
 
@@ -139,6 +139,7 @@ def build(ctx):
         '404.html': not_found(ctx),
         'terms/index.html': legal(ctx, 'terms', '/terms/', 'Terms of Service | Coglass', 'The terms between Halliday Morrow Ltd (Coglass) and businesses that subscribe to Coglass.'),
         'refunds/index.html': legal(ctx, 'refunds', '/refunds/', 'Cancellation & Refunds | Coglass', 'How to cancel Coglass, when access ends, what happens to your data and when we refund.'),
+        'payments-compliance/index.html': legal(ctx, 'payments-compliance', '/payments-compliance/', 'Payments Compliance Process | Coglass', 'How Coglass handles payments, fraud reports and security incidents.'),
         'privacy/index.html': legal(ctx, 'privacy', '/privacy/', 'Privacy Policy | Coglass', 'How Coglass handles personal data on this website, in subscription accounts and inside the Coglass apps.'),
         'dpa/index.html': legal(ctx, 'dpa', '/dpa/', 'Data Processing Agreement | Coglass', 'The UK GDPR Article 28 terms between Halliday Morrow Ltd and Coglass customers, including the sub-processor list.'),
         'support/index.html': legal(ctx, 'support', '/support/', 'Help & Support | Coglass', 'Help signing in to Coglass, common questions, and how to contact the Coglass team.'),
