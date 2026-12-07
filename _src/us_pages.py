@@ -7,11 +7,13 @@ as en-US.
 
 Copy rules (website-us-section brief, Dec 2026): only what a US company gets today — inches & fractions, square-foot
 and linear-foot pricing, sales tax by state/area + exempt customers, US dates and words, US federal holidays and PTO,
-JHA safety sheets, ANSI Z97.1 safety-glass marks, the installer phone app, $65 / $189 / $379 a month for the whole
+a JHA for installation and delivery jobs (PDF), safety glass described to ANSI Z97.1 / CPSC 16 CFR 1201 in the
+catalog and design checks (never "marks"), the installer phone app, $65 / $189 / $379 a month for the whole
 shop, 14-day trial with no card, free data load, QuickBooks Online export files (one-click sync coming soon), Xero sync,
 two-way texting included (50 / 300 / 750 texts a month) once the shop's US texting number is registered ($39 one-off
 + $10/month for the number). No reviews, customer counts, awards or "trusted by"; no competitor names; no WhatsApp
-allowances; never name a customer. No App Store button: the iPhone app isn't listed in the US App Store yet.
+allowances; never name a customer. No App Store button: the iPhone app isn't listed in the US App Store yet (on the
+US_LIVE flip checklist in build.py). /us/pricing/ must not link /pricing/billing/ (pounds, no US tax row).
 Pictures are drawn panels in US words — the real screenshots show pounds, VAT and millimetres.
 """
 import countries as CS
@@ -47,7 +49,7 @@ SETUP_LINE = ('We\'ll load your price list and customers for you, free: send one
 FAQ = [
     ('Is Coglass built for US glass shops?',
      'Yes. Sizes are typed in inches and fractions, glass is priced per square foot and edgework per linear foot, sales tax '
-     'is set by state or local area with tax-exempt customers, and the app uses US words and dates — installer, tempered, '
+     'is set by state or local area, tax-exempt customers are marked with their certificate on file, and the app uses US words and dates — installer, tempered, '
      'grilles, ZIP code, MM/DD/YYYY. It is built for glass work, not a general CRM adapted to it.'),
     ('Is it really priced per shop, not per user?',
      'Yes. Starter is $65 a month with 1 office login and 2 installers on the phone app, Professional $189 with 3 and 8, '
@@ -70,20 +72,20 @@ FAQ = [
     ('Will emails come from my own address?', CS.EMAIL_FAQ[1]),
     ('Where is my data kept?', 'On servers in Germany, in the EU, with nightly backups kept off-site. Each company has its own '
      'separate database.'),
-    ('What hours is support?', 'Our team is in the UK, 5 to 8 hours ahead of US time zones, so our working day is your '
-     'morning. Email any time or use the chat inside Coglass; we usually reply within one UK working day. There is no extra '
+    ('What hours is support?', 'Our team is in the UK, 5 to 8 hours ahead of US time zones (more for Alaska and '
+     'Hawaii), so our working day is your morning. Email any time or use the chat inside Coglass; we usually reply within one UK working day. There is no extra '
      'charge.'),
 ]
 
 WHY = [
     ('Inches, fractions and square feet', 'Type sizes the way you measure them — 36 1/2 × 48 3/4. Glass is priced per square '
      'foot, edgework and spacer per linear foot, and quotes read in inches.'),
-    ('Sales tax done properly', 'Set sales tax by state or local area, and mark tax-exempt customers so their quotes and '
-     'invoices leave it off.'),
+    ('Sales tax done properly', 'Set sales tax by state or local area, and mark tax-exempt customers and keep their '
+     'certificate on file, so their quotes and invoices leave it off.'),
     ('US words, dates and holidays', 'Installer, tempered, grilles, ZIP code, MM/DD/YYYY dates and 12-hour times — plus PTO '
      'and US federal holidays on the team calendar.'),
-    ('Safety glass and JHA', 'ANSI Z97.1 safety-glass marks on your labels and paperwork, and a Job Hazard Analysis (JHA) on '
-     'every job, filled in on the phone and exported as a PDF.'),
+    ('Safety glass and JHA', 'Safety glass is described to ANSI Z97.1 / CPSC 16 CFR 1201 in your product catalog and '
+     'design checks, and there is a Job Hazard Analysis (JHA) for installation and delivery jobs, as a PDF.'),
     ('QuickBooks Online and Xero', CS.US_QBO + ' Xero direct sync is live.'),
     ('Two-way texting included', 'Text customers from your own US business number, and they can text back — 50, 300 or 750 '
      'texts a month by plan. Your US texting number (carrier registration) is $39 one-off + $10/month.'),
@@ -162,7 +164,7 @@ def home(ctx):
                        'Today\'s jobs, site measures drawn on the phone, sign-off for every lite with photos and the customer\'s '
                        'signature, and clock in and out. It all keeps working in a basement or a new build with no signal.',
                        ['Sizes, drawings, photos, GPS and access notes per opening', 'Installed, partly done or not installed — with the reason',
-                        'Re-orders flagged back to the office', 'Job Hazard Analysis (JHA) filled in on site'],
+                        'Re-orders flagged back to the office', 'A Job Hazard Analysis (JHA) for installation and delivery jobs, as a PDF'],
                        ctx['big_phone']('Installation · Oak Street School', [
                            ('f', 'Classroom 1 — left', 'Installed · 2 photos'), ('f', 'Classroom 1 — right', 'Installed'),
                            ('d', 'Corridor', 'Not installed · broken — re-order'), ('', 'Customer signature', 'Signed 11:42 AM')]),
@@ -171,7 +173,7 @@ def home(ctx):
                   'Every line lands on the production board when the job is ordered, with its own route through your shop. At '
                   'the bench, the shop-floor iPad shows the cut list and moves work on with a barcode scan.',
                   ['Steps set up from how your shop works', 'Glass out for tempering tracked until it\'s back',
-                   'Barcode labels with ANSI Z97.1 marks where safety glass is printed'],
+                   'Barcode labels on every lite, scanned to move work on'],
                   ctx['panel']('Shop floor', [
                       ('s', '#0106 · 2 lites', 'Cut ✓ · Edgework ✓ · Out for tempering — back Thu'),
                       ('f', '#0107 · IGU', 'Waiting for lites — 1 of 2 in · then seal'),
@@ -215,7 +217,7 @@ def home(ctx):
 {schedule}
 <section class="sect" id="per-shop">
   <div class="wrap" style="max-width:900px">
-    <div class="sect-head"><span class="kicker">One price for the whole shop</span><h2>Hire an installer without raising your software bill</h2><p>A lot of business software is priced per user, so the bill grows every time you hire. Coglass is priced per shop: each plan includes a set number of office logins and installers.</p></div>
+    <div class="sect-head"><span class="kicker">One price for the whole shop</span><h2>Hire an installer without raising your software bill — up to your plan's crew size</h2><p>A lot of business software is priced per user, so the bill grows every time you hire. Coglass is priced per shop: each plan includes a set number of office logins and installers.</p></div>
     <div class="table-wrap"><table>
       <tr><th scope="col">Plan</th><th scope="col">Included</th><th scope="col">Coglass</th><th scope="col">The same team at $50 per user</th></tr>
       {rows}
@@ -268,9 +270,9 @@ def pricing(ctx):
             'Site measures on the phone, even with no signal', 'IGU make-ups — lites, airspace, gas and spacer',
             'Production board and shop-floor iPad app', 'Supplier purchase orders and reminders when glass is late',
             'Scheduling with suggested runs', 'Installer sign-off with photos and signature',
-            'Sales tax by state or local area, and tax-exempt customers',
+            'Sales tax by state or local area, and tax-exempt customers with their certificate on file',
             'Two-way texting: 50, 300 or 750 texts a month by plan*', 'Invoices, and card payments online once you connect Stripe',
-            'QuickBooks Online export files and Xero sync', 'Job Hazard Analysis (JHA) on every job',
+            'QuickBooks Online export files and Xero sync', 'A Job Hazard Analysis (JHA) for installation and delivery jobs, as a PDF',
             'Barcode glass labels', 'Quotes, invoices and updates by email in your company name',
             'Support by email and chat']
     soon = CS.portal_shop_soon_sentence()
@@ -306,7 +308,9 @@ def pricing(ctx):
       <tr><th scope="col">Plan</th><th scope="col">Office logins included</th><th scope="col">Installers included</th></tr>
       {rows}
     </table></div>
-    <p class="fine">Plans are billed monthly in US dollars. During the free trial every login is unlimited. <a href="/pricing/billing/">Billing, limits and tax details →</a></p>
+    <p class="fine">During the free trial every login is unlimited.</p>
+    <h3 id="billing">Billing</h3>
+    <p>Plans are billed monthly in US dollars, by card, with no setup fee and no minimum term. We don't add US sales tax to your Coglass subscription — you account for any use tax yourself, so check with your accountant.</p>
   </div>
 </section>
 <section class="sect alt" id="faq">
@@ -431,11 +435,11 @@ CALC_JS = r'''// Glass weight & price-per-square-foot calculator (/us/glass-weig
     var m = s.match(/^(\d+(?:\.\d+)?)(?:[\s-]+(\d+)\s*\/\s*(\d+))?$/);
     if (m) {
       var v = parseFloat(m[1]);
-      if (m[2]) { if (+m[3] === 0) return NaN; v += (+m[2]) / (+m[3]); }
+      if (m[2]) { if (+m[3] === 0 || +m[2] >= +m[3]) return NaN; v += (+m[2]) / (+m[3]); } // proper fractions only
       return v;
     }
     m = s.match(/^(\d+)\s*\/\s*(\d+)$/);
-    if (m && +m[2] !== 0) return (+m[1]) / (+m[2]);
+    if (m && +m[2] !== 0 && +m[1] < +m[2]) return (+m[1]) / (+m[2]);
     return NaN;
   }
   function num(s) { s = String(s || '').trim().replace(/^\$/, ''); return s === '' ? null : (/^\d+(\.\d+)?$/.test(s) ? parseFloat(s) : NaN); }
@@ -446,7 +450,7 @@ CALC_JS = r'''// Glass weight & price-per-square-foot calculator (/us/glass-weig
     var t = parseFloat($('gc-t').value), lites = parseInt($('gc-l').value, 10);
     var q = num($('gc-q').value), p = num($('gc-p').value), min = num($('gc-m').value);
     var err = '';
-    if (!(w > 0) || !(h > 0)) err = 'Enter the width and height in inches, for example 36 1/2.';
+    if (!(w > 0) || !(h > 0)) err = 'Enter the width and height in inches, for example 36 1/2 (fractions like 1/2 or 3/4, not 5/2).';
     else if (q === null || !(q >= 1) || Math.floor(q) !== q) err = 'Enter a whole-number quantity of 1 or more.';
     else if (p !== null && isNaN(p)) err = 'Enter the price per square foot as a number, for example 9.50.';
     else if (min !== null && isNaN(min)) err = 'Enter the minimum as a number of square feet, for example 3.';
@@ -460,7 +464,7 @@ CALC_JS = r'''// Glass weight & price-per-square-foot calculator (/us/glass-weig
     $('gc-tarea').textContent = fmt(area * q, 2) + ' sq ft';
     $('gc-twt').textContent = 'about ' + fmt(wt * q, 1) + ' lb';
     $('gc-bill').textContent = fmt(bill, 2) + ' sq ft';
-    $('gc-price').textContent = p ? '$' + fmt(bill * p, 2) + (lites > 1 ? ' (at your IGU rate)' : '') : 'Add a price per sq ft';
+    $('gc-price').textContent = p !== null ? '$' + fmt(bill * p, 2) + (lites > 1 ? ' (at your IGU rate)' : '') : 'Add a price per sq ft';
   }
   form.addEventListener('input', run);
   form.addEventListener('change', run);
@@ -481,5 +485,6 @@ def build(ctx):
 
 def sitemap_entries(home_alternates):
     """Only called when US_LIVE is on (country_pages.sitemap_entries)."""
-    return ([(HOME, '0.8', 'weekly', home_alternates), (PRICING, '0.8', 'monthly', None), (CALC, '0.7', 'monthly', None)]
-            + [(LG.gpath(US, g), '0.7', 'monthly', None) for g in LG.guides_for(US)])
+    lm = LG.US_DATE_MODIFIED  # one date for the whole section, matching the guides' dateModified
+    return ([(HOME, '0.8', 'weekly', home_alternates, lm), (PRICING, '0.8', 'monthly', None, lm), (CALC, '0.7', 'monthly', None, lm)]
+            + [(LG.gpath(US, g), '0.7', 'monthly', None, lm) for g in LG.guides_for(US)])

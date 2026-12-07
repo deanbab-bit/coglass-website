@@ -519,7 +519,7 @@ C['us'] = dict(
     num={'starter': 65, 'professional': 189, 'business': 379}, inbox='$10', seats={'office': '$39', 'fitter': '$8'},
     texting={'setup': '$39', 'monthly': '$10'},
     per='per month for the whole shop',
-    pricing_path='/us/pricing/',
+    pricing_path='/us/pricing/', faq_path='/us/#faq', footer_no_phone=True,
     nav=[('Features', '/us/#features'), ('Pricing', '/us/pricing/'), ('Glass calculator', '/us/glass-weight-calculator/'),
          ('Guides', '/us/#guides'), ('FAQ', '/us/#faq'), ('Help', '/support/')],
     guides_h2='Guides for US glass shops',

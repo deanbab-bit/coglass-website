@@ -122,9 +122,10 @@ def sitemap_xml(site):
     import country_pages
     entries = country_pages.sitemap_entries() + [(p, pr, c, None) for p, pr, c in SITEMAP]
     out = ''
-    for p, pr, c, alts in entries:
+    for p, pr, c, alts, *lm in entries:
+        lastmod = lm[0] if lm else LASTMOD
         links = ''.join(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{site}{ap}"/>\n' for h, ap in (alts or []))
-        out += (f'  <url>\n    <loc>{site}{p}</loc>\n{links}    <lastmod>{LASTMOD}</lastmod>\n'
+        out += (f'  <url>\n    <loc>{site}{p}</loc>\n{links}    <lastmod>{lastmod}</lastmod>\n'
                 f'    <changefreq>{c}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

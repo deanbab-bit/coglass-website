@@ -664,7 +664,8 @@ GUIDES['ie'] = [
 # ============================================================================ United States (hidden until US_LIVE)
 # US spelling and trade words. "Where Coglass fits" lines only say what the US version does today (Dec 2026 —
 # US_CA_REGIONS_LIVE tenants): inches & fractions, square-foot / linear-foot pricing, sales tax by area with exempt
-# customers, US words, ANSI Z97.1 marks, JHA, QuickBooks Online export files (one-click sync coming soon), Xero.
+# customers, US words, safety glass described to ANSI Z97.1 / CPSC 16 CFR 1201 in the catalog and design checks, a JHA
+# for installation and delivery jobs, QuickBooks Online export files (one-click sync coming soon), Xero.
 US_UPDATED = 'December 2026'
 US_DATE_MODIFIED = '2026-12-07'
 US_FINE = ('This page is general guidance, not legal advice. Codes are adopted and amended state by state and city by '
@@ -681,17 +682,16 @@ FIT_US_SPEC = ('<strong>The glass written down once.</strong> The product, make-
 FIT_US_PRICELISTS = ('<strong>Your prices, applied for you.</strong> Glass, edgework, holes and processing come from your own '
                      'catalog, with trade price lists and quantity breaks for contractor customers.')
 FIT_US_TAX = ('<strong>Sales tax by state or local area.</strong> Set the rate for the area you work in, and mark tax-exempt '
-              'customers so their quotes and invoices leave it off.')
+              'customers and keep their certificate on file, so their quotes and invoices leave it off.')
 FIT_US_MEASURE = ('<strong>Site measures on the phone.</strong> Each opening is measured, drawn and photographed, with notes, '
                   'GPS and access — and it works with no signal, syncing when you are back in coverage.')
 FIT_US_IGU = ('<strong>IGU make-ups on the line.</strong> Each lite, the airspace, gas fill and spacer are set per line, and the '
               'same description goes on the quote, the purchase order and the pane label.')
 FIT_US_SIGNOFF = ('<strong>Installer sign-off.</strong> The installer marks each lite installed, partly done or not installed, '
                   'with photos and the customer\'s signature — anything left over is flagged back to the office.')
-FIT_US_ANSI = ('<strong>Safety-glass marks.</strong> Where Coglass prints a safety-glass standard on labels and paperwork, a US '
-               'shop sees ANSI Z97.1.')
-FIT_US_JHA = ('<strong>A Job Hazard Analysis (JHA) on every job.</strong> Hazards, controls, PPE and equipment, filled in on the '
-              'desktop or the phone and exported as a PDF.')
+FIT_US_ANSI = ('<strong>Safety glass described to US standards.</strong> Safety glass is described to ANSI Z97.1 / CPSC 16 CFR '
+               '1201 in your product catalog and design checks.')
+FIT_US_JHA = ('<strong>A Job Hazard Analysis (JHA)</strong> for installation and delivery jobs, as a PDF.')
 FIT_US_QBO = ('<strong>QuickBooks Online.</strong> Works with QuickBooks Online — export ready-to-import files on every plan; '
               'one-click sync coming soon.')
 FIT_US_XERO = ('<strong>Xero.</strong> If you keep your books in Xero, invoices, payments and supplier bills sync to it directly, '
@@ -915,8 +915,9 @@ GUIDES['us'] = [
             ('How safety glass is tested', '''<p>Safety glazing must pass an impact test. Two standards are used:</p>
 <ul>
 <li><strong>CPSC 16 CFR 1201</strong> — the federal safety standard for architectural glazing. It has two categories: <strong>Category II</strong> covers shower and bathtub doors and enclosures, patio-type sliding doors, and doors and storm doors with any piece of glass over 9 square feet; <strong>Category I</strong> covers doors and storm doors where no single piece is over 9 square feet.</li>
-<li><strong>ANSI Z97.1</strong> — the American National Standard for safety glazing materials, referenced by the codes alongside the CPSC standard.</li>
+<li><strong>ANSI Z97.1</strong> — the American National Standard for safety glazing materials.</li>
 </ul>
+<p>The IRC generally requires glazing in hazardous locations to pass <strong>CPSC 16 CFR 1201</strong> — and doors and enclosures, such as shower and tub enclosures, always fall under the federal standard. In the other hazardous locations the federal standard doesn't cover, such as glass beside a door or a large low window, the code generally allows glazing tested to <strong>ANSI Z97.1</strong> instead. The details are in R308.3 — check them in the edition your jurisdiction enforces.</p>
 <p>Tempered and laminated glass are the usual ways to meet them. Your glass supplier or fabricator can tell you which standard and category their product is tested to.</p>'''),
             ('The permanent mark', '''<p>Each pane of safety glass in a hazardous location must carry a mark — often called the "bug" — that identifies who applied it, the type of glass and the safety-glazing standard it meets, and that can still be seen once the glass is installed. On tempered glass it must be permanent: etched, sandblasted, ceramic-fired, laser-etched, embossed, or a label that is destroyed if removed. The code has limited exceptions for other glazing, so check R308.1.</p>
 <p>The inspector will look for it, and so should you: on a replacement job, the mark on the glass coming out tells you what was there before.</p>'''),

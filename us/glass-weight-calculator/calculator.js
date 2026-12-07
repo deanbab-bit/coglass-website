@@ -12,11 +12,11 @@
     var m = s.match(/^(\d+(?:\.\d+)?)(?:[\s-]+(\d+)\s*\/\s*(\d+))?$/);
     if (m) {
       var v = parseFloat(m[1]);
-      if (m[2]) { if (+m[3] === 0) return NaN; v += (+m[2]) / (+m[3]); }
+      if (m[2]) { if (+m[3] === 0 || +m[2] >= +m[3]) return NaN; v += (+m[2]) / (+m[3]); } // proper fractions only
       return v;
     }
     m = s.match(/^(\d+)\s*\/\s*(\d+)$/);
-    if (m && +m[2] !== 0) return (+m[1]) / (+m[2]);
+    if (m && +m[2] !== 0 && +m[1] < +m[2]) return (+m[1]) / (+m[2]);
     return NaN;
   }
   function num(s) { s = String(s || '').trim().replace(/^\$/, ''); return s === '' ? null : (/^\d+(\.\d+)?$/.test(s) ? parseFloat(s) : NaN); }
@@ -27,7 +27,7 @@
     var t = parseFloat($('gc-t').value), lites = parseInt($('gc-l').value, 10);
     var q = num($('gc-q').value), p = num($('gc-p').value), min = num($('gc-m').value);
     var err = '';
-    if (!(w > 0) || !(h > 0)) err = 'Enter the width and height in inches, for example 36 1/2.';
+    if (!(w > 0) || !(h > 0)) err = 'Enter the width and height in inches, for example 36 1/2 (fractions like 1/2 or 3/4, not 5/2).';
     else if (q === null || !(q >= 1) || Math.floor(q) !== q) err = 'Enter a whole-number quantity of 1 or more.';
     else if (p !== null && isNaN(p)) err = 'Enter the price per square foot as a number, for example 9.50.';
     else if (min !== null && isNaN(min)) err = 'Enter the minimum as a number of square feet, for example 3.';
@@ -41,7 +41,7 @@
     $('gc-tarea').textContent = fmt(area * q, 2) + ' sq ft';
     $('gc-twt').textContent = 'about ' + fmt(wt * q, 1) + ' lb';
     $('gc-bill').textContent = fmt(bill, 2) + ' sq ft';
-    $('gc-price').textContent = p ? '$' + fmt(bill * p, 2) + (lites > 1 ? ' (at your IGU rate)' : '') : 'Add a price per sq ft';
+    $('gc-price').textContent = p !== null ? '$' + fmt(bill * p, 2) + (lites > 1 ? ' (at your IGU rate)' : '') : 'Add a price per sq ft';
   }
   form.addEventListener('input', run);
   form.addEventListener('change', run);
