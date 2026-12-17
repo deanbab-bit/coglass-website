@@ -69,3 +69,50 @@
     btns[k].addEventListener('click', function () { var v = this.getAttribute('data-cur'); save(v); show(v); });
   }
 })();
+
+// Home "See it working": Previous/Next buttons and step chips for the screenshot strip. Without JS the strip still
+// swipes and scrolls, and each chip is a plain link to its slide.
+(function () {
+  var box = document.querySelector('[data-tour]');
+  if (!box) return;
+  var strip = box.querySelector('.tour-strip');
+  var slides = strip.querySelectorAll('.tour-slide');
+  var chips = box.querySelectorAll('.tour-steps a');
+  var nav = box.querySelector('.tour-nav');
+  var prev = box.querySelector('[data-tour-prev]');
+  var next = box.querySelector('[data-tour-next]');
+  var cur = 0;
+  var busy = 0; // set while a click-started scroll is still moving, so the chips don't flick back mid-scroll
+  function pitch() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : strip.clientWidth; }
+  function mark(i) {
+    cur = i;
+    for (var j = 0; j < chips.length; j++) chips[j].setAttribute('aria-current', j === i ? 'step' : 'false');
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+  }
+  function show(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    busy = Date.now() + 1000;
+    strip.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft });
+    mark(i);
+  }
+  for (var k = 0; k < chips.length; k++) {
+    (function (i) {
+      chips[i].addEventListener('click', function (ev) { ev.preventDefault(); show(i); });
+    })(k);
+  }
+  prev.addEventListener('click', function () { show(cur - 1); });
+  next.addEventListener('click', function () { show(cur + 1); });
+  var t;
+  strip.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      var i = Math.round(strip.scrollLeft / pitch());
+      if (Date.now() < busy && i !== cur) return;
+      busy = 0;
+      mark(i);
+    }, 100);
+  });
+  nav.hidden = false;
+  mark(0);
+})();
