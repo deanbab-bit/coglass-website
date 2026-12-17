@@ -80,7 +80,7 @@ def getting_started(ctx, alt=True):
       <ol class="steps3">
         <li><span>1</span><b>Start your trial.</b> Your own Coglass address is ready in minutes, with every feature switched on. No card needed.</li>
         <li><span>2</span><b>Send us your price list and customers.</b> One price list (a spreadsheet or a supplier PDF) and one customer list. We'll load them in for you, free — just ask in the chat bubble inside Coglass or email us.</li>
-        <li><span>3</span><b>Book a call.</b> We'll set it up around how you work and show your team round.</li>
+        <li><span>3</span><b>Book a free call.</b> Ring <a href="tel:+441215170383">{ctx['PHONE']}</a> or email <a href="mailto:{ctx['CONTACT']}?subject=Book%20a%20Coglass%20call">{ctx['CONTACT']}</a> and we'll set it up around how you work and show your team round.</li>
       </ol>
     </div>
     {support_card(ctx)}
