@@ -4,7 +4,9 @@ coglass-coord/reports/website-review-1203-mockup.html).
 One worldwide home: no country chooser, local pages only in the footer. Centred hero with a big, readable
 screenshot (the production board, cropped on phones), an honest proof strip instead of testimonials, who it's
 for, three feature rows, the job flow, "Getting started" with the free data-load offer, the plans and the FAQ.
-No founder photo yet (Dean, 3 Dec 2026) and no demo or video.
+No founder photo yet (Dean, 3 Dec 2026) and no demo or video. Instead, "See it working" (17 Dec 2026, website review
+fix #1): one job, start to finish, in six big readable screenshots, right under the hero — so a visitor can see the
+product before signing up while the live demo stays hidden (build.SHOW_DEMO).
 """
 import countries as CS
 from countries import C
@@ -39,6 +41,49 @@ FLOW = [
     ('Fit', 'Booked, tracked, signed off'),
     ('Paid', 'Invoice sent, paid online, in Xero'),
 ]
+
+
+# "See it working": (IMG key, step, caption, frame). frame: '' = landscape screen at full width,
+# 't-doc' = a portrait PDF shown from the top, 't-phone' = a phone screen at phone size.
+TOUR = [
+    ('bench', 'Draw it', 'Each pane is drawn to size on its line — here an arched double-glazed top-light with Georgian '
+     'bars — and the drawing prices the line.', ''),
+    ('quote', 'Quote it', 'The customer gets a quote with the glass drawn on it, and accepts it online from the link or '
+     'the QR code.', 't-doc'),
+    ('production', 'Make it', 'Accepted jobs land on the production board. Outwork running late and units waiting for '
+     'their panes are flagged.', ''),
+    ('planning', 'Plan it', 'Surveys, fittings and deliveries booked across your teams, with the jobs ready to book '
+     'listed beside them.', ''),
+    ('tracking', 'Fit it', 'On the day, your customer gets an on-our-way text with a live tracking page.', 't-phone'),
+    ('invoice', 'Get paid', 'Signed off on site, then invoiced — paid online and sent to Xero.', 't-doc'),
+]
+
+
+def tour(ctx):
+    e = ctx['e']
+    n = len(TOUR)
+    chips, slides = '', ''
+    for i, (key, step, cap, frame) in enumerate(TOUR, 1):
+        src, alt, w, h = ctx['IMG'][key]
+        cur = ' aria-current="step"' if i == 1 else ''
+        pic = 'tour-pic ' + frame if frame else 'tour-pic'
+        chips += f'<li><a href="#see-{i}"{cur}><span>{i}</span>{e(step)}</a></li>'
+        slides += f'''<figure class="tour-slide" id="see-{i}" aria-label="Step {i} of {n}: {e(step)}">
+        <div class="{pic}"><img src="{src}" alt="{e(alt)}" width="{w}" height="{h}" decoding="async"></div>
+        <figcaption class="tour-cap"><p><b>{i}. {e(step)}.</b> {e(cap)}</p><a href="{src}" target="_blank" rel="noopener">Open full size<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+      </figure>'''
+    return f'''<section class="sect alt" id="see-it">
+  <div class="wrap">
+    <div class="sect-head c"><span class="kicker">See it working</span><h2>One job, start to finish</h2><p>Real Coglass screens, with a made-up customer. Swipe, or pick a step.</p></div>
+    <div class="tour" data-tour>
+      <ol class="tour-steps">{chips}</ol>
+      <div class="tour-strip" tabindex="0" role="region" aria-label="Coglass screenshots, one job from start to finish">
+      {slides}
+      </div>
+      <div class="tour-nav" hidden><button type="button" class="btn" data-tour-prev>← Previous</button><button type="button" class="btn" data-tour-next>Next →</button></div>
+    </div>
+  </div>
+</section>'''
 
 
 def _img(ctx, key, extra=''):
@@ -123,7 +168,7 @@ def page(ctx):
       <span class="eyebrow">Software for glass &amp; glazing companies</span>
       <h1>Run your whole glass business in one system.</h1>
       <p class="lead">Quote with the glass drawn on every line, order from suppliers, track every pane through the workshop, book the fitting and get paid. For the office, the van and the shop floor.</p>
-      <div class="ctas">{ctx['trial_btn']()}<a class="btn lg" href="#features">See how it works</a></div>
+      <div class="ctas">{ctx['trial_btn']()}<a class="btn lg" href="#see-it">See it working</a></div>
       <ul class="ticks"><li>14 days free</li><li>No card needed</li><li>Cancel any time</li></ul>
     </div>
     <div class="hero-shot">
@@ -135,6 +180,7 @@ def page(ctx):
 <section class="proof" aria-label="About Coglass">
   <div class="wrap"><ul>{proof}</ul></div>
 </section>
+{tour(ctx)}
 <section class="sect" id="who">
   <div class="wrap">
     <div class="sect-head c"><span class="kicker">Who it's for</span><h2>Built for every kind of glass business</h2><p>Use as much or as little as you need. Every plan has every feature.</p></div>

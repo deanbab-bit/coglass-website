@@ -393,3 +393,38 @@ tr:last-child td{border-bottom:0}
 .founder a{color:#8fd3f0}
 .founder .hours{font-size:14px}
 @media (max-width:860px){.help{grid-template-columns:1fr}}
+
+/* Home "See it working" (Dec 2026): one job in six big, readable screenshots. A scroll-snap strip that swipes and
+   scrolls with no JS; site.js adds the Previous/Next buttons and keeps the step chips in step. */
+.tour-steps{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tour-steps a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-weight:700;font-size:14px;text-decoration:none}
+.tour-steps a span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--tint);color:var(--accent);font-size:12px}
+.tour-steps a:hover{border-color:var(--accent);color:var(--ink)}
+.tour-steps a[aria-current="step"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tour-steps a[aria-current="step"] span{background:#fff;color:var(--navy)}
+.tour-strip{position:relative;display:flex;align-items:flex-start;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:thin}
+.tour-strip:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:14px}
+.tour-slide{flex:0 0 100%;scroll-snap-align:start;margin:0;scroll-margin-top:90px}
+.tour-pic{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:flex;justify-content:center}
+.tour-pic img{display:block;width:100%;height:auto}
+.tour-pic.t-doc{height:640px;background:var(--bg)}
+.tour-pic.t-doc img{width:min(100%,780px);height:100%;object-fit:cover;object-position:top}
+.tour-pic.t-phone{background:var(--bg);padding:24px 0}
+.tour-pic.t-phone img{width:320px;max-width:90%;border-radius:18px;box-shadow:var(--shadow)}
+.tour-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;margin-top:14px}
+.tour-cap p{margin:0;color:var(--ink2);font-size:16px;max-width:780px}
+.tour-cap b{color:var(--ink)}
+.tour-cap a{font-size:14px;font-weight:700;white-space:nowrap}
+.tour-nav{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.tour-nav[hidden]{display:none}
+.tour-nav .btn[disabled]{opacity:.45;cursor:default}
+@media (max-width:700px){
+  .tour-strip{gap:14px;align-items:flex-start}
+  /* phones: a wide screen shrunk to fit can't be read, so show its top-left corner at a readable size ("Open full size" shows all of it) */
+  .tour-pic:not(.t-doc):not(.t-phone){height:300px;justify-content:flex-start}
+  .tour-pic:not(.t-doc):not(.t-phone) img{width:220%;max-width:none}
+  .tour-pic.t-doc{height:460px}
+  .tour-pic.t-phone img{width:220px}
+  .tour-cap p{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.tour-strip{scroll-behavior:auto}}
