@@ -38,7 +38,7 @@ ASSET_V = '14'
 # www.coglass.net). Empty = the chat script isn't put on any page. Even with a key, the bubble only appears once
 # accounts has the chat switched on (WEBCHAT=on there); accounts answering 404 = no bubble.
 WEBCHAT_API = 'https://accounts.coglass.co.uk/support/web/v1'
-WEBCHAT_SITEKEY = ''
+WEBCHAT_SITEKEY = '0x4AAAAAAG3O2r4VxJq_N3Ui'  # public site key, widget "Coglass website chat" (19 Dec 2026)
 WEBCHAT_PAGES = {'/', '/pricing/', '/uk/'}
 CHAT_V = '1'
 # App Store links must carry a storefront code: without one Apple sends visitors to the US store, where
