@@ -234,13 +234,13 @@ def page(ctx):
   </div>
 </section>'''
     jsonld = {'@context': 'https://schema.org', '@graph': [
-        CP.org(site),
+        CP.org(site, same_as=True),
         {'@type': 'WebSite', '@id': f'{site}/#website', 'url': f'{site}/', 'name': 'Coglass', 'publisher': {'@id': CP.ORG_ID}},
         dict(CP.software(site, f'{site}/', pricing.offers(site)), applicationSubCategory='Glass software',
              description='Software for glass and glazing companies — glaziers, glass shops, merchants, processors and sealed '
                          'unit makers: quoting, production, supplier orders, fitting and invoicing in one system.'),
     ]}  # FAQPage markup lives on /faq/ only.
-    return ctx['layout'](path='/', title='Coglass — Software for Glass & Glazing Companies | Quotes, Production, Fitting, Invoicing',
+    return ctx['layout'](path='/', title='Glass & Glazing Software: Quotes to Invoices | Coglass',
                          description='Glazing software for glaziers, glass shops, merchants and sealed unit makers: quotes with the glass '
                                      'drawn, production, fitting and invoicing in one system. Free 14-day trial, no card needed.',
                          body=body, current='/', og_title='Coglass — run your whole glass business in one system', jsonld=jsonld,
@@ -267,7 +267,7 @@ def about(ctx):
 <p class="fine">Halliday Morrow Ltd, registered in England &amp; Wales, company no. 17358542 · VAT no. 526 4805 84 · Registered office: 39a The Riddings, Sutton Coldfield, B76 1RW, United Kingdom.</p>
 </article>
 {ctx['cta_band']('Try it on your own jobs', 'Every feature for 14 days, no card needed.')}'''
-    jsonld = {'@context': 'https://schema.org', '@graph': [CP.org(site),
+    jsonld = {'@context': 'https://schema.org', '@graph': [CP.org(site, same_as=True),
                                                           {'@type': 'AboutPage', 'url': f'{site}/about/', 'about': {'@id': CP.ORG_ID}}]}
     return ctx['layout'](path='/about/', title='About Coglass — software for glass & glazing companies',
                          description='Coglass is made by Halliday Morrow Ltd in England: software for glass and glazing companies, '

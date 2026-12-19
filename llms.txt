@@ -1,0 +1,68 @@
+# Coglass
+
+> Coglass is software for glass and glazing companies: quotes with the glass drawn on every line, surveys, supplier orders, production, fitting and invoicing in one system, for the office, the van and the shop floor. Made by Halliday Morrow Ltd in England, sold worldwide.
+
+## Who it's for
+
+- Glaziers: survey, quote, book the van, fit and get paid.
+- Glass shops and merchants: trade counter quotes, trade price lists, supplier orders and deliveries.
+- Sealed unit makers: double- and triple-glazed units priced by make-up and tracked pane by pane through production.
+- Processors: cutting, edgework, toughening and decorating on one board.
+
+## What it does
+
+- Each pane is drawn to size in millimetres (shapes, holes, cut-outs, Georgian bars, lead); the drawing prices the line and goes on the quote, the purchase order and the cutting sheet.
+- Customers accept quotes online.
+- Production board with a shop-floor iPad app, barcode glass labels and scanning.
+- Planner with suggested runs; fitters' phone app with sign-off, photos and signature that keeps working with no signal.
+- Invoices with online payment, and Xero for invoices, payments and supplier bills.
+- Web app, iPhone and Android apps. Hosted in Germany (EU), backed up every night.
+
+## Pricing
+
+Every feature on every plan. Plans differ only by team size and volume. No setup fee, no contract, cancel any time. 14-day free trial, no card needed.
+
+- Starter: £49 a month + VAT (UK), €59 a month in the EU. 1 office login, 2 fitters on the phone app, 150 orders a month.
+- Professional: £149 a month + VAT (UK), €179 a month in the EU. 3 office logins, 8 fitters on the phone app, 500 orders a month.
+- Business: £299 a month + VAT (UK), €349 a month in the EU. 7 office logins, 12 fitters on the phone app, 1,500 orders a month.
+
+UK prices exclude VAT. Euro prices are for VAT-registered EU businesses (no VAT added, reverse charge). Elsewhere the pound price is charged in your own currency at the day's rate. Full details: https://coglass.net/pricing/
+
+## Key pages
+
+- [Home](https://coglass.net/)
+- [All features](https://coglass.net/features/)
+- [Pricing](https://coglass.net/pricing/)
+- [Billing details: extras, limits and tax](https://coglass.net/pricing/billing/)
+- [Questions and answers](https://coglass.net/faq/)
+- [What glass software does](https://coglass.net/glass-software/)
+- [For glass merchants](https://coglass.net/coglass-for-merchants.html)
+- [For sealed unit makers](https://coglass.net/coglass-for-sealed-units.html)
+- [Coglass on the iPad](https://coglass.net/coglass-ipad.html)
+- [About](https://coglass.net/about/)
+- [Help and support](https://coglass.net/support/)
+
+## Features
+
+- [Quoting](https://coglass.net/coglass-feature-quoting.html)
+- [Surveys](https://coglass.net/coglass-feature-surveys.html)
+- [Glass specifications](https://coglass.net/coglass-feature-glass-specs.html)
+- [Production](https://coglass.net/coglass-feature-production.html)
+- [Suppliers](https://coglass.net/coglass-feature-suppliers.html)
+- [Scheduling](https://coglass.net/coglass-feature-scheduling.html)
+- [Fitting](https://coglass.net/coglass-feature-fitting.html)
+- [Invoicing](https://coglass.net/coglass-feature-invoicing.html)
+- [Xero](https://coglass.net/coglass-feature-xero.html)
+- [Mobile app](https://coglass.net/coglass-feature-mobile.html)
+
+## Local pages
+
+- [United Kingdom](https://coglass.net/uk/)
+- [Ireland](https://coglass.net/ie/)
+- [Australia](https://coglass.net/au/)
+- [New Zealand](https://coglass.net/nz/)
+- [South Africa](https://coglass.net/za/)
+
+## Contact
+
+contact@coglass.co.uk, +44 121 517 0383 (Mon–Fri, UK office hours). Halliday Morrow Ltd, registered in England & Wales, company no. 17358542.

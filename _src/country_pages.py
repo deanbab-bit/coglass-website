@@ -36,12 +36,23 @@ def alternates(kind='home'):
     return out
 
 
-def org(site):
-    return {'@type': 'Organization', '@id': ORG_ID, 'name': 'Coglass', 'legalName': 'Halliday Morrow Ltd',
+# Coglass's own profiles elsewhere, for the Organization's sameAs: only listings the site itself links to (the app
+# store buttons on the home, mobile and country pages). Add a social profile here only once the site links to it.
+SAME_AS = ['https://apps.apple.com/gb/app/coglass-glass-glazing-crm/id6761371345',
+           'https://play.google.com/store/apps/details?id=com.coglass.app']
+
+
+def org(site, same_as=False):
+    """The Organization node. same_as=True adds SAME_AS (every public page passes it; the hidden /us/ pages don't, so
+    they stay byte-identical until the US launch)."""
+    node = {'@type': 'Organization', '@id': ORG_ID, 'name': 'Coglass', 'legalName': 'Halliday Morrow Ltd',
             'url': f'{site}/', 'logo': f'{site}/assets/img/coglass-icon-512.png',
             'email': 'contact@coglass.co.uk', 'telephone': '+44 121 517 0383',
             'address': {'@type': 'PostalAddress', 'streetAddress': '39a The Riddings', 'addressLocality': 'Sutton Coldfield',
                         'postalCode': 'B76 1RW', 'addressCountry': 'GB'}}
+    if same_as:
+        node['sameAs'] = list(SAME_AS)
+    return node
 
 
 def offers(site, c):
@@ -285,9 +296,9 @@ def country_home(ctx, c):
 </section>
 {cta_band(ctx, c, 'See it on your own kind of jobs', ('Start a 14-day trial and set Coglass up with the glass you sell — or try the live demo first, no sign-up needed.' if c['subscribe'] else "Try the live demo to see a glazing company's day in Coglass — no sign-up needed."))}'''
     url = site + cpath(c, 'home')
-    jsonld = {'@context': 'https://schema.org', '@graph': [org(site), software(site, url, offers(site, c))]}
+    jsonld = {'@context': 'https://schema.org', '@graph': [org(site, same_as=True), software(site, url, offers(site, c))]}
     return ctx['layout'](path=cpath(c, 'home'), title=c['title'], description=c['description'], body=body,
-                         current=cpath(c, 'home'), og_title=c['title'].split(' | ')[0] + ' — every glass job, from enquiry to paid',
+                         current=cpath(c, 'home'), og_title=f"Coglass {c['short']} — every glass job, from enquiry to paid",
                          jsonld=jsonld, lang=c['lang'], og_locale=c['og_locale'], alternates=alternates('home'), country=c)
 
 
@@ -350,7 +361,7 @@ def features_page(ctx):
     {ctx['try_note'](dark=True)}
   </div>
 </section>'''
-    jsonld = {'@context': 'https://schema.org', '@graph': [org(site)]}
+    jsonld = {'@context': 'https://schema.org', '@graph': [org(site, same_as=True)]}
     return ctx['layout'](path='/features/', title='Features — Glass & Glazing Software | Coglass',
                          description='Every Coglass feature: quoting with drawn glass, surveys, sealed-unit make-ups, production, '
                                      'supplier orders, planning, fitting, invoicing, Xero, labels and messaging — on every plan.',

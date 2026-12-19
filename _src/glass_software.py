@@ -107,7 +107,7 @@ def page(ctx, org, cta_band):
 {cta_band('See it on your own kind of jobs', 'Start a 14-day trial and set Coglass up with the glass you sell — or try the live demo first, no sign-up needed.')}'''
     url = site + PATH
     jsonld = {'@context': 'https://schema.org', '@graph': [
-        org(site),
+        org(site, same_as=True),
         {'@type': 'Article', 'headline': H1, 'description': DESCRIPTION, 'inLanguage': 'en',
          'image': f'{site}/og-image.png', 'datePublished': DATE_PUBLISHED, 'dateModified': DATE_MODIFIED,
          'mainEntityOfPage': url, 'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}},

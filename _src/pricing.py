@@ -182,7 +182,7 @@ def pricing_page(ctx):
 </section>
 {ctx['cta_band']('Not sure which plan fits?', 'Every plan has every feature, and you can move up a plan any time. Email us and we will help you pick.')}'''
     # FAQPage markup lives on /faq/ only, so the same questions aren't marked up on several pages.
-    jsonld = {'@context': 'https://schema.org', '@graph': [CP.org(site), CP.software(site, f'{site}/pricing/', offers(site))]}
+    jsonld = {'@context': 'https://schema.org', '@graph': [CP.org(site, same_as=True), CP.software(site, f'{site}/pricing/', offers(site))]}
     return ctx['layout'](path='/pricing/', title='Coglass Pricing — Glazing Software from £49 a month',
                          description='Coglass plans from £49 a month, every feature on every plan. Pounds in the UK, euro in the EU, '
                                      'and your own currency everywhere else. 14-day free trial, no card needed.',
@@ -284,8 +284,8 @@ def faq_page(ctx):
   </div>
 </section>
 {ctx['cta_band']('Ready to try it?', 'Every feature for 14 days, no card needed.')}'''
-    jsonld = {'@context': 'https://schema.org', '@graph': [CP.org(site), CP.faq_ld(items)]}
-    return ctx['layout'](path='/faq/', title='Coglass FAQ — trial, switching, data, tax and support | Glazing software',
+    jsonld = {'@context': 'https://schema.org', '@graph': [CP.org(site, same_as=True), CP.faq_ld(items)]}
+    return ctx['layout'](path='/faq/', title='Glazing Software FAQ: Trial, Switching, Data & Tax | Coglass',
                          description='Questions about Coglass: the free trial with no card, moving your price list and customers '
                                      'in, contracts, your data, email, SMS and WhatsApp, tax and support.',
                          body=body, current='/faq/', og_title='Coglass — questions and answers', jsonld=jsonld)

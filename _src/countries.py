@@ -230,10 +230,10 @@ C['uk'] = dict(
     price_tax=' + VAT', tax_short='+ VAT',
     price_basis='Prices exclude VAT.',
     eyebrow='Built for UK glass &amp; glazing companies',
-    h1='Every job, from enquiry to paid.',
+    h1='Glazing software for UK glaziers — every job, from enquiry to paid.',
     lead='Quotes with real glass drawings, a planner built for fitters, purchase orders to suppliers, and VAT invoices '
          'that look the part. One system for the office, the van and the workshop.',
-    title='Coglass UK | Glazing Software for Glaziers, Glass Merchants & Sealed Unit Makers',
+    title='Glazing Software UK for Glaziers & Glass Merchants | Coglass',
     description='Quotes with real glass drawings, surveys, production, supplier POs, fitting and VAT invoicing for UK glass and '
                 'glazing companies. From £49 a month + VAT. Covers the Isle of Man, Jersey, Guernsey and Gibraltar.',
     why_h2='Why Coglass suits UK glaziers',
@@ -295,7 +295,7 @@ C['ie'] = dict(
     h1='Glazing software for Irish glaziers — from enquiry to paid.',
     lead='Quotes priced in euro with the glass drawn on every line, surveys on the phone even where there is no signal, supplier '
          'orders, scheduling and invoices. One system for the office, the van and the workshop.',
-    title='Coglass Ireland | Glazing Software for Irish Glaziers & Glass Merchants',
+    title='Glazing Software Ireland for Glaziers & Merchants | Coglass',
     description='Glazing software for Irish glaziers: quotes in euro with glass drawings, offline surveys, supplier orders, '
                 'scheduling, Irish VAT invoices and Xero. From €59 a month for VAT-registered businesses, no VAT added.',
     why_h2='Why Coglass suits glaziers in Ireland',
@@ -457,7 +457,7 @@ C['za'] = dict(
     h1='Glazing software for South African glaziers.',
     lead='Quotes in rand with the glass drawn on every line, surveys on your cellphone even without signal, purchase orders to '
          'suppliers, scheduling and tax invoices. One system for the office, the bakkie and the workshop.',
-    title='Coglass South Africa | Glazing Software for South African Glaziers',
+    title='Glazing Software for South African Glaziers | Coglass',
     description='Glazing software for South African glaziers: quotes in rand with glass drawings, offline surveys, supplier '
                 'orders, scheduling, VAT tax invoices and Xero. From £49 a month for VAT-registered businesses, charged in rand.',
     why_h2='Why Coglass suits glaziers in South Africa',
