@@ -70,7 +70,7 @@ def guide_page(ctx, c, g, org, cta_band):
 {cta_band(ctx, c, g['cta'][0], g['cta'][1])}'''
     url = site + gpath(c, g)
     jsonld = {'@context': 'https://schema.org', '@graph': [
-        org(site),
+        org(site, same_as=c['slug'] != 'us'),  # the hidden /us/ guides stay as they are
         {'@type': 'Article', 'headline': g['h1'], 'description': g['description'], 'inLanguage': c['lang'],
          'dateModified': g.get('date_modified', DATE_MODIFIED), 'mainEntityOfPage': url, 'author': {'@id': 'https://coglass.net/#org'},
          'publisher': {'@id': 'https://coglass.net/#org'}},
@@ -215,7 +215,7 @@ GUIDES['au'] = [
     dict(
         slug='swms-working-at-height', nav='SWMS and working at height',
         blurb='When a Safe Work Method Statement is required for glazing work, and keeping one with every job.',
-        title='SWMS for Glaziers: Working at Height Over 2 m in Australia | Coglass',
+        title='SWMS for Glaziers: Working at Height in Australia | Coglass',
         description='When Australian glaziers need a Safe Work Method Statement (SWMS): high-risk construction work, the 2 metre '
                     'fall rule, what a SWMS covers, and keeping it on the job.',
         h1='SWMS and working at height: a guide for Australian glaziers',
@@ -371,7 +371,7 @@ GUIDES['za'] = [
     dict(
         slug='sans-10400-n-safety-glazing', nav='SANS 10400-N safety glazing',
         blurb='What Part N of the building regulations asks of glazing, SANS 1263-1 and the NRCS mark on safety glass.',
-        title='SANS 10400-N Safety Glazing Guide for South African Glaziers | Coglass',
+        title='SANS 10400-N Safety Glazing Guide for Glaziers | Coglass',
         description='A plain-English guide to SANS 10400-N (Part N: Glazing) for South African glaziers: what regulation N1 requires, '
                     'SANS 1263-1 safety glazing, the NRCS VC 9003 mark, and keeping the specification right on every job.',
         h1='SANS 10400-N safety glazing: a guide for South African glaziers',
@@ -437,7 +437,7 @@ GUIDES['za'] = [
     dict(
         slug='power-cuts-offline-working', nav='Working through power cuts and dead spots',
         blurb='Keeping surveys, fittings and the workshop going when the power or the signal drops.',
-        title='Glazing Through Power Cuts & No Signal in South Africa | Coglass',
+        title='Power Cuts & No Signal: Glazing in South Africa | Coglass',
         description='How Coglass keeps South African glaziers working when the power or signal drops: surveys and fitting sign-offs '
                     'saved on the phone, and a shop-floor iPad that keeps going when the workshop wifi is down.',
         h1='Working through power cuts and dead spots',
@@ -474,7 +474,7 @@ GUIDES['uk'] = [
     dict(
         slug='safety-glazing-approved-document-k', nav='Safety glazing: Approved Document K',
         blurb='Critical locations, BS EN 12600 classes, and the different rules in Wales, Scotland and Northern Ireland.',
-        title='Safety Glazing: Approved Document K Guide for UK Glaziers | Coglass',
+        title='Safety Glazing & Approved Document K: UK Guide | Coglass',
         description='A plain-English guide to safety glazing in critical locations for UK glaziers: Approved Document K in England, '
                     'BS EN 12600 classes, BS 6262-4, and the rules in Wales, Scotland and Northern Ireland.',
         h1='Safety glazing in critical locations: a guide for UK glaziers',
@@ -526,7 +526,7 @@ GUIDES['uk'] = [
     dict(
         slug='making-tax-digital-xero', nav='Making Tax Digital and Xero',
         blurb='MTD for VAT, the MTD for Income Tax dates for sole traders, and where your glazing software fits.',
-        title='Making Tax Digital for Glaziers: VAT, Income Tax & Xero | Coglass',
+        title='Making Tax Digital for Glaziers: VAT & Income Tax | Coglass',
         description='Making Tax Digital for UK glaziers: MTD for VAT, MTD for Income Tax from April 2026 (£50,000), 2027 (£30,000) '
                     'and 2028 (£20,000), and how job software and Xero fit together.',
         h1='Making Tax Digital: a guide for UK glaziers',

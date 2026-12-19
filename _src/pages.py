@@ -150,7 +150,81 @@ def build(ctx):
     out['glass-software/index.html'] = glass_software.page(ctx, country_pages.org, ctx['cta_band'])
     out['sitemap.xml'] = sitemap_xml(ctx['SITE'])
     out['robots.txt'] = f'User-agent: *\nAllow: /\nDisallow: /_src/\nDisallow: /og-image.html\n\nSitemap: {ctx["SITE"]}/sitemap.xml\n'
+    out['llms.txt'] = llms_txt(ctx['SITE'])
     return out
+
+
+def llms_txt(site):
+    """/llms.txt: a short plain-markdown summary for AI assistants (llmstxt.org). Built only from what the site says,
+    with prices and limits read from countries.py so it can't drift from the pricing page. Nothing here about /us/."""
+    import countries as CS
+    uk, eu = CS.C['uk'], CS.C['ie']
+    plans = '\n'.join(
+        f"- {n}: {uk['prices'][k]} a month + VAT (UK), {eu['prices'][k]} a month in the EU. "
+        + ', '.join(l.rstrip('*') for l in CS.plan_lines(k)[:3]) + '.'
+        for n, k, _ in CS.PLAN_NAMES)
+    feats = '\n'.join(f'- [{t}]({site}/coglass-feature-{s}.html)' for s, t in [
+        ('quoting', 'Quoting'), ('surveys', 'Surveys'), ('glass-specs', 'Glass specifications'),
+        ('production', 'Production'), ('suppliers', 'Suppliers'), ('scheduling', 'Scheduling'),
+        ('fitting', 'Fitting'), ('invoicing', 'Invoicing'), ('xero', 'Xero'), ('mobile', 'Mobile app')])
+    return f"""# Coglass
+
+> Coglass is software for glass and glazing companies: quotes with the glass drawn on every line, surveys, supplier orders, production, fitting and invoicing in one system, for the office, the van and the shop floor. Made by Halliday Morrow Ltd in England, sold worldwide.
+
+## Who it's for
+
+- Glaziers: survey, quote, book the van, fit and get paid.
+- Glass shops and merchants: trade counter quotes, trade price lists, supplier orders and deliveries.
+- Sealed unit makers: double- and triple-glazed units priced by make-up and tracked pane by pane through production.
+- Processors: cutting, edgework, toughening and decorating on one board.
+
+## What it does
+
+- Each pane is drawn to size in millimetres (shapes, holes, cut-outs, Georgian bars, lead); the drawing prices the line and goes on the quote, the purchase order and the cutting sheet.
+- Customers accept quotes online.
+- Production board with a shop-floor iPad app, barcode glass labels and scanning.
+- Planner with suggested runs; fitters' phone app with sign-off, photos and signature that keeps working with no signal.
+- Invoices with online payment, and Xero for invoices, payments and supplier bills.
+- Web app, iPhone and Android apps. Hosted in Germany (EU), backed up every night.
+
+## Pricing
+
+Every feature on every plan. Plans differ only by team size and volume. No setup fee, no contract, cancel any time. 14-day free trial, no card needed.
+
+{plans}
+
+UK prices exclude VAT. Euro prices are for VAT-registered EU businesses (no VAT added, reverse charge). Elsewhere the pound price is charged in your own currency at the day's rate. Full details: {site}/pricing/
+
+## Key pages
+
+- [Home]({site}/)
+- [All features]({site}/features/)
+- [Pricing]({site}/pricing/)
+- [Billing details: extras, limits and tax]({site}/pricing/billing/)
+- [Questions and answers]({site}/faq/)
+- [What glass software does]({site}/glass-software/)
+- [For glass merchants]({site}/coglass-for-merchants.html)
+- [For sealed unit makers]({site}/coglass-for-sealed-units.html)
+- [Coglass on the iPad]({site}/coglass-ipad.html)
+- [About]({site}/about/)
+- [Help and support]({site}/support/)
+
+## Features
+
+{feats}
+
+## Local pages
+
+- [United Kingdom]({site}/uk/)
+- [Ireland]({site}/ie/)
+- [Australia]({site}/au/)
+- [New Zealand]({site}/nz/)
+- [South Africa]({site}/za/)
+
+## Contact
+
+contact@coglass.co.uk, +44 121 517 0383 (Mon–Fri, UK office hours). Halliday Morrow Ltd, registered in England & Wales, company no. 17358542.
+"""
 
 
 def ipad(ctx):
@@ -246,6 +320,6 @@ def ipad(ctx):
   </div>
 </section>
 {ctx['cta_band']('See it on an iPad', 'Start a 14-day trial and try the office, the shop floor and the counter on your own jobs — or try the live demo first.')}'''
-    return ctx['layout'](path='/coglass-ipad.html', title='Glazing Software for iPad | Office, Shop Floor, Counter & Site | Coglass',
+    return ctx['layout'](path='/coglass-ipad.html', title='Glazing Software for iPad: Office, Workshop & Site | Coglass',
                          description='Run your glazing business from an iPad: the Coglass office CRM in Safari, the shop-floor production board, a trade counter with live pricing, and surveys and fittings on site.',
                          body=body, current='/coglass-ipad.html', og_title='Run your whole glazing business from an iPad')
