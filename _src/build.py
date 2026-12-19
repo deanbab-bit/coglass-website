@@ -32,7 +32,15 @@ PHONE = '0121 517 0383'
 TRIAL = 'https://accounts.coglass.co.uk/subscribe'
 TRIAL_TEXT = 'Start your free trial'
 SIGN_IN = 'https://accounts.coglass.co.uk'
-ASSET_V = '13'
+ASSET_V = '14'
+# Website chat (assets/chat.js → accounts.coglass.co.uk /support/web/v1, answered in Coglass's support inbox).
+# WEBCHAT_SITEKEY = the PUBLIC site key of the Cloudflare Turnstile widget made for the chat (hostnames coglass.net +
+# www.coglass.net). Empty = the chat script isn't put on any page. Even with a key, the bubble only appears once
+# accounts has the chat switched on (WEBCHAT=on there); accounts answering 404 = no bubble.
+WEBCHAT_API = 'https://accounts.coglass.co.uk/support/web/v1'
+WEBCHAT_SITEKEY = ''
+WEBCHAT_PAGES = {'/', '/pricing/', '/uk/'}
+CHAT_V = '1'
 # App Store links must carry a storefront code: without one Apple sends visitors to the US store, where
 # the app isn't listed (404). Live in these storefronts; the Isle of Man, Jersey, Guernsey and Gibraltar
 # have no store of their own and use gb, as do the global pages.
@@ -167,6 +175,12 @@ def footer(country=None):
 </footer>'''
 
 
+def chat_script(path):
+    if not WEBCHAT_SITEKEY or path not in WEBCHAT_PAGES:
+        return ''
+    return f'<script src="/assets/chat.js?v={CHAT_V}" defer data-api="{e(WEBCHAT_API)}" data-sitekey="{e(WEBCHAT_SITEKEY)}"></script>\n'
+
+
 def layout(*, path, title, description, body, current=None, og_title=None, jsonld=None, scripts='', head='', noindex=False,
            lang='en-GB', og_locale='en_GB', alternates=None, country=None):
     url = SITE + path
@@ -214,7 +228,7 @@ def layout(*, path, title, description, body, current=None, og_title=None, jsonl
 </main>
 {footer(country)}
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
-{scripts}</body>
+{chat_script(path)}{scripts}</body>
 </html>
 '''
 
