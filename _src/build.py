@@ -40,7 +40,7 @@ ASSET_V = '14'
 WEBCHAT_API = 'https://accounts.coglass.co.uk/support/web/v1'
 WEBCHAT_SITEKEY = '0x4AAAAAAG3O2r4VxJq_N3Ui'  # public site key, widget "Coglass website chat" (19 Dec 2026)
 WEBCHAT_PAGES = {'/', '/pricing/', '/uk/'}
-CHAT_V = '1'
+CHAT_V = '2'
 # App Store links must carry a storefront code: without one Apple sends visitors to the US store, where
 # the app isn't listed (404). Live in these storefronts; the Isle of Man, Jersey, Guernsey and Gibraltar
 # have no store of their own and use gb, as do the global pages.

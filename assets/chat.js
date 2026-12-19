@@ -17,7 +17,7 @@
   if (!/^(https:\/\/[a-z0-9.-]+(:\d+)?|http:\/\/(localhost|127\.0\.0\.1):\d+)\/support\/web\/v1$/.test(API) || !/^[0-9A-Za-z_-]{10,100}$/.test(SITEKEY)) return;
   var KEY = 'coglass-chat';
   var MAXLEN = 2000;
-  var state = { online: false, token: null, threadId: null, status: null, lastId: 0, msgs: [], open: false, timer: null, busy: false, tsReady: false, tsId: null, tsToken: null, supportName: 'Coglass', unread: 0 };
+  var state = { online: false, token: null, conv: null, status: null, lastId: 0, msgs: [], open: false, timer: null, busy: false, tsReady: false, tsId: null, tsToken: null, supportName: 'Coglass', unread: 0 };
 
   function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && /^cwv_[A-Za-z0-9_-]{43}$/.test(v.token) ? v : null; } catch (e) { return null; } }
   function save() { try { if (state.token) localStorage.setItem(KEY, JSON.stringify({ token: state.token })); else localStorage.removeItem(KEY); } catch (e) { /* private mode: the chat lasts this page */ } }
@@ -130,7 +130,7 @@
         state.busy = false; send.disabled = false; send.textContent = 'Send';
         if (r._status === 201 && r.token) {
           state.token = r.token; save();
-          state.threadId = r.threadId; state.status = r.status; state.msgs = []; state.lastId = 0;
+          state.conv = r.conversation; state.status = r.status; state.msgs = []; state.lastId = 0;
           take(r.messages || []);
           render(); schedule();
           var t = ui.body.querySelector('textarea'); if (t) t.focus();
@@ -183,7 +183,7 @@
     ui.body.appendChild(form); ui.body.appendChild(ui.err);
     var end = el('button', { type: 'button', class: 'cg-link' }, 'Start again (forget this chat on this device)');
     ui.body.appendChild(end);
-    end.addEventListener('click', function () { forget(); });
+    end.addEventListener('click', function () { forget(true); });
     ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); } });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -193,7 +193,7 @@
       api('POST', '/messages', { text: text, clientMsgId: rid() }).then(function (r) {
         state.busy = false; send.disabled = false;
         if (r._status === 401) return forget();
-        if (r._status === 201 || r._status === 200) { ta.value = ''; if (r.threadId !== state.threadId) { state.threadId = r.threadId; state.msgs = []; state.lastId = 0; } poll(); return; }
+        if (r._status === 201 || r._status === 200) { ta.value = ''; if (r.conversation !== state.conv) { state.conv = r.conversation; state.msgs = []; state.lastId = 0; } poll(); return; }
         ui.err.textContent = r.message || "Sorry, that didn't send. Please try again.";
       }, function () { state.busy = false; send.disabled = false; ui.err.textContent = "Sorry, that didn't send. Please check your connection."; });
     });
@@ -228,9 +228,11 @@
     if (state.msgs.length > 300) state.msgs = state.msgs.slice(-300);
     return fresh;
   }
-  function forget() {
+  // revoke = "Start again": the chat code is also cancelled on the server (it stops working everywhere).
+  function forget(revoke) {
+    if (revoke && state.token) api('POST', '/forget', {}).then(function () {}, function () {});
     state.token = null; save();
-    state.msgs = []; state.lastId = 0; state.threadId = null; state.status = null; ui.list = null;
+    state.msgs = []; state.lastId = 0; state.conv = null; state.status = null; ui.list = null;
     if (state.open) render();
   }
 
@@ -238,11 +240,12 @@
   function poll() {
     if (!state.token) return;
     clearTimeout(state.timer);
-    api('GET', '/messages?after=' + (state.threadId ? state.lastId : 0)).then(function (r) {
+    api('GET', '/messages?after=' + (state.conv ? state.lastId : 0)).then(function (r) {
       if (r._status === 401) { forget(); return; }
       if (r._status === 404) { teardown(); return; }
       if (r._status === 200) {
-        if (r.threadId !== state.threadId) { state.threadId = r.threadId; state.msgs = []; state.lastId = 0; }
+        // A new conversation (Dean resolved the last one): message numbers start again at 1, so fetch it from the start.
+        if (r.conversation !== state.conv) { var had = state.conv; state.conv = r.conversation; state.msgs = []; state.lastId = 0; if (had) { poll(); return; } }
         if (typeof r.supportName === 'string' && r.supportName) state.supportName = r.supportName.slice(0, 40);
         state.status = r.status; state.typing = !!r.supportTyping; state.online = !!r.online;
         var fresh = take(r.messages || []);
